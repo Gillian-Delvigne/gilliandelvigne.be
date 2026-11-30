@@ -116,6 +116,7 @@ export const TimelineStages = ({
                 const x1 = getPositionOf(yearOf(exp.start)) + STAGE_PAD;
                 const x2 = getPositionOf(yearOf(exp.end ?? today)) - STAGE_PAD;
                 const foWidth = x2 - x1;
+                const isLit = activeTurn?.stages.includes(name);
                 return (
                     <g key={name}>
                         <line
@@ -139,9 +140,7 @@ export const TimelineStages = ({
                                 <span
                                     className={cn(
                                         "font-sans font-medium text-xs leading-title text-balance",
-                                        activeTurn?.stages.includes(name)
-                                            ? "text-warm"
-                                            : "text-ink",
+                                        isLit ? "text-warm" : "text-ink",
                                     )}
                                 >
                                     {t(`stages.${name}.name`)}
@@ -161,6 +160,7 @@ export const TimelineStages = ({
                     lane.y +
                     TRAINING_ROW_OFFSET +
                     trainingRows[index] * TRAINING_ROW_GAP;
+                const isLit = activeTurn?.stages.includes(name);
                 return (
                     <g key={name}>
                         <line
@@ -174,7 +174,7 @@ export const TimelineStages = ({
                             }
                             y1={y}
                             y2={y}
-                            className={lane.stroke}
+                            className={isLit ? "stroke-warm" : lane.stroke}
                             strokeWidth={TRAINING_STROKE_WIDTH}
                             strokeDasharray={TRAINING_DASH}
                             strokeLinecap="round"
@@ -187,7 +187,10 @@ export const TimelineStages = ({
                             }
                             y={y + TRAINING_LABEL_BASELINE}
                             textAnchor="end"
-                            className="fill-ink font-sans font-medium text-xs"
+                            className={cn(
+                                "font-sans font-medium text-xs",
+                                isLit ? "fill-warm" : "fill-ink",
+                            )}
                         >
                             {t(`stages.${name}.name`)}
                             <tspan
@@ -244,7 +247,7 @@ export const TimelineStages = ({
                             y1={LANES[field].y}
                             y2={LANES[field].y}
                             className="stroke-warm"
-                            strokeWidth={3}
+                            strokeWidth={STAGE_LINE_WIDTH}
                             strokeLinecap="round"
                             opacity={activeTurn === turn ? 1 : 0}
                         ></line>
