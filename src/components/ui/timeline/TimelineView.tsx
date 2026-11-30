@@ -55,7 +55,11 @@ export const TimelineView = ({
         <div>
             <svg viewBox={viewbox} xmlns="http://www.w3.org/2000/svg">
                 <TimelineFieldLabels today={today} />
-                <TimelineStages today={today} getPositionOf={getPositionOf} />
+                <TimelineStages
+                    today={today}
+                    getPositionOf={getPositionOf}
+                    activeTurn={activeTurn}
+                />
                 <TimelinePoints
                     points={points}
                     today={today}

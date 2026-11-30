@@ -6,6 +6,7 @@ export const TIMELINE_WIDTH = 1080;
 export const TIMELINE_HEIGHT = 320;
 export const GUT = 150;
 export const PAD = 20;
+export const STAGE_LINE_WIDTH = 3;
 export const AXIS_HEIGHT = 270;
 export const CIRCLE_RADIUS = 5;
 export const CIRCLE_MARGIN = 2;
@@ -23,9 +24,11 @@ export const LABEL_NAME_LINES = 2;
 export const LABEL_PERIOD_SIZE = 10.24;
 export const LABEL_PERIOD_LEADING = 1.45;
 export const LABEL_GAP = 8;
+export const RECT_MARGIN = 15;
 export const LABEL_BOX_HEIGHT =
     LABEL_NAME_LINES * LABEL_NAME_SIZE * LABEL_NAME_LEADING +
     LABEL_PERIOD_SIZE * LABEL_PERIOD_LEADING;
+
 export interface Lane {
     y: number;
     fill: string;

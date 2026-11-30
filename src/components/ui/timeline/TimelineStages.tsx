@@ -1,5 +1,13 @@
 import { useTranslations } from "next-intl";
-import { STAGES, CAREER_START, type Stage, type Step } from "@/data/timeline";
+import { cn } from "@/lib/cn";
+import {
+    STAGES,
+    CAREER_START,
+    TURNS,
+    type Stage,
+    type Step,
+    type Turn,
+} from "@/data/timeline";
 import { periodOf, messageOf, rowsOf } from "@/lib/timeline";
 import { yearOf } from "@/lib/yearOf";
 import {
@@ -18,14 +26,18 @@ import {
     GUTTER_NAME_OFFSET,
     GUTTER_PERIOD_OFFSET,
     LABEL_BOX_HEIGHT,
+    RECT_MARGIN,
+    STAGE_LINE_WIDTH,
 } from "./layout";
 
 export const TimelineStages = ({
     today,
     getPositionOf,
+    activeTurn,
 }: {
     today: Date;
     getPositionOf: (year: number) => number;
+    activeTurn: Turn | null;
 }) => {
     const { start: pedaStart, end: pedaEnd } = periodOf(
         "pedagogy",
@@ -54,8 +66,30 @@ export const TimelineStages = ({
         })),
     );
 
+    const bothTurn = TURNS.find((turn) => turn.background);
+    const rectTop = LANES.pedagogy.y + LANES.pedagogy.boxOffset - RECT_MARGIN;
+    const rectBottom =
+        LANES.development.y + LANES.development.boxOffset + LABEL_BOX_HEIGHT;
+
     return (
         <g>
+            {/*Turn background rectangle */}
+            {bothTurn && (
+                <rect
+                    x={getPositionOf(yearOf(bothTurn.start))}
+                    y={rectTop}
+                    width={
+                        getPositionOf(yearOf(bothTurn.end ?? today)) -
+                        getPositionOf(yearOf(bothTurn.start))
+                    }
+                    height={rectBottom - rectTop}
+                    className={
+                        activeTurn && activeTurn.background
+                            ? "fill-warm/30 stroke-warm/75"
+                            : "fill-brand/10 stroke-transparent"
+                    }
+                ></rect>
+            )}
             {/* Pedagogy line */}
             <line
                 x1={getPositionOf(
@@ -82,7 +116,6 @@ export const TimelineStages = ({
                 const x1 = getPositionOf(yearOf(exp.start)) + STAGE_PAD;
                 const x2 = getPositionOf(yearOf(exp.end ?? today)) - STAGE_PAD;
                 const foWidth = x2 - x1;
-
                 return (
                     <g key={name}>
                         <line
@@ -91,7 +124,7 @@ export const TimelineStages = ({
                             y1={lane.y}
                             y2={lane.y}
                             className={lane.stroke}
-                            strokeWidth={3}
+                            strokeWidth={STAGE_LINE_WIDTH}
                             strokeLinecap="round"
                             opacity={0.5}
                         ></line>
@@ -103,7 +136,14 @@ export const TimelineStages = ({
                             className="overflow-visible"
                         >
                             <div className="flex flex-col">
-                                <span className="text-ink font-sans font-medium text-xs leading-title text-balance">
+                                <span
+                                    className={cn(
+                                        "font-sans font-medium text-xs leading-title text-balance",
+                                        activeTurn?.stages.includes(name)
+                                            ? "text-warm"
+                                            : "text-ink",
+                                    )}
+                                >
                                     {t(`stages.${name}.name`)}
                                 </span>
                                 <span className="text-dim font-mono text-2xs leading-ui text-nowrap">
@@ -193,6 +233,24 @@ export const TimelineStages = ({
                     </g>
                 );
             })}
+
+            {TURNS.map((turn) => (
+                <g key={turn.name}>
+                    {turn.fields.map((field) => (
+                        <line
+                            key={field}
+                            x1={getPositionOf(yearOf(turn.start))}
+                            x2={getPositionOf(yearOf(turn.end ?? today))}
+                            y1={LANES[field].y}
+                            y2={LANES[field].y}
+                            className="stroke-warm"
+                            strokeWidth={3}
+                            strokeLinecap="round"
+                            opacity={activeTurn === turn ? 1 : 0}
+                        ></line>
+                    ))}
+                </g>
+            ))}
         </g>
     );
 };

@@ -21,7 +21,7 @@ export interface Period {
 }
 
 export interface Stage extends Period {
-	training?: boolean;
+    training?: boolean;
     field: Field;
 }
 
@@ -32,6 +32,7 @@ export interface Turn {
     fields: Field[];
     start: Date;
     end: Date | null;
+    stages: Step[];
     background?: boolean;
 }
 
@@ -92,6 +93,7 @@ export const TURNS: Turn[] = [
         fields: ["pedagogy"],
         start: STAGES["van-in"].start,
         end: STAGES["red-cross"].end,
+        stages: ["van-in", "red-cross"],
     },
     {
         name: "both",
@@ -99,11 +101,13 @@ export const TURNS: Turn[] = [
         start: DEV_START,
         end: STAGES["ulb-cpfb"].end,
         background: true,
+        stages: ["ulb-cpfb", "freelance"],
     },
     {
         name: "fulltime",
         fields: ["development"],
         start: PEDAGO_END,
         end: null,
+        stages: ["elausys", "42-belgium", "technobel"],
     },
 ];
