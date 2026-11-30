@@ -1,4 +1,4 @@
-import { rowsOf, type TimelinePoint } from "@/lib/timeline";
+import { rowsOf, shouldLightUp, type TimelinePoint } from "@/lib/timeline";
 import {
     CIRCLE_HALF_WIDTH,
     CIRCLE_RADIUS,
@@ -6,13 +6,18 @@ import {
     LANES,
 } from "./layout";
 import { FIELDS } from "@/content/fields";
+import type { Turn } from "@/data/timeline";
 
 export const TimelinePoints = ({
     points,
     getPositionOf,
+    activeTurn,
+    today,
 }: {
     points: TimelinePoint[];
+    today: Date;
     getPositionOf: (year: number) => number;
+    activeTurn: Turn | null;
 }) => {
     return FIELDS.map((field) => {
         const lanePoints = points.filter((point) => point.field === field);
@@ -37,7 +42,12 @@ export const TimelinePoints = ({
                             pointsRows[index] * CIRCLE_ROW_STEP * direction
                         }
                         r={CIRCLE_RADIUS}
-                        className={lane.fill}
+                        className={
+                            activeTurn &&
+                            shouldLightUp(point, activeTurn, today)
+                                ? "fill-warm"
+                                : lane.fill
+                        }
                     />
                 ))}
             </g>

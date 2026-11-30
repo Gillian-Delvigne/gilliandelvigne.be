@@ -58,8 +58,8 @@ export const GUTTER_PAD = 2;
 export const GUTTER_NAME_OFFSET = 24;
 export const GUTTER_PERIOD_OFFSET = 38;
 export const TURN_CN = {
-    btn: "group flex w-full gap-2.5 pt-3.5 text-left cursor-pointer border-t border-(--line-soft) transition-colors duration-150 aria-pressed:border-t-warm focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-4 focus-visible:rounded-sm",
-    nb: "grid size-5 shrink-0 place-items-center rounded-full border border-(--line-abs) font-mono font-semibold text-2xs text-dim transition-colors duration-150 group-aria-pressed:border-warm group-aria-pressed:text-warm",
+    btn: "group flex flex-col w-full gap-2.5 pt-3.5 text-left cursor-pointer border-t border-(--line-soft) transition-colors duration-150 aria-pressed:border-t-warm focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-4 focus-visible:rounded-sm hover:border-t-warm",
+    nb: "grid size-5 shrink-0 place-items-center rounded-full border border-(--line-abs) font-mono font-semibold text-2xs text-dim transition-colors duration-150 group-aria-pressed:border-warm group-aria-pressed:text-warm group-hover:border-warm group-hover:text-warm",
     period: "font-mono font-medium text-2xs text-dim",
     title: "block font-semibold text-sm leading-ui",
     body: "block mt-1 text-sm leading-body text-dim",
