@@ -60,6 +60,18 @@ export const TRAINING_OPACITY = 0.6;
 export const GUTTER_PAD = 2;
 export const GUTTER_NAME_OFFSET = 24;
 export const GUTTER_PERIOD_OFFSET = 38;
+export const MARKER_RADIUS = 9;
+export const MARKER_STROKE_WIDTH = 1.2;
+export const MARKER_LABEL_BASELINE = 3.5;
+export const MARKER_CN = {
+    marker: "cursor-pointer",
+    circle: "transition-colors duration-150",
+    circleRest: "fill-bg stroke-(--line-abs)",
+    circleLit: "fill-(--warm-surface) stroke-warm",
+    label: "font-mono font-semibold text-2xs pointer-events-none transition-colors duration-150",
+    labelRest: "fill-dim",
+    labelLit: "fill-warm",
+};
 export const TURN_CN = {
     btn: "group flex flex-col w-full gap-2.5 pt-3.5 text-left cursor-pointer border-t border-(--line-soft) transition-colors duration-150 aria-pressed:border-t-warm focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-4 focus-visible:rounded-sm hover:border-t-warm",
     nb: "grid size-5 shrink-0 place-items-center rounded-full border border-(--line-abs) font-mono font-semibold text-2xs text-dim transition-colors duration-150 group-aria-pressed:border-warm group-aria-pressed:text-warm group-hover:border-warm group-hover:text-warm",

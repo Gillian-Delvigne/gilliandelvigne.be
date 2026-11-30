@@ -16,6 +16,7 @@ import { TimelineFieldLabels } from "./TimelineFieldLabels";
 import { TimelineStages } from "./TimelineStages";
 import { TimelinePoints } from "./TimelinePoints";
 import { TimelineAxis } from "./TimelineAxis";
+import { TimelineMarkers } from "./TimelineMarkers";
 import { TimelineTurns } from "./TimelineTurns";
 
 export const TimelineView = ({
@@ -67,6 +68,13 @@ export const TimelineView = ({
                     activeTurn={activeTurn}
                 />
                 <TimelineAxis today={today} getPositionOf={getPositionOf} />
+                <TimelineMarkers
+                    today={today}
+                    getPositionOf={getPositionOf}
+                    activeTurn={activeTurn}
+                    onPin={onPin}
+                    onHover={onHover}
+                />
             </svg>
             <TimelineTurns
                 today={today}

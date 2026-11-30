@@ -85,8 +85,8 @@ export const TimelineStages = ({
                     height={rectBottom - rectTop}
                     className={
                         activeTurn && activeTurn.background
-                            ? "fill-warm/30 stroke-warm/75"
-                            : "fill-brand/10 stroke-transparent"
+                            ? "fill-(--band-lit) stroke-(--band-border)"
+                            : "fill-(--band-rest) stroke-transparent"
                     }
                 ></rect>
             )}

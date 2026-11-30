@@ -232,6 +232,10 @@
     --code-line-number: rgb(255 255 255 / 0.5);
     --code-plate: var(--sunk);
 
+    --band-rest: rgb(82 168 255 / 0.1);
+    --band-lit: rgb(255 138 76 / 0.3);
+    --band-border: rgb(255 138 76 / 0.75);
+
     /* ---- Code window: the figure of a post card (charte §10) ---- */
     --window-rest: rgb(255 138 76 / 0.11); /* off: warm */
     --window-lit: rgb(82 168 255 / 0.13); /* lit: brand */
