@@ -1,6 +1,6 @@
-import * as z from "zod";
+import type * as z from "zod";
 import type messages from "../../messages/fr.json";
-import { ContactData } from "@/lib/validation";
+import type { ContactData } from "@/lib/validation";
 
 export type ContactInfo = z.infer<typeof ContactData>;
 export type ContactErrorCode =

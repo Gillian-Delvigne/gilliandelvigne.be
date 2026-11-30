@@ -18,6 +18,11 @@ const eslintConfig = defineConfig([
     {
         rules: {
             "import/no-cycle": "error",
+            "@typescript-eslint/consistent-type-imports": [
+                "error",
+                { fixStyle: "inline-type-imports" },
+            ],
+            "@typescript-eslint/no-import-type-side-effects": "error",
             // A variable destructured ALONGSIDE a rest element exists to EXCLUDE
             // it from that rest: a deliberate omission, not an oversight.
             // Used in Field.tsx to hold back the domain props (label, hint,

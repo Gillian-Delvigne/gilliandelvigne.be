@@ -1,6 +1,12 @@
 "use client";
 
-import { RefObject, ReactNode, useId, KeyboardEvent, ReactEventHandler } from "react";
+import {
+    type RefObject,
+    type ReactNode,
+    useId,
+    type KeyboardEvent,
+    type ReactEventHandler,
+} from "react";
 import { IconClose } from "../icons/icons";
 import { cn } from "@/lib/cn";
 

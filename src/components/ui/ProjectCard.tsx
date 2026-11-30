@@ -2,7 +2,7 @@ import { getTranslations, getFormatter } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Project } from "@/content";
 import { PROFILES, peakAxes } from "@/content/difficulty";
-import { ProjectKey } from "../../../.velite/project-keys";
+import type { ProjectKey } from "../../../.velite/project-keys";
 import DifficultyHex from "./DifficultyHex";
 import StatusBadge from "./StatusBadge";
 import { Tag } from "./Tag";

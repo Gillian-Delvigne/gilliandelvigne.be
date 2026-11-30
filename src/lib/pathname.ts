@@ -1,4 +1,4 @@
-import { Pathname, routing } from "@/i18n/routing";
+import { type Pathname, routing } from "@/i18n/routing";
 
 const isDynamic = (item: string): boolean => {
     return item.startsWith("[") && item.endsWith("]");

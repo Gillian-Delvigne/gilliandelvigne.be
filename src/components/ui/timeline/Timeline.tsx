@@ -1,4 +1,4 @@
-import { Locale } from "@/content";
+import type { Locale } from "@/content";
 import { toTimelinePoints } from "@/lib/timeline";
 import { getProjects } from "@/content";
 import { TimelineView } from "./TimelineView";

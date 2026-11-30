@@ -3,7 +3,7 @@ import type { ProjectKey } from "../../.velite/project-keys";
 import { FIELD_OF, type Field } from "@/content/fields";
 import { yearOf } from "./yearOf";
 import { PROFILES } from "@/content/difficulty";
-import { Turn, Stage, Step, Period } from "@/data/timeline";
+import type { Turn, Stage, Step, Period } from "@/data/timeline";
 
 export interface TimelinePoint {
     position: number; // yearOf project date

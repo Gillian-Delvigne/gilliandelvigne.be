@@ -1,4 +1,4 @@
-import { defineConfig, s, z } from "velite";
+import { defineConfig, s, type z } from "velite";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
@@ -11,7 +11,7 @@ import * as path from "path";
 import messages from "./messages/fr.json";
 import { diagrams } from "./src/diagrams/generated";
 import { codeTheme } from "@/lib/code-theme";
-import { STAGES, Step } from "@/data/timeline";
+import { STAGES, type Step } from "@/data/timeline";
 
 type ProjectCategory = keyof typeof messages.Projects.categories;
 

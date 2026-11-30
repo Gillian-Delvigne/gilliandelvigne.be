@@ -2,9 +2,9 @@
 import {
     useRef,
     useState,
-    KeyboardEvent,
+    type KeyboardEvent,
     type RefObject,
-    ReactNode,
+    type ReactNode,
 } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";

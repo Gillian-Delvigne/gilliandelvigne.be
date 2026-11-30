@@ -1,4 +1,4 @@
-import { NavEntry } from "@/types/navigation";
+import type { NavEntry } from "@/types/navigation";
 
 /**
  * Locale-invariant site metadata.

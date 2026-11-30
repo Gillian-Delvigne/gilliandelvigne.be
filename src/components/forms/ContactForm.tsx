@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useActionState } from "react";
 import { useTranslations } from "next-intl";
-import { ContactFormState, Phase, phaseTime } from "@/types/contact";
+import { type ContactFormState, type Phase, phaseTime } from "@/types/contact";
 import HoneyPot from "../ui/HoneyPot";
 import Field from "../ui/Field";
 import Button from "../ui/Button";
