@@ -3,7 +3,7 @@ import type { Field } from "@/content/fields";
 import { yearOf } from "@/lib/yearOf";
 
 export const TIMELINE_WIDTH = 1080;
-export const TIMELINE_HEIGHT = 320;
+export const TIMELINE_HEIGHT = 308;
 export const GUT = 150;
 export const PAD = 20;
 export const STAGE_LINE_WIDTH = 3;
