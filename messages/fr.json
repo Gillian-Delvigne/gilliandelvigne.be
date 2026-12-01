@@ -307,7 +307,7 @@
 			"list": {
 				"heading": "Le parcours, étape par étape"
 			},
-			"point": "difficulté {score} / {max}"
+			"point": "{year} <dot></dot> difficulté {score} / {max}"
 		}
 	}
 }

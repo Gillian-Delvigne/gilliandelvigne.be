@@ -307,7 +307,7 @@
 			"list": {
 				"heading": "The career, step by step"
 			},
-			"point": "difficulty {score} / {max}"
+			"point": "{year} <dot></dot> difficulty {score} / {max}"
 		}
 	}
 }

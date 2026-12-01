@@ -18,6 +18,7 @@ import { TimelinePoints } from "./TimelinePoints";
 import { TimelineAxis } from "./TimelineAxis";
 import { TimelineMarkers } from "./TimelineMarkers";
 import { TimelineTurns } from "./TimelineTurns";
+import { TimelineTooltip, type Tooltip } from "./TimelineTooltip";
 
 export const TimelineView = ({
     points,
@@ -28,8 +29,10 @@ export const TimelineView = ({
 }) => {
     const [pinnedTurn, setPinnedTurn] = useState<Turn | null>(null);
     const [hoveredTurn, setHoveredTurn] = useState<Turn | null>(null);
+    const [tooltip, setTooltip] = useState<Tooltip | null>(null);
+    const [isTooltipVisible, setIsTooltipVisible] = useState(false);
     const viewbox = `0 0 ${TIMELINE_WIDTH} ${TIMELINE_HEIGHT}`;
-    const getPositionOf = (year: number) => {
+    const getPositionOf = (year: number): number => {
         return (
             GUT +
             positionOf(
@@ -45,37 +48,49 @@ export const TimelineView = ({
         if (turn === pinnedTurn) return setPinnedTurn(null);
         setPinnedTurn(turn);
     };
-
-    const onHover = (turn: Turn | null) => {
-        setHoveredTurn(turn);
-    };
-
+    const onHover = (turn: Turn | null) => setHoveredTurn(turn);
     const activeTurn = hoveredTurn ?? pinnedTurn;
+
+    const onPointEnter = (point: TimelinePoint, x: number, y: number) => {
+        setIsTooltipVisible(true);
+        setTooltip({ point, x, y });
+    };
+    const onPointLeave = () => {
+        setIsTooltipVisible(false);
+    };
 
     return (
         <div>
-            <svg viewBox={viewbox} xmlns="http://www.w3.org/2000/svg">
-                <TimelineFieldLabels today={today} />
-                <TimelineStages
-                    today={today}
-                    getPositionOf={getPositionOf}
-                    activeTurn={activeTurn}
+            <div className="relative">
+                <svg viewBox={viewbox} xmlns="http://www.w3.org/2000/svg">
+                    <TimelineFieldLabels today={today} />
+                    <TimelineStages
+                        today={today}
+                        getPositionOf={getPositionOf}
+                        activeTurn={activeTurn}
+                    />
+                    <TimelinePoints
+                        points={points}
+                        today={today}
+                        getPositionOf={getPositionOf}
+                        activeTurn={activeTurn}
+                        onPointEnter={onPointEnter}
+                        onPointLeave={onPointLeave}
+                    />
+                    <TimelineAxis today={today} getPositionOf={getPositionOf} />
+                    <TimelineMarkers
+                        today={today}
+                        getPositionOf={getPositionOf}
+                        activeTurn={activeTurn}
+                        onPin={onPin}
+                        onHover={onHover}
+                    />
+                </svg>
+                <TimelineTooltip
+                    tooltip={tooltip}
+                    isTooltipVisible={isTooltipVisible}
                 />
-                <TimelinePoints
-                    points={points}
-                    today={today}
-                    getPositionOf={getPositionOf}
-                    activeTurn={activeTurn}
-                />
-                <TimelineAxis today={today} getPositionOf={getPositionOf} />
-                <TimelineMarkers
-                    today={today}
-                    getPositionOf={getPositionOf}
-                    activeTurn={activeTurn}
-                    onPin={onPin}
-                    onHover={onHover}
-                />
-            </svg>
+            </div>
             <TimelineTurns
                 today={today}
                 pinned={pinnedTurn}
