@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import type { TimelinePoint } from "@/lib/timeline";
 import type { Turn } from "@/data/timeline";
 import { positionOf } from "@/lib/positionOf";
@@ -19,6 +20,8 @@ import { TimelineAxis } from "./TimelineAxis";
 import { TimelineMarkers } from "./TimelineMarkers";
 import { TimelineTurns } from "./TimelineTurns";
 import { TimelineTooltip, type Tooltip } from "./TimelineTooltip";
+import { IconOpen, IconPreview } from "@/components/icons/icons";
+import { Hints, type HintProps } from "../Hints";
 
 export const TimelineView = ({
     points,
@@ -27,6 +30,7 @@ export const TimelineView = ({
     points: TimelinePoint[];
     today: Date;
 }) => {
+    const t = useTranslations("About.timeline");
     const [pinnedTurn, setPinnedTurn] = useState<Turn | null>(null);
     const [hoveredTurn, setHoveredTurn] = useState<Turn | null>(null);
     const [tooltip, setTooltip] = useState<Tooltip | null>(null);
@@ -59,41 +63,65 @@ export const TimelineView = ({
         setIsTooltipVisible(false);
     };
 
+    const pointHints: HintProps[] = [
+        {
+            context: "mouse",
+            icon: IconPreview,
+            text: t.rich("hints.points.mouse.preview"),
+        },
+        {
+            context: "mouse",
+            icon: IconOpen,
+            text: t.rich("hints.points.mouse.open"),
+        },
+        {
+            context: "touch",
+            icon: IconOpen,
+            text: t.rich("hints.points.touch.open"),
+        },
+    ];
+
     return (
         <div>
-            <div className="rounded-card border border-(--line) p-8">
-                <div className="relative">
-                    <svg viewBox={viewbox} xmlns="http://www.w3.org/2000/svg">
-                        <TimelineFieldLabels today={today} />
-                        <TimelineStages
-                            today={today}
-                            getPositionOf={getPositionOf}
-                            activeTurn={activeTurn}
+            <div className="group/hints">
+                <Hints hints={pointHints} />
+                <div className="rounded-card border border-(--line) p-8">
+                    <div className="relative">
+                        <svg
+                            viewBox={viewbox}
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <TimelineFieldLabels today={today} />
+                            <TimelineStages
+                                today={today}
+                                getPositionOf={getPositionOf}
+                                activeTurn={activeTurn}
+                            />
+                            <TimelinePoints
+                                points={points}
+                                today={today}
+                                getPositionOf={getPositionOf}
+                                activeTurn={activeTurn}
+                                onPointEnter={onPointEnter}
+                                onPointLeave={onPointLeave}
+                            />
+                            <TimelineAxis
+                                today={today}
+                                getPositionOf={getPositionOf}
+                            />
+                            <TimelineMarkers
+                                today={today}
+                                getPositionOf={getPositionOf}
+                                activeTurn={activeTurn}
+                                onPin={onPin}
+                                onHover={onHover}
+                            />
+                        </svg>
+                        <TimelineTooltip
+                            tooltip={tooltip}
+                            isTooltipVisible={isTooltipVisible}
                         />
-                        <TimelinePoints
-                            points={points}
-                            today={today}
-                            getPositionOf={getPositionOf}
-                            activeTurn={activeTurn}
-                            onPointEnter={onPointEnter}
-                            onPointLeave={onPointLeave}
-                        />
-                        <TimelineAxis
-                            today={today}
-                            getPositionOf={getPositionOf}
-                        />
-                        <TimelineMarkers
-                            today={today}
-                            getPositionOf={getPositionOf}
-                            activeTurn={activeTurn}
-                            onPin={onPin}
-                            onHover={onHover}
-                        />
-                    </svg>
-                    <TimelineTooltip
-                        tooltip={tooltip}
-                        isTooltipVisible={isTooltipVisible}
-                    />
+                    </div>
                 </div>
             </div>
             <TimelineTurns

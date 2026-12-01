@@ -118,6 +118,12 @@ export const IconBrowse = ({ className }: IconProps) => (
     </Icon>
 );
 
+export const IconOpen = ({ className }: IconProps) => (
+    <Icon className={className}>
+        <path d="M18 6 16.57 7.393 24.15 15 4 15 4 17 24.15 17 16.57 24.573 18 26 28 16 18 6z" />
+    </Icon>
+);
+
 const BAR = { x: -13.142, y: -1, width: 26.284, height: 2 };
 
 export const IconMenu = ({ className }: IconProps) => (

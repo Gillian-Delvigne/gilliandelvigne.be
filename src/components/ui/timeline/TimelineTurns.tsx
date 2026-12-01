@@ -24,27 +24,27 @@ export const TimelineTurns = ({
         {
             context: "mouse",
             icon: IconPreview,
-            text: t.rich("hints.mouse.preview"),
+            text: t.rich("hints.turns.mouse.preview"),
         },
         {
             context: "mouse",
             icon: IconPin,
-            text: t.rich("hints.mouse.pin"),
+            text: t.rich("hints.turns.mouse.pin"),
         },
         {
             context: "touch",
             icon: IconPin,
-            text: t.rich("hints.touch.pin"),
+            text: t.rich("hints.turns.touch.pin"),
         },
         {
             context: "keyboard",
             icon: IconBrowse,
-            text: t.rich("hints.keyboard.browse", HINT_TAGS),
+            text: t.rich("hints.turns.keyboard.browse", HINT_TAGS),
         },
         {
             context: "keyboard",
             icon: IconPin,
-            text: t.rich("hints.keyboard.pin", HINT_TAGS),
+            text: t.rich("hints.turns.keyboard.pin", HINT_TAGS),
         },
     ];
 

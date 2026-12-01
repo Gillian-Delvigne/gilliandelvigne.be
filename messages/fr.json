@@ -292,16 +292,27 @@
 				}
 			},
 			"hints": {
-				"mouse": {
-					"preview": "survoler : aperçu",
-					"pin": "cliquer : épingler"
+				"turns": {
+					"mouse": {
+						"preview": "survoler : aperçu",
+						"pin": "cliquer : épingler"
+					},
+					"touch": {
+						"pin": "toucher : épingler"
+					},
+					"keyboard": {
+						"browse": "<kbd>Tab</kbd> : parcourir",
+						"pin": "<kbd>Entrée</kbd> : épingler"
+					}
 				},
-				"touch": {
-					"pin": "toucher : épingler"
-				},
-				"keyboard": {
-					"browse": "<kbd>Tab</kbd> : parcourir",
-					"pin": "<kbd>Entrée</kbd> : épingler"
+				"points": {
+					"mouse": {
+						"preview": "survoler un point : aperçu",
+						"open": "cliquer : ouvrir le projet"
+					},
+					"touch": {
+						"open": "toucher un point : ouvrir le projet"
+					}
 				}
 			},
 			"list": {
