@@ -2,6 +2,8 @@ import { useTranslations } from "next-intl";
 import { TURNS, type Turn } from "@/data/timeline";
 import { messageOf } from "@/lib/timeline";
 import { TURN_CN } from "./layout";
+import { IconBrowse, IconPin, IconPreview } from "@/components/icons/icons";
+import { Hints, HINT_TAGS, type HintProps } from "../Hints";
 
 interface TimelineTurnsProps {
     today: Date;
@@ -18,17 +20,43 @@ export const TimelineTurns = ({
 }: TimelineTurnsProps) => {
     const t = useTranslations("About.timeline");
 
+    const hints: HintProps[] = [
+        {
+            context: "mouse",
+            icon: IconPreview,
+            text: t.rich("hints.mouse.preview"),
+        },
+        {
+            context: "mouse",
+            icon: IconPin,
+            text: t.rich("hints.mouse.pin"),
+        },
+        {
+            context: "touch",
+            icon: IconPin,
+            text: t.rich("hints.touch.pin"),
+        },
+        {
+            context: "keyboard",
+            icon: IconBrowse,
+            text: t.rich("hints.keyboard.browse", HINT_TAGS),
+        },
+        {
+            context: "keyboard",
+            icon: IconPin,
+            text: t.rich("hints.keyboard.pin", HINT_TAGS),
+        },
+    ];
+
     return (
-        <div>
+        <div className="group/hints">
             <p
                 id="turn-heading"
                 className="mt-7 font-mono font-medium text-2xs tracking-label uppercase text-dim"
             >
                 {t("turns.heading")}
-                <span className="normal-case tracking-normal opacity-80">
-                    {t("turns.hint")}
-                </span>
             </p>
+            <Hints hints={hints} />
             <ol
                 aria-labelledby="turn-heading"
                 className="mt-3 grid grid-cols-3 gap-7"

@@ -278,7 +278,6 @@
 			},
 			"turns": {
 				"heading": "Trois virages",
-				"hint": "choisir un virage allume sa période et ses projets",
 				"code": {
 					"title": "Le code entre dans le métier",
 					"body": "Chez Van In/De Boeck et Érasme, je travaille sur les manuels numériques et les plateformes d'apprentissage (LMS). À la Croix-Rouge, je prends à ma charge certaines initiatives de développement. Je code en autodidacte."
@@ -290,6 +289,19 @@
 				"fulltime": {
 					"title": "La programmation à temps plein",
 					"body": "42 Belgium, Technobel, Elausys : des projets livrés, la pratique s'approfondit."
+				}
+			},
+			"hints": {
+				"mouse": {
+					"preview": "survoler : aperçu",
+					"pin": "cliquer : épingler"
+				},
+				"touch": {
+					"pin": "toucher : épingler"
+				},
+				"keyboard": {
+					"browse": "<kbd>Tab</kbd> : parcourir",
+					"pin": "<kbd>Entrée</kbd> : épingler"
 				}
 			},
 			"list": {

@@ -278,7 +278,6 @@
 			},
 			"turns": {
 				"heading": "Three turns",
-				"hint": "choosing a turn lights up its period and its projects",
 				"code": {
 					"title": "Code enters the job",
 					"body": "At Van In/De Boeck and Érasme, I work on digital textbooks and learning platforms (LMS). At the Red Cross, I take charge of some development initiatives. I teach myself to code."
@@ -290,6 +289,19 @@
 				"fulltime": {
 					"title": "Programming full time",
 					"body": "42 Belgium, Technobel, Elausys: projects delivered, a practice that deepens."
+				}
+			},
+			"hints": {
+				"mouse": {
+					"preview": "hover: preview",
+					"pin": "click: pin"
+				},
+				"touch": {
+					"pin": "tap: pin"
+				},
+				"keyboard": {
+					"browse": "<kbd>Tab</kbd>: browse",
+					"pin": "<kbd>Enter</kbd>: pin"
 				}
 			},
 			"list": {
