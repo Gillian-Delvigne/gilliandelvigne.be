@@ -25,7 +25,7 @@ export const AboutCard = async ({ lang }: { lang: Locale }) => {
                 <h2 id="card-heading" className="sr-only">
                     {SITE.author}
                 </h2>
-                <BrandMark className="h-brand w-auto self-start text-ink" />
+                <BrandMark className="h-auto w-full self-start text-ink sm:h-brand sm:w-auto" />
                 <p className="font-mono font-medium text-2xs leading-body tracking-label uppercase text-dim">
                     {t("role")}
                 </p>
