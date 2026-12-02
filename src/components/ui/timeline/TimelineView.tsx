@@ -81,44 +81,42 @@ export const TimelineView = ({
         <div>
             <div className="group/hints">
                 <Hints hints={pointHints} />
-                <div className="rounded-card border border-(--line) p-8">
-                    <div className="relative">
-                        <svg
-                            viewBox={viewbox}
-                            xmlns="http://www.w3.org/2000/svg"
-                            aria-hidden="true"
-                        >
-                            <TimelineFieldLabels today={today} />
-                            <TimelineStages
-                                today={today}
-                                getPositionOf={getPositionOf}
-                                activeTurn={activeTurn}
-                            />
-                            <TimelinePoints
-                                points={points}
-                                today={today}
-                                getPositionOf={getPositionOf}
-                                activeTurn={activeTurn}
-                                onPointEnter={onPointEnter}
-                                onPointLeave={onPointLeave}
-                            />
-                            <TimelineAxis
-                                today={today}
-                                getPositionOf={getPositionOf}
-                            />
-                            <TimelineMarkers
-                                today={today}
-                                getPositionOf={getPositionOf}
-                                activeTurn={activeTurn}
-                                onPin={setPinnedTurn}
-                                onHover={setHoveredTurn}
-                            />
-                        </svg>
-                        <TimelineTooltip
-                            tooltip={tooltip}
-                            isTooltipVisible={isTooltipVisible}
+                <div className="relative">
+                    <svg
+                        viewBox={viewbox}
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                    >
+                        <TimelineFieldLabels today={today} />
+                        <TimelineStages
+                            today={today}
+                            getPositionOf={getPositionOf}
+                            activeTurn={activeTurn}
                         />
-                    </div>
+                        <TimelinePoints
+                            points={points}
+                            today={today}
+                            getPositionOf={getPositionOf}
+                            activeTurn={activeTurn}
+                            onPointEnter={onPointEnter}
+                            onPointLeave={onPointLeave}
+                        />
+                        <TimelineAxis
+                            today={today}
+                            getPositionOf={getPositionOf}
+                        />
+                        <TimelineMarkers
+                            today={today}
+                            getPositionOf={getPositionOf}
+                            activeTurn={activeTurn}
+                            onPin={setPinnedTurn}
+                            onHover={setHoveredTurn}
+                        />
+                    </svg>
+                    <TimelineTooltip
+                        tooltip={tooltip}
+                        isTooltipVisible={isTooltipVisible}
+                    />
                 </div>
             </div>
             <TimelinePeriods
