@@ -258,7 +258,7 @@
 				},
 				"van-in": {
 					"name": "Van In/De Boeck",
-					"description": "ICT editorial assistant: textbooks from print to digital (platforms and interactive books)."
+					"description": "ICT editorial assistant: platforms and interactive books."
 				},
 				"red-cross": {
 					"name": "Red Cross",
@@ -289,31 +289,18 @@
 				"heading": "Three periods",
 				"code": {
 					"title": "Code enters the job",
-					"body": "Digital textbooks, learning platforms, first projects coded on my own."
+					"story": "At Van In/De Boeck, textbooks move from print to digital, and development becomes part of my job. At the Red Cross, I design digital training for varied audiences (staff, volunteers, the general public): the First aid on the road e-learning, designed with subject-matter experts and then built, trained about 90,000 driving-licence candidates from 2018 to 2026. When a tool is missing, I write it (an Angular application for registrations); when it is beyond me, I steer it from the specifications to deployment: the First Aid App passed 25,000 users."
 				},
 				"both": {
 					"title": "Two paths side by side",
-					"body": "I build websites as a freelancer alongside my expertise in learning technology."
+					"story": "As a learning technologist at ULB and CPFB, I design the virtual teaching pharmacy of the Faculty of Pharmacy, run Moodle and Azure, and help trainers move to digital. As a freelancer, I deliver my first websites. Either way, I start from the users: pharmacy students, a joiner, a training organisation."
 				},
 				"fulltime": {
 					"title": "Programming full time",
-					"body": "Two courses and delivered projects: a practice that deepens."
+					"story": "I make code my job: tired of outsourcing complex, costly developments that always miss the need a little, I train at 42 Belgium for the foundations and at Technobel for Odoo, then move into production at Elausys. AI now writes part of the code; what remains is deciding what to build, and answering for it once it is live. That is what teaching prepared me for: understanding the use before designing."
 				}
 			},
 			"hints": {
-				"turns": {
-					"mouse": {
-						"preview": "hover: preview",
-						"pin": "click: pin"
-					},
-					"touch": {
-						"pin": "tap: pin"
-					},
-					"keyboard": {
-						"browse": "<kbd>Tab</kbd>: browse",
-						"pin": "<kbd>Enter</kbd>: pin"
-					}
-				},
 				"points": {
 					"mouse": {
 						"preview": "hover a dot: preview",
@@ -322,12 +309,17 @@
 					"touch": {
 						"open": "tap a dot: open the project"
 					}
+				},
+				"tabs": {
+					"keyboard": "<kbd>←</kbd> <kbd>→</kbd>: change period"
 				}
 			},
 			"list": {
 				"heading": "My career, step by step",
-				"today": "Today",
-				"ask": "A need? A project?",
+				"today": "Today"
+			},
+			"cta": {
+				"ask": "A need? A project? I reply within two working days, with first ideas.",
 				"contact": "Get in touch"
 			},
 			"point": "{year} <dot></dot> difficulty {score} / {max}"

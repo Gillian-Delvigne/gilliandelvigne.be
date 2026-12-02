@@ -16,6 +16,7 @@ import {
     rowsOf,
     shapeOf,
     shouldLightUp,
+    stagesOf,
     toTimelinePoints,
     type TimelinePoint,
 } from "./timeline";
@@ -285,5 +286,16 @@ describe("railsOf", () => {
     });
     test("development ends on the last row", () => {
         expect(rails[4][0].development).toBe("end");
+    });
+});
+
+describe("stagesOf", () => {
+    test("lists the stages of a period in order of their start", () => {
+        const fulltime = TURNS.find((turn) => turn.name === "fulltime")!;
+        expect(stagesOf(fulltime).map(([step]) => step)).toEqual([
+            "42-belgium",
+            "elausys",
+            "technobel",
+        ]);
     });
 });

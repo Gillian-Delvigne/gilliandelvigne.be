@@ -74,10 +74,13 @@ export const MARKER_CN = {
     labelRest: "fill-dim",
     labelLit: "fill-warm",
 };
-export const TURN_CN = {
-    btn: "group flex flex-col w-full gap-2.5 pt-3.5 text-left cursor-pointer border-t border-(--line-soft) transition-colors duration-150 aria-pressed:border-t-warm focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-4 focus-visible:rounded-sm hover:border-t-warm",
-    nb: "grid size-5 shrink-0 place-items-center rounded-full border border-(--line-abs) font-mono font-semibold text-2xs text-dim transition-colors duration-150 group-aria-pressed:border-warm group-aria-pressed:text-warm group-hover:border-warm group-hover:text-warm",
-    period: "font-mono font-medium text-2xs text-dim",
-    title: "block font-semibold text-sm leading-ui",
-    body: "block mt-1 text-sm leading-body text-dim",
+export const PERIOD_CN = {
+    tab: "group flex flex-col gap-2 border-t-2 pt-3 text-left cursor-pointer transition-colors duration-(--dur-micro) ease-(--ease-out) focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-4 focus-visible:rounded-sm aria-selected:border-warm not-aria-selected:border-transparent not-aria-selected:hover:border-(--line)",
+    badge: "grid size-5 shrink-0 place-items-center rounded-full border font-mono font-semibold text-2xs transition-colors duration-(--dur-micro) group-aria-selected:border-warm group-aria-selected:text-warm group-not-aria-selected:border-(--line-abs) group-not-aria-selected:text-dim group-hover:border-warm group-hover:text-warm",
+    title: "block font-semibold text-sm leading-ui transition-colors duration-(--dur-micro) group-aria-selected:text-ink group-not-aria-selected:text-dim group-hover:text-ink",
+    panel: "col-start-1 row-start-1 max-w-(--measure-lead) transition-opacity duration-(--dur-land) ease-(--ease-out) focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-4 focus-visible:rounded-sm",
 };
+export const CHIP_CN =
+    "inline-flex min-h-9 items-center gap-1.5 rounded-md border border-(--line) px-3 py-1.5 font-medium text-sm text-ink transition-colors duration-(--dur-micro) hover:border-(--brand-border) focus-visible:outline-2 focus-visible:outline-brand pointer-coarse:min-h-(--size-target)";
+export const CONTACT_CN =
+    "inline-flex items-center gap-1.5 text-brand underline decoration-(--brand-border) underline-offset-3 focus-visible:outline-2 focus-visible:outline-brand pointer-coarse:min-h-(--size-target)";

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import type { TimelinePoint } from "@/lib/timeline";
-import type { Turn } from "@/data/timeline";
+import { TURNS, type Turn } from "@/data/timeline";
 import { positionOf } from "@/lib/positionOf";
 import { yearOf } from "@/lib/yearOf";
 import {
@@ -18,7 +18,7 @@ import { TimelineStages } from "./TimelineStages";
 import { TimelinePoints } from "./TimelinePoints";
 import { TimelineAxis } from "./TimelineAxis";
 import { TimelineMarkers } from "./TimelineMarkers";
-import { TimelineTurns } from "./TimelineTurns";
+import { TimelinePeriods } from "./TimelinePeriods";
 import { TimelineTooltip, type Tooltip } from "./TimelineTooltip";
 import { IconOpen, IconPreview } from "@/components/icons/icons";
 import { Hints, type HintProps } from "../Hints";
@@ -48,12 +48,8 @@ export const TimelineView = ({
         );
     };
 
-    const onPin = (turn: Turn) => {
-        if (turn === pinnedTurn) return setPinnedTurn(null);
-        setPinnedTurn(turn);
-    };
-    const onHover = (turn: Turn | null) => setHoveredTurn(turn);
-    const activeTurn = hoveredTurn ?? pinnedTurn;
+    const selectedTurn = pinnedTurn ?? TURNS[TURNS.length - 1];
+    const activeTurn = hoveredTurn ?? selectedTurn;
 
     const onPointEnter = (point: TimelinePoint, x: number, y: number) => {
         setIsTooltipVisible(true);
@@ -114,8 +110,8 @@ export const TimelineView = ({
                                 today={today}
                                 getPositionOf={getPositionOf}
                                 activeTurn={activeTurn}
-                                onPin={onPin}
-                                onHover={onHover}
+                                onPin={setPinnedTurn}
+                                onHover={setHoveredTurn}
                             />
                         </svg>
                         <TimelineTooltip
@@ -125,11 +121,11 @@ export const TimelineView = ({
                     </div>
                 </div>
             </div>
-            <TimelineTurns
+            <TimelinePeriods
                 today={today}
-                pinned={pinnedTurn}
-                onPin={onPin}
-                onHover={onHover}
+                selected={selectedTurn}
+                onSelect={setPinnedTurn}
+                onPreview={setHoveredTurn}
             />
         </div>
     );

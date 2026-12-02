@@ -4,12 +4,14 @@ import { cn } from "@/lib/cn";
 import {
     messageOf,
     railsOf,
+    stagesOf,
     type Rail,
     type TimelinePoint,
 } from "@/lib/timeline";
 import { STAGE_ENTRIES, TURNS, type Stage, type Step } from "@/data/timeline";
 import { FIELDS, type Field } from "@/content/fields";
 import { IconOpen } from "@/components/icons/icons";
+import { CHIP_CN, CONTACT_CN } from "./layout";
 
 type Entry = [Step, Stage];
 
@@ -17,12 +19,6 @@ const LEGEND_CN: Record<Field, string> = {
     pedagogy: "bg-ink",
     development: "bg-brand",
 };
-
-const CHIP_CN =
-    "inline-flex min-h-9 items-center gap-1.5 rounded-md border border-(--line) px-3 py-1.5 font-medium text-sm text-ink transition-colors duration-(--dur-micro) hover:border-(--brand-border) focus-visible:outline-2 focus-visible:outline-brand pointer-coarse:min-h-(--size-target)";
-
-const CONTACT_CN =
-    "inline-flex items-center gap-1.5 text-brand underline decoration-(--brand-border) underline-offset-3 focus-visible:outline-2 focus-visible:outline-brand pointer-coarse:min-h-(--size-target)";
 
 const byStart = ([, a]: Entry, [, b]: Entry): number =>
     a.start.getTime() - b.start.getTime();
@@ -108,12 +104,7 @@ export const TimelineList = ({
     const prologue = STAGE_ENTRIES.filter(
         ([step]) => !inPeriods.has(step),
     ).toSorted(byStart);
-    const periods = TURNS.map((turn) => ({
-        turn,
-        stages: STAGE_ENTRIES.filter(([step]) =>
-            turn.stages.includes(step),
-        ).toSorted(byStart),
-    }));
+    const periods = TURNS.map((turn) => ({ turn, stages: stagesOf(turn) }));
     const todayFields = TURNS[TURNS.length - 1].fields;
     const rails = railsOf([
         prologue.map(([, stage]) => [stage.field]),
@@ -182,7 +173,7 @@ export const TimelineList = ({
                                         {t(`turns.${turn.name}.title`)}
                                     </h3>
                                     <p className="text-sm leading-body text-dim">
-                                        {t(`turns.${turn.name}.body`)}
+                                        {t(`turns.${turn.name}.story`)}
                                     </p>
                                 </div>
                                 <ol>
@@ -214,9 +205,9 @@ export const TimelineList = ({
                             {t("list.today")}
                         </p>
                         <p className="mt-1 text-sm text-dim">
-                            {t("list.ask")}{" "}
+                            {t("cta.ask")}{" "}
                             <Link href="/contact" className={CONTACT_CN}>
-                                {t("list.contact")}
+                                {t("cta.contact")}
                                 <IconOpen className="size-icon-xs" />
                             </Link>
                         </p>
