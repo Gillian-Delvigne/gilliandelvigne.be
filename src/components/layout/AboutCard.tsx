@@ -39,8 +39,19 @@ export const AboutCard = async ({ lang }: { lang: Locale }) => {
                 <p className="mt-3 max-w-(--measure-prose) text-base leading-body text-ink">
                     {t("shift")}
                 </p>
+                <p className="mt-5 text-sm leading-body text-dim">
+                    {t("ask")}
+                </p>
             </div>
-            <div className="about-card-action">
+            <div className="about-card-action flex flex-wrap gap-3">
+                <Button
+                    href="/contact"
+                    variant="primary"
+                    className="max-sm:w-full max-sm:justify-center"
+                >
+                    {t("contact")}
+                    <IconArrowRight className="size-icon-xs" />
+                </Button>
                 <Button
                     href={`/cv/${lang}/cv-delvigne-${lang}.pdf`}
                     download

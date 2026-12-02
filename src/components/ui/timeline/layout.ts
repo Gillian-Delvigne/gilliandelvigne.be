@@ -75,10 +75,10 @@ export const MARKER_CN = {
     labelLit: "fill-warm",
 };
 export const PERIOD_CN = {
-    tab: "group flex flex-col gap-2 border-t-2 pt-3 text-left cursor-pointer transition-colors duration-(--dur-micro) ease-(--ease-out) focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-4 focus-visible:rounded-sm aria-selected:border-warm not-aria-selected:border-transparent not-aria-selected:hover:border-(--line)",
+    tab: "group -mb-px flex flex-col gap-2 border-b-2 pb-3 text-left cursor-pointer transition-colors duration-(--dur-micro) ease-(--ease-out) focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-4 focus-visible:rounded-sm aria-selected:border-warm not-aria-selected:border-transparent not-aria-selected:hover:border-(--line)",
     badge: "grid size-5 shrink-0 place-items-center rounded-full border font-mono font-semibold text-2xs transition-colors duration-(--dur-micro) group-aria-selected:border-warm group-aria-selected:text-warm group-not-aria-selected:border-(--line-abs) group-not-aria-selected:text-dim group-hover:border-warm group-hover:text-warm",
     title: "block font-semibold text-sm leading-ui transition-colors duration-(--dur-micro) group-aria-selected:text-ink group-not-aria-selected:text-dim group-hover:text-ink",
-    panel: "col-start-1 row-start-1 max-w-(--measure-lead) transition-opacity duration-(--dur-land) ease-(--ease-out) focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-4 focus-visible:rounded-sm",
+    panel: "col-start-1 row-start-1 transition-opacity duration-(--dur-land) ease-(--ease-out) focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-4 focus-visible:rounded-sm",
 };
 export const CHIP_CN =
     "inline-flex min-h-9 items-center gap-1.5 rounded-md border border-(--line) px-3 py-1.5 font-medium text-sm text-ink transition-colors duration-(--dur-micro) hover:border-(--brand-border) focus-visible:outline-2 focus-visible:outline-brand pointer-coarse:min-h-(--size-target)";

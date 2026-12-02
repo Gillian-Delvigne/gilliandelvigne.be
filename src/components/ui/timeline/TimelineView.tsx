@@ -20,8 +20,13 @@ import { TimelineAxis } from "./TimelineAxis";
 import { TimelineMarkers } from "./TimelineMarkers";
 import { TimelinePeriods } from "./TimelinePeriods";
 import { TimelineTooltip, type Tooltip } from "./TimelineTooltip";
-import { IconOpen, IconPreview } from "@/components/icons/icons";
-import { Hints, type HintProps } from "../Hints";
+import {
+    IconBrowse,
+    IconOpen,
+    IconPin,
+    IconPreview,
+} from "@/components/icons/icons";
+import { Hints, HINT_TAGS, type HintProps } from "../Hints";
 
 export const TimelineView = ({
     points,
@@ -59,67 +64,76 @@ export const TimelineView = ({
         setIsTooltipVisible(false);
     };
 
-    const pointHints: HintProps[] = [
+    const figureHints: HintProps[] = [
         {
             context: "mouse",
             icon: IconPreview,
-            text: t.rich("hints.points.mouse.preview"),
+            text: t.rich("hints.figure.mouse.read"),
         },
         {
             context: "mouse",
-            icon: IconOpen,
-            text: t.rich("hints.points.mouse.open"),
+            icon: IconPin,
+            text: t.rich("hints.figure.mouse.choose"),
         },
         {
             context: "touch",
             icon: IconOpen,
-            text: t.rich("hints.points.touch.open"),
+            text: t.rich("hints.figure.touch.open"),
+        },
+        {
+            context: "touch",
+            icon: IconPin,
+            text: t.rich("hints.figure.touch.choose"),
+        },
+        {
+            context: "keyboard",
+            icon: IconBrowse,
+            text: t.rich("hints.figure.keyboard", HINT_TAGS),
         },
     ];
 
     return (
-        <div>
-            <div className="group/hints">
-                <Hints hints={pointHints} />
-                <div className="relative">
-                    <svg
-                        viewBox={viewbox}
-                        xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true"
-                    >
-                        <TimelineFieldLabels today={today} />
-                        <TimelineStages
-                            today={today}
-                            getPositionOf={getPositionOf}
-                            activeTurn={activeTurn}
-                        />
-                        <TimelinePoints
-                            points={points}
-                            today={today}
-                            getPositionOf={getPositionOf}
-                            activeTurn={activeTurn}
-                            onPointEnter={onPointEnter}
-                            onPointLeave={onPointLeave}
-                        />
-                        <TimelineAxis
-                            today={today}
-                            getPositionOf={getPositionOf}
-                        />
-                        <TimelineMarkers
-                            today={today}
-                            getPositionOf={getPositionOf}
-                            activeTurn={activeTurn}
-                            onPin={setPinnedTurn}
-                            onHover={setHoveredTurn}
-                        />
-                    </svg>
-                    <TimelineTooltip
-                        tooltip={tooltip}
-                        isTooltipVisible={isTooltipVisible}
+        <div className="group/hints">
+            <Hints hints={figureHints} />
+            <div className="relative">
+                <svg
+                    viewBox={viewbox}
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                >
+                    <TimelineFieldLabels today={today} />
+                    <TimelineStages
+                        today={today}
+                        getPositionOf={getPositionOf}
+                        activeTurn={activeTurn}
                     />
-                </div>
+                    <TimelinePoints
+                        points={points}
+                        today={today}
+                        getPositionOf={getPositionOf}
+                        activeTurn={activeTurn}
+                        onPointEnter={onPointEnter}
+                        onPointLeave={onPointLeave}
+                    />
+                    <TimelineAxis
+                        today={today}
+                        getPositionOf={getPositionOf}
+                    />
+                    <TimelineMarkers
+                        today={today}
+                        getPositionOf={getPositionOf}
+                        activeTurn={activeTurn}
+                        onPin={setPinnedTurn}
+                        onHover={setHoveredTurn}
+                    />
+                </svg>
+                <TimelineTooltip
+                    tooltip={tooltip}
+                    isTooltipVisible={isTooltipVisible}
+                />
             </div>
             <TimelinePeriods
+                points={points}
                 today={today}
                 selected={selectedTurn}
                 onSelect={setPinnedTurn}

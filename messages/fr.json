@@ -250,77 +250,81 @@
 			"stages": {
 				"education": {
 					"name": "Langues et lettres",
+					"role": "Études universitaires",
 					"description": "Des études de lettres ; le code, déjà, en autodidacte depuis mes 15 ans."
 				},
 				"editorial": {
 					"name": "UNamur et édition",
+					"role": "Conseiller pédagogique, puis assistant d'édition",
 					"description": "Conseiller pédagogique à l'UNamur, puis assistant d'édition, en littérature et en droit."
 				},
 				"van-in": {
 					"name": "Van In/De Boeck",
+					"role": "Assistant d'édition ICT",
 					"description": "Assistant d'édition ICT : plateformes et livres interactifs."
 				},
 				"red-cross": {
 					"name": "Croix-Rouge",
+					"role": "Digital Learning Manager",
 					"description": "Digital Learning Manager : dispositifs de formation, transition numérique, premiers outils codés en interne."
 				},
 				"ulb-cpfb": {
 					"name": "ULB et CPFB",
+					"role": "Ingénieur pédagogique",
 					"description": "Ingénierie pédagogique : dispositifs de formation, simulations et plateformes."
 				},
 				"freelance": {
 					"name": "Freelance",
+					"role": "Développeur web",
 					"description": "Des sites sur mesure pour des clients, de l'identité visuelle à la mise en ligne."
 				},
 				"42-belgium": {
 					"name": "42 Belgium",
+					"role": "Étudiant",
 					"description": "École internationale de programmation."
 				},
 				"elausys": {
 					"name": "Elausys",
+					"role": "Développeur full-stack",
 					"description": "Refonte de l'architecture numérique d'une PME de domotique."
 				},
 				"technobel": {
 					"name": "Technobel",
+					"role": "Filière Développeur Odoo",
 					"description": "Développeur Odoo : Python, PostgreSQL, modules métier."
 				}
 			},
 			"turns": {
-				"heading": "Trois périodes",
+				"heading": "Trois périodes professionnelles",
 				"code": {
-					"title": "Le code entre dans le métier",
-					"story": "Chez Van In/De Boeck, les manuels passent du papier au numérique, et le développement entre dans mes fonctions. À la Croix-Rouge, je conçois des formations numériques pour des publics variés (salariés, volontaires, grand public) : l'e-learning de Premiers secours en route, conçu avec les référents métier puis implémenté, a formé environ 90 000 candidats au permis de 2018 à 2026. Quand un outil manque, je l'écris (une application Angular pour les inscriptions) ; quand il me dépasse, je le pilote du cahier des charges au déploiement : l'application Premiers Secours a passé les 25 000 utilisateurs."
+					"title": "Le code s'invite dans le métier",
+					"story": "En 2014, chez Van In/De Boeck, les manuels passent du papier au numérique, et le développement entre dans mes fonctions. En 2017, à la Croix-Rouge, je conçois des formations numériques pour des publics variés (salariés, volontaires, grand public) : l'e-learning de Premiers secours en route, conçu avec les référents métier puis implémenté, a formé environ 90 000 candidats au permis de 2018 à 2026. Quand un outil manque, je l'écris (une application Angular pour les inscriptions) ; quand il me dépasse, je le pilote du cahier des charges au déploiement : l'application Premiers Secours a passé les 25 000 utilisateurs."
 				},
 				"both": {
 					"title": "Deux voies en parallèle",
-					"story": "Techno-pédagogue à l'ULB et au CPFB, je conçois l'officine pédagogique virtuelle de la faculté de pharmacie, j'administre Moodle et Azure, et j'accompagne les formateurs dans leur passage au numérique. En freelance, je livre mes premiers sites. Dans les deux cas, je pars des utilisateurs : des étudiants en pharmacie, un menuisier, un organisme de formation."
+					"story": "En 2021, techno-pédagogue à l'ULB et au CPFB, je conçois l'officine pédagogique virtuelle de la faculté de pharmacie, j'administre Moodle et Azure, et j'accompagne les formateurs dans leur passage au numérique. La même année, en freelance, je livre mes premiers sites. Dans les deux cas, je pars des utilisateurs : des étudiants en pharmacie, un menuisier, un organisme de formation."
 				},
 				"fulltime": {
 					"title": "La programmation à temps plein",
-					"story": "Je fais du code mon métier : las d'externaliser des développements complexes, coûteux et toujours un peu à côté du besoin, je me forme à 42 Belgium pour les fondations et à Technobel pour Odoo, puis je passe à la production chez Elausys. L'IA écrit désormais une part du code ; il reste à décider quoi construire, et à en répondre une fois en ligne. C'est à cela que la pédagogie m'a préparé : comprendre l'usage avant de concevoir."
+					"story": "En 2023, je fais du code mon métier : las d'externaliser des développements complexes, coûteux et toujours un peu à côté du besoin, je me forme à 42 Belgium pour les fondations, je passe à la production chez Elausys en 2025, puis à Odoo chez Technobel en 2026. L'IA écrit désormais une part du code ; il reste à décider quoi construire, et à en répondre une fois en ligne. C'est à cela que la pédagogie m'a préparé : comprendre l'usage avant de concevoir."
 				}
 			},
 			"hints": {
-				"points": {
+				"figure": {
 					"mouse": {
-						"preview": "survoler un point : aperçu",
-						"open": "cliquer : ouvrir le projet"
+						"read": "Survolez un point pour lire le projet, cliquez pour l'ouvrir.",
+						"choose": "Survolez ① ② ③ pour voir une période, cliquez pour lire son récit."
 					},
 					"touch": {
-						"open": "toucher un point : ouvrir le projet"
-					}
-				},
-				"tabs": {
-					"keyboard": "<kbd>←</kbd> <kbd>→</kbd> : changer de période"
+						"open": "Touchez un point pour ouvrir le projet.",
+						"choose": "Touchez ① ② ③ pour lire le récit d'une période."
+					},
+					"keyboard": "<kbd>←</kbd> <kbd>→</kbd> pour changer de période."
 				}
 			},
 			"list": {
 				"heading": "Mon parcours, étape par étape",
 				"today": "Aujourd'hui"
-			},
-			"cta": {
-				"ask": "Un besoin ? Une mission ? Je réponds sous deux jours ouvrables, avec une première piste.",
-				"contact": "Me contacter"
 			},
 			"point": "{year} <dot></dot> difficulté {score} / {max}"
 		},
@@ -328,6 +332,8 @@
 			"role": "Ingénierie pédagogique et logicielle",
 			"body": "Hors écran, je suis le fier papa de deux enfants, un éternel apprenant, un cuisinier enthousiaste et un sportif par nécessité. J'écris aussi à mes heures perdues (des études de lettres ne se quittent pas tout à fait).",
 			"shift": "À l'écran, le techno-pédagogue rédige les spécifications, le développeur écrit (de moins en moins) le code, et mon CV raconte le reste.",
+			"ask": "Un besoin ? Une mission ? Je réponds sous deux jours ouvrables, avec une première piste.",
+			"contact": "Me contacter",
 			"alt": "Gillian Delvigne sourit, bras croisés, en pull bleu marine, dans un jardin au pied des montagnes.",
 			"cv": "Télécharger mon CV (PDF)"
 		}

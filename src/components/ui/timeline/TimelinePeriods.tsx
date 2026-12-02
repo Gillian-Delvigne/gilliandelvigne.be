@@ -2,16 +2,16 @@ import type { KeyboardEvent, PointerEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { messageOf } from "@/lib/timeline";
+import { messageOf, stagesOf, type TimelinePoint } from "@/lib/timeline";
 import { TURNS, type Turn } from "@/data/timeline";
-import { IconBrowse, IconOpen } from "@/components/icons/icons";
-import { Hints, HINT_TAGS } from "../Hints";
-import { CONTACT_CN, PERIOD_CN } from "./layout";
+import { IconOpen } from "@/components/icons/icons";
+import { CHIP_CN, PERIOD_CN } from "./layout";
 
 const tabIdOf = (turn: Turn) => `period-tab-${turn.name}`;
 const panelIdOf = (turn: Turn) => `period-panel-${turn.name}`;
 
 interface TimelinePeriodsProps {
+    points: TimelinePoint[];
     today: Date;
     selected: Turn;
     onSelect: (turn: Turn) => void;
@@ -19,6 +19,7 @@ interface TimelinePeriodsProps {
 }
 
 export const TimelinePeriods = ({
+    points,
     today,
     selected,
     onSelect,
@@ -26,6 +27,10 @@ export const TimelinePeriods = ({
 }: TimelinePeriodsProps) => {
     const t = useTranslations("About.timeline");
     const last = TURNS.length - 1;
+    const projectsOf = (turn: Turn) =>
+        points.filter((point) =>
+            point.stages.some((stage) => turn.stages.includes(stage)),
+        );
 
     const onKeyDown = (event: KeyboardEvent, index: number) => {
         const target = {
@@ -44,30 +49,11 @@ export const TimelinePeriods = ({
     };
 
     return (
-        <div className="group/hints mt-14">
-            <div className="relative">
-                <p
-                    id="period-heading"
-                    className="font-mono font-medium text-2xs tracking-label uppercase text-dim"
-                >
-                    {t("turns.heading")}
-                </p>
-                <div className="absolute top-1/2 right-0 -translate-y-1/2">
-                    <Hints
-                        hints={[
-                            {
-                                context: "keyboard",
-                                icon: IconBrowse,
-                                text: t.rich("hints.tabs.keyboard", HINT_TAGS),
-                            },
-                        ]}
-                    />
-                </div>
-            </div>
+        <div className="mt-8">
             <div
                 role="tablist"
-                aria-labelledby="period-heading"
-                className="mt-4 grid grid-cols-3 gap-7"
+                aria-label={t("turns.heading")}
+                className="grid grid-cols-3 gap-7 border-b border-(--line)"
             >
                 {TURNS.map((turn, index) => (
                     <button
@@ -96,8 +82,8 @@ export const TimelinePeriods = ({
                     </button>
                 ))}
             </div>
-            <div className="mt-10 grid">
-                {TURNS.map((turn, index) => (
+            <div className="grid pt-7">
+                {TURNS.map((turn) => (
                     <div
                         key={turn.name}
                         id={panelIdOf(turn)}
@@ -111,21 +97,39 @@ export const TimelinePeriods = ({
                                 : "invisible opacity-0",
                         )}
                     >
-                        <p className="text-lg leading-body text-ink">
-                            {t(`turns.${turn.name}.story`)}
-                        </p>
-                        {index === last && (
-                            <div className="mt-6 text-sm text-dim">
-                                <p>{t("cta.ask")}</p>
-                                <Link
-                                    href="/contact"
-                                    className={cn(CONTACT_CN, "mt-1.5")}
-                                >
-                                    {t("cta.contact")}
-                                    <IconOpen className="size-icon-xs" />
-                                </Link>
-                            </div>
-                        )}
+                        <div className="flex items-center justify-center gap-12">
+                            <ul className="flex shrink-0 flex-col gap-4 text-sm leading-body">
+                                {stagesOf(turn).map(([step]) => (
+                                    <li key={step}>
+                                        <span className="block font-semibold text-base text-ink">
+                                            {t(`stages.${step}.name`)}
+                                        </span>
+                                        <span className="block text-dim">
+                                            {t(`stages.${step}.role`)}
+                                        </span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <p className="max-w-(--measure-prose) text-base leading-body text-ink text-justify hyphens-auto">
+                                {t(`turns.${turn.name}.story`)}
+                            </p>
+                        </div>
+                        <ul className="mt-8 flex flex-wrap justify-center gap-2">
+                            {projectsOf(turn).map((point) => (
+                                <li key={point.slug}>
+                                    <Link
+                                        href={{
+                                            pathname: "/portfolio/[slug]",
+                                            params: { slug: point.slug },
+                                        }}
+                                        className={CHIP_CN}
+                                    >
+                                        {point.short ?? point.title}
+                                        <IconOpen className="size-icon-xs text-brand" />
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
                 ))}
             </div>

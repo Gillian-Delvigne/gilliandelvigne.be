@@ -11,7 +11,7 @@ import {
 import { STAGE_ENTRIES, TURNS, type Stage, type Step } from "@/data/timeline";
 import { FIELDS, type Field } from "@/content/fields";
 import { IconOpen } from "@/components/icons/icons";
-import { CHIP_CN, CONTACT_CN } from "./layout";
+import { CHIP_CN } from "./layout";
 
 type Entry = [Step, Stage];
 
@@ -119,7 +119,7 @@ export const TimelineList = ({
     return (
         <section
             aria-labelledby="career-heading"
-            className="lg:sr-only lg:focus-within:not-sr-only"
+            className="lg:hidden"
         >
             <h2 id="career-heading" className="sr-only">
                 {t("list.heading")}
@@ -138,7 +138,7 @@ export const TimelineList = ({
                     </span>
                 ))}
             </p>
-            <div className="relative">
+            <div className="career-track relative">
                 <ol>
                     {prologue.map((entry, index) => (
                         <CareerStage
@@ -204,16 +204,6 @@ export const TimelineList = ({
                         <p className="font-semibold text-base leading-6">
                             {t("list.today")}
                         </p>
-                        <div className="mt-1 text-sm text-dim">
-                            <p>{t("cta.ask")}</p>
-                            <Link
-                                href="/contact"
-                                className={cn(CONTACT_CN, "mt-1.5")}
-                            >
-                                {t("cta.contact")}
-                                <IconOpen className="size-icon-xs" />
-                            </Link>
-                        </div>
                     </li>
                 </ol>
                 <span aria-hidden="true" className="career-curtain" />

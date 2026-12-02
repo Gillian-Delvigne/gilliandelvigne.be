@@ -102,7 +102,7 @@
     --spacing-hex-rail: 15rem;
     --spacing-fact-label: 6.5rem;
     --spacing-brand: 1.3875rem;
-    --spacing-card-photo: 14.5rem;
+    --spacing-card-photo: 18rem;
     --spacing-card-photo-sm: 6rem;
 
     --breakpoint-notation: 53.75rem;
@@ -1214,6 +1214,12 @@ html:has(dialog[open]) {
         padding: calc(var(--spacing) * 6) 0 0 var(--career-indent);
     }
 
+    .career-track {
+        view-timeline-name: --career-track;
+        view-timeline-inset: calc(99% - var(--career-reading-line))
+            var(--career-reading-line);
+    }
+
     .career-period {
         view-timeline-name: --career-period;
         view-timeline-inset: calc(99% - var(--career-reading-line))
@@ -1364,12 +1370,13 @@ html:has(dialog[open]) {
     }
 }
 
-@supports (animation-timeline: scroll()) {
+@supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
         .career-curtain {
             display: block;
             animation: career-reveal linear both;
-            animation-timeline: scroll(root);
+            animation-timeline: --career-track;
+            animation-range: cover 0% cover 100%;
         }
     }
 }
@@ -1391,8 +1398,7 @@ html:has(dialog[open]) {
         grid-template-areas: "photo head" "text text" "action action";
         column-gap: calc(var(--spacing) * 4);
         width: 100%;
-        max-width: var(--measure-card);
-        margin-inline: auto;
+        margin-top: calc(var(--spacing) * 12);
         padding: calc(var(--spacing) * 5);
         overflow: hidden;
         border: 1px solid var(--line);

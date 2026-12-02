@@ -250,77 +250,81 @@
 			"stages": {
 				"education": {
 					"name": "Languages and literature",
+					"role": "University studies",
 					"description": "Literature studies; already coding, self-taught, since I was 15."
 				},
 				"editorial": {
 					"name": "UNamur, publishing",
+					"role": "Teaching advisor, then editorial assistant",
 					"description": "Teaching advisor at UNamur, then editorial assistant, in literature and law."
 				},
 				"van-in": {
 					"name": "Van In/De Boeck",
+					"role": "ICT editorial assistant",
 					"description": "ICT editorial assistant: platforms and interactive books."
 				},
 				"red-cross": {
 					"name": "Red Cross",
+					"role": "Digital Learning Manager",
 					"description": "Digital Learning Manager: training programmes, digital transition, first tools coded in-house."
 				},
 				"ulb-cpfb": {
 					"name": "ULB and CPFB",
+					"role": "Learning engineer",
 					"description": "Learning design: training programmes, simulations and platforms."
 				},
 				"freelance": {
 					"name": "Freelance",
+					"role": "Web developer",
 					"description": "Custom websites for clients, from visual identity to launch."
 				},
 				"42-belgium": {
 					"name": "42 Belgium",
+					"role": "Student",
 					"description": "International coding school."
 				},
 				"elausys": {
 					"name": "Elausys",
+					"role": "Full-stack developer",
 					"description": "Rebuilding the digital architecture of a home automation SME."
 				},
 				"technobel": {
 					"name": "Technobel",
+					"role": "Odoo developer track",
 					"description": "Odoo developer: Python, PostgreSQL, business modules."
 				}
 			},
 			"turns": {
-				"heading": "Three periods",
+				"heading": "Three career periods",
 				"code": {
-					"title": "Code enters the job",
-					"story": "At Van In/De Boeck, textbooks move from print to digital, and development becomes part of my job. At the Red Cross, I design digital training for varied audiences (staff, volunteers, the general public): the First aid on the road e-learning, designed with subject-matter experts and then built, trained about 90,000 driving-licence candidates from 2018 to 2026. When a tool is missing, I write it (an Angular application for registrations); when it is beyond me, I steer it from the specifications to deployment: the First Aid App passed 25,000 users."
+					"title": "Code makes its way into the job",
+					"story": "In 2014, at Van In/De Boeck, textbooks move from print to digital, and development becomes part of my job. In 2017, at the Red Cross, I design digital training for varied audiences (staff, volunteers, the general public): the First aid on the road e-learning, designed with subject-matter experts and then built, trained about 90,000 driving-licence candidates from 2018 to 2026. When a tool is missing, I write it (an Angular application for registrations); when it is beyond me, I steer it from the specifications to deployment: the First Aid App passed 25,000 users."
 				},
 				"both": {
 					"title": "Two paths side by side",
-					"story": "As a learning technologist at ULB and CPFB, I design the virtual teaching pharmacy of the Faculty of Pharmacy, run Moodle and Azure, and help trainers move to digital. As a freelancer, I deliver my first websites. Either way, I start from the users: pharmacy students, a joiner, a training organisation."
+					"story": "In 2021, as a learning technologist at ULB and CPFB, I design the virtual teaching pharmacy of the Faculty of Pharmacy, run Moodle and Azure, and help trainers move to digital. The same year, as a freelancer, I deliver my first websites. Either way, I start from the users: pharmacy students, a joiner, a training organisation."
 				},
 				"fulltime": {
 					"title": "Programming full time",
-					"story": "I make code my job: tired of outsourcing complex, costly developments that always miss the need a little, I train at 42 Belgium for the foundations and at Technobel for Odoo, then move into production at Elausys. AI now writes part of the code; what remains is deciding what to build, and answering for it once it is live. That is what teaching prepared me for: understanding the use before designing."
+					"story": "In 2023, I make code my job: tired of outsourcing complex, costly developments that always miss the need a little, I train at 42 Belgium for the foundations, move into production at Elausys in 2025, then into Odoo at Technobel in 2026. AI now writes part of the code; what remains is deciding what to build, and answering for it once it is live. That is what teaching prepared me for: understanding the use before designing."
 				}
 			},
 			"hints": {
-				"points": {
+				"figure": {
 					"mouse": {
-						"preview": "hover a dot: preview",
-						"open": "click: open the project"
+						"read": "Hover over a dot to read about the project, click to open it.",
+						"choose": "Hover over ① ② ③ to see a period, click to read its story."
 					},
 					"touch": {
-						"open": "tap a dot: open the project"
-					}
-				},
-				"tabs": {
-					"keyboard": "<kbd>←</kbd> <kbd>→</kbd>: change period"
+						"open": "Tap a dot to open the project.",
+						"choose": "Tap ① ② ③ to read a period's story."
+					},
+					"keyboard": "<kbd>←</kbd> <kbd>→</kbd> to change period."
 				}
 			},
 			"list": {
 				"heading": "My career, step by step",
 				"today": "Today"
-			},
-			"cta": {
-				"ask": "A need? A project? I reply within two working days, with first ideas.",
-				"contact": "Get in touch"
 			},
 			"point": "{year} <dot></dot> difficulty {score} / {max}"
 		},
@@ -328,6 +332,8 @@
 			"role": "Learning and software engineering",
 			"body": "Off screen, I'm the proud dad of two children, a lifelong learner, an enthusiastic cook and an athlete out of necessity. I also write in my spare time (you never quite leave literature studies behind).",
 			"shift": "On screen, the learning technologist drafts the specifications, the developer writes (less and less of) the code, and my CV tells the rest.",
+			"ask": "A need? A project? I reply within two working days, with first ideas.",
+			"contact": "Get in touch",
 			"alt": "Gillian Delvigne smiling, arms crossed, in a navy jumper, in a garden below the mountains.",
 			"cv": "Download my CV (PDF)"
 		}
