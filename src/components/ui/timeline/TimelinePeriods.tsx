@@ -115,13 +115,16 @@ export const TimelinePeriods = ({
                             {t(`turns.${turn.name}.story`)}
                         </p>
                         {index === last && (
-                            <p className="mt-6 text-sm text-dim">
-                                {t("cta.ask")}{" "}
-                                <Link href="/contact" className={CONTACT_CN}>
+                            <div className="mt-6 text-sm text-dim">
+                                <p>{t("cta.ask")}</p>
+                                <Link
+                                    href="/contact"
+                                    className={cn(CONTACT_CN, "mt-1.5")}
+                                >
                                     {t("cta.contact")}
                                     <IconOpen className="size-icon-xs" />
                                 </Link>
-                            </p>
+                            </div>
                         )}
                     </div>
                 ))}

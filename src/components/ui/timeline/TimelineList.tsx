@@ -204,13 +204,16 @@ export const TimelineList = ({
                         <p className="font-semibold text-base leading-6">
                             {t("list.today")}
                         </p>
-                        <p className="mt-1 text-sm text-dim">
-                            {t("cta.ask")}{" "}
-                            <Link href="/contact" className={CONTACT_CN}>
+                        <div className="mt-1 text-sm text-dim">
+                            <p>{t("cta.ask")}</p>
+                            <Link
+                                href="/contact"
+                                className={cn(CONTACT_CN, "mt-1.5")}
+                            >
                                 {t("cta.contact")}
                                 <IconOpen className="size-icon-xs" />
                             </Link>
-                        </p>
+                        </div>
                     </li>
                 </ol>
                 <span aria-hidden="true" className="career-curtain" />
