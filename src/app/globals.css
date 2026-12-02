@@ -1204,8 +1204,6 @@ html:has(dialog[open]) {
     .career-row {
         position: relative;
         padding: calc(var(--spacing) * 6) 0 0 var(--career-indent);
-        view-timeline-name: --career-row;
-        view-timeline-inset: 0 var(--career-reading-line);
     }
 
     .career-period {
@@ -1333,17 +1331,21 @@ html:has(dialog[open]) {
         left: calc(var(--career-lane-development) - var(--career-badge) / 2);
         color: var(--color-brand);
     }
-}
 
-@keyframes career-draw {
-    from {
-        transform: scaleY(0);
+    .career-curtain {
+        position: absolute;
+        inset: 0 auto 0 0;
+        display: none;
+        width: calc(var(--career-lane-development) + var(--career-dot-now));
+        background: var(--color-bg);
+        pointer-events: none;
+        transform-origin: bottom;
     }
 }
 
-@keyframes career-fade {
-    from {
-        opacity: 0;
+@keyframes career-reveal {
+    to {
+        transform: scaleY(0);
     }
 }
 
@@ -1354,23 +1356,17 @@ html:has(dialog[open]) {
     }
 }
 
-@supports (animation-timeline: view()) {
+@supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
-        .career-row::before,
-        .career-row::after {
-            transform-origin: top;
-            animation: career-draw linear both;
-            animation-timeline: --career-row;
-            animation-range: entry 0% entry 100%;
-        }
-
-        .career-merge {
-            animation: career-fade linear both;
-            animation-timeline: --career-row;
-            animation-range: entry calc(100% - var(--career-merge)) entry 100%;
+        .career-curtain {
+            display: block;
+            animation: career-reveal linear both;
+            animation-timeline: scroll(root);
         }
     }
+}
 
+@supports (animation-timeline: view()) {
     .career-period .career-badge,
     .career-period .career-title {
         animation: career-lit linear both;

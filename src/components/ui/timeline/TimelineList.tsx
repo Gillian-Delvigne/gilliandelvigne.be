@@ -147,80 +147,83 @@ export const TimelineList = ({
                     </span>
                 ))}
             </p>
-            <ol>
-                {prologue.map((entry, index) => (
-                    <CareerStage
-                        key={entry[0]}
-                        entry={entry}
-                        rails={rails[0][index]}
-                        points={points}
-                        today={today}
-                        quiet
-                    />
-                ))}
-                {periods.map(({ turn, stages }, index) => {
-                    const [headRails, ...stageRails] = rails[index + 1];
-                    return (
-                        <li key={turn.name} className="career-period">
-                            <div
-                                className="career-row career-head"
-                                data-pedagogy={headRails.pedagogy}
-                                data-development={headRails.development}
-                            >
-                                <span
-                                    aria-hidden="true"
-                                    className="career-badge font-mono font-semibold text-2xs"
-                                    data-field={turn.fields[0]}
+            <div className="relative">
+                <ol>
+                    {prologue.map((entry, index) => (
+                        <CareerStage
+                            key={entry[0]}
+                            entry={entry}
+                            rails={rails[0][index]}
+                            points={points}
+                            today={today}
+                            quiet
+                        />
+                    ))}
+                    {periods.map(({ turn, stages }, index) => {
+                        const [headRails, ...stageRails] = rails[index + 1];
+                        return (
+                            <li key={turn.name} className="career-period">
+                                <div
+                                    className="career-row career-head"
+                                    data-pedagogy={headRails.pedagogy}
+                                    data-development={headRails.development}
                                 >
-                                    {index + 1}
-                                </span>
-                                <p className="font-mono font-medium text-xs leading-4 text-dim">
-                                    {t("period", messageOf(turn, today))}
-                                </p>
-                                <h3 className="career-title mt-0.5 mb-1.5 font-semibold text-lg leading-6.5 tracking-title">
-                                    {t(`turns.${turn.name}.title`)}
-                                </h3>
-                                <p className="text-sm leading-body text-dim">
-                                    {t(`turns.${turn.name}.body`)}
-                                </p>
-                            </div>
-                            <ol>
-                                {stages.map((entry, stageIndex) => (
-                                    <CareerStage
-                                        key={entry[0]}
-                                        entry={entry}
-                                        rails={stageRails[stageIndex]}
-                                        points={points}
-                                        today={today}
-                                    />
-                                ))}
-                            </ol>
-                        </li>
-                    );
-                })}
-                <li
-                    className="career-row career-end"
-                    data-pedagogy={endRails.pedagogy}
-                    data-development={endRails.development}
-                >
-                    <span
-                        aria-hidden="true"
-                        className="career-dot"
-                        data-field={todayFields[0]}
-                        data-now=""
-                    />
-                    <p className="font-semibold text-base leading-6">
-                        {t("list.today")}
-                    </p>
-                    <p className="mt-1 text-sm text-dim">
-                        {t("list.ask")}{" "}
-                        <Link href="/contact" className={CONTACT_CN}>
-                            {t("list.contact")}
-                            <IconOpen className="size-icon-xs" />
-                        </Link>
-                    </p>
-                </li>
-            </ol>
+                                    <span
+                                        aria-hidden="true"
+                                        className="career-badge font-mono font-semibold text-2xs"
+                                        data-field={turn.fields[0]}
+                                    >
+                                        {index + 1}
+                                    </span>
+                                    <p className="font-mono font-medium text-xs leading-4 text-dim">
+                                        {t("period", messageOf(turn, today))}
+                                    </p>
+                                    <h3 className="career-title mt-0.5 mb-1.5 font-semibold text-lg leading-6.5 tracking-title">
+                                        {t(`turns.${turn.name}.title`)}
+                                    </h3>
+                                    <p className="text-sm leading-body text-dim">
+                                        {t(`turns.${turn.name}.body`)}
+                                    </p>
+                                </div>
+                                <ol>
+                                    {stages.map((entry, stageIndex) => (
+                                        <CareerStage
+                                            key={entry[0]}
+                                            entry={entry}
+                                            rails={stageRails[stageIndex]}
+                                            points={points}
+                                            today={today}
+                                        />
+                                    ))}
+                                </ol>
+                            </li>
+                        );
+                    })}
+                    <li
+                        className="career-row career-end"
+                        data-pedagogy={endRails.pedagogy}
+                        data-development={endRails.development}
+                    >
+                        <span
+                            aria-hidden="true"
+                            className="career-dot"
+                            data-field={todayFields[0]}
+                            data-now=""
+                        />
+                        <p className="font-semibold text-base leading-6">
+                            {t("list.today")}
+                        </p>
+                        <p className="mt-1 text-sm text-dim">
+                            {t("list.ask")}{" "}
+                            <Link href="/contact" className={CONTACT_CN}>
+                                {t("list.contact")}
+                                <IconOpen className="size-icon-xs" />
+                            </Link>
+                        </p>
+                    </li>
+                </ol>
+                <span aria-hidden="true" className="career-curtain" />
+            </div>
         </section>
     );
 };
