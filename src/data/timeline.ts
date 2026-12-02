@@ -87,6 +87,8 @@ export const STAGES: Record<Step, Stage> = {
     },
 } as const;
 
+export const STAGE_ENTRIES = Object.entries(STAGES) as [Step, Stage][];
+
 export const TURNS: Turn[] = [
     {
         name: "code",

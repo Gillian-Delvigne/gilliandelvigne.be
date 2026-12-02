@@ -90,6 +90,7 @@ export const TimelineView = ({
                         <svg
                             viewBox={viewbox}
                             xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true"
                         >
                             <TimelineFieldLabels today={today} />
                             <TimelineStages

@@ -1,6 +1,6 @@
 import type { Project } from "@/content";
 import type { ProjectKey } from "../../.velite/project-keys";
-import { FIELD_OF, type Field } from "@/content/fields";
+import { FIELD_OF, FIELDS, type Field } from "@/content/fields";
 import { yearOf } from "./yearOf";
 import { PROFILES } from "@/content/difficulty";
 import type { Turn, Stage, Step, Period } from "@/data/timeline";
@@ -12,8 +12,10 @@ export interface TimelinePoint {
     title: Project["title"]; // from project frontmatter
     slug: Project["slug"]; // from project frontmatter
     stages: Project["stages"]; // from project frontmatter
+    short?: Project["short"];
 }
 type Shape = "range" | "since" | "single";
+export type Rail = "none" | "start" | "through" | "end" | "merge";
 type Interval = { start: number; end: number };
 
 export const toTimelinePoints = (projects: Project[]): TimelinePoint[] => {
@@ -29,6 +31,7 @@ export const toTimelinePoints = (projects: Project[]): TimelinePoint[] => {
         title: project.title,
         slug: project.slug,
         stages: project.stages,
+        short: project.short,
     }));
 };
 
@@ -100,4 +103,34 @@ export const rowsOf = (intervals: Interval[]): number[] => {
         rows[index] = row;
     }
     return rows;
+};
+
+export const railsOf = (groups: Field[][][]): Record<Field, Rail>[][] => {
+    const rows = groups.flatMap((group, groupIndex) =>
+        group.map((fields) => ({ fields, groupIndex })),
+    );
+    const spanOf = (lane: Field) => {
+        const first = rows.findIndex((row) => row.fields.includes(lane));
+        const lastGroup = rows.findLast((row) =>
+            row.fields.includes(lane),
+        )?.groupIndex;
+        const last = rows.findLastIndex((row) => row.groupIndex === lastGroup);
+        return { first, last };
+    };
+    const railAt = (lane: Field, index: number): Rail => {
+        const { first, last } = spanOf(lane);
+        if (first === -1 || index < first || index > last) return "none";
+        if (index === first) return "start";
+        if (index === last) return last === rows.length - 1 ? "end" : "merge";
+        return "through";
+    };
+    const rails = rows.map(
+        (_, index) =>
+            Object.fromEntries(
+                FIELDS.map((lane) => [lane, railAt(lane, index)]),
+            ) as Record<Field, Rail>,
+    );
+    return groups.map((_, groupIndex) =>
+        rails.filter((_, index) => rows[index].groupIndex === groupIndex),
+    );
 };

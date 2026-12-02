@@ -2,10 +2,9 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/lib/cn";
 import {
     STAGES,
+    STAGE_ENTRIES,
     CAREER_START,
     TURNS,
-    type Stage,
-    type Step,
     type Turn,
 } from "@/data/timeline";
 import { periodOf, messageOf, rowsOf } from "@/lib/timeline";
@@ -50,13 +49,13 @@ export const TimelineStages = ({
         today,
     );
     const t = useTranslations("About.timeline");
-    const workExperiences = (Object.entries(STAGES) as [Step, Stage][]).filter(
+    const workExperiences = STAGE_ENTRIES.filter(
         ([, stage]) => !stage.training,
     );
-    const trainings = (Object.entries(STAGES) as [Step, Stage][]).filter(
+    const trainings = STAGE_ENTRIES.filter(
         ([, stage]) => stage.training && stage.start >= CAREER_START,
     );
-    const studies = (Object.entries(STAGES) as [Step, Stage][]).filter(
+    const studies = STAGE_ENTRIES.filter(
         ([, stage]) => stage.training && stage.start < CAREER_START,
     );
     const trainingRows = rowsOf(

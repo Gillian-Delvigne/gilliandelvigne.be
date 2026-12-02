@@ -2,6 +2,7 @@ import type { Locale } from "@/content";
 import { toTimelinePoints } from "@/lib/timeline";
 import { getProjects } from "@/content";
 import { TimelineView } from "./TimelineView";
+import { TimelineList } from "./TimelineList";
 
 export const Timeline = ({ lang }: { lang: Locale }) => {
     const projects = getProjects(lang);
@@ -9,8 +10,10 @@ export const Timeline = ({ lang }: { lang: Locale }) => {
     const today = new Date();
     return (
         <>
-            <TimelineView points={timelinePoints} today={today} />
-            <section>temp accessible list</section>
+            <div className="max-lg:hidden">
+                <TimelineView points={timelinePoints} today={today} />
+            </div>
+            <TimelineList points={timelinePoints} today={today} />
         </>
     );
 };

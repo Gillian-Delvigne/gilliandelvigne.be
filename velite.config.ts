@@ -301,6 +301,7 @@ export default defineConfig({
                         })
                         .optional(),
                     stages: s.array(s.enum(PROJECT_STAGES)).nonempty(),
+                    short: s.string().max(30).optional(),
                     order: s.number().default(0),
                     ref: s.string().optional(),
                     path: s.path(),

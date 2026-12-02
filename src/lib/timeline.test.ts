@@ -12,6 +12,7 @@ import type { Field } from "@/content/fields";
 import {
     overlaps,
     periodOf,
+    railsOf,
     rowsOf,
     shapeOf,
     shouldLightUp,
@@ -39,9 +40,9 @@ describe("toTimelinePoints", () => {
         expect(elausys?.position).toBeCloseTo(2025.748, 3);
     });
 
-    test("a project attached to two stages keeps both", () => {
+    test("a project keeps the stages of its frontmatter", () => {
         const cpfb = points.find((point) => point.slug === "cpfb");
-        expect(cpfb?.stages).toEqual(["freelance", "ulb-cpfb"]);
+        expect(cpfb?.stages).toEqual(["freelance"]);
         expect(cpfb?.field).toBe("development");
     });
 
@@ -249,5 +250,40 @@ describe("rowsOf", () => {
                 { start: 10, end: 20 },
             ]),
         ).toEqual([0, 1, 0]);
+    });
+});
+
+describe("railsOf", () => {
+    const groups: Field[][][] = [
+        [["pedagogy"], ["pedagogy"]],
+        [["pedagogy"], ["pedagogy"], ["pedagogy"]],
+        [["pedagogy", "development"], ["pedagogy"], ["development"]],
+        [["development"], ["development"], ["development"], ["development"]],
+        [["development"]],
+    ];
+    const rails = railsOf(groups);
+
+    test("keeps the shape of the groups", () => {
+        expect(rails.map((group) => group.length)).toEqual([2, 3, 3, 4, 1]);
+    });
+    test("pedagogy starts on the first row", () => {
+        expect(rails[0][0].pedagogy).toBe("start");
+    });
+    test("development starts on the header of the first period that holds it", () => {
+        expect(rails[1][2].development).toBe("none");
+        expect(rails[2][0].development).toBe("start");
+    });
+    test("both lanes run side by side through the shared period", () => {
+        expect(rails[2][1]).toEqual({
+            pedagogy: "through",
+            development: "through",
+        });
+    });
+    test("pedagogy merges at the end of the period of its last stage", () => {
+        expect(rails[2][2].pedagogy).toBe("merge");
+        expect(rails[3][0].pedagogy).toBe("none");
+    });
+    test("development ends on the last row", () => {
+        expect(rails[4][0].development).toBe("end");
     });
 });

@@ -253,6 +253,21 @@
 
     --size-target: 2.75rem;
 
+    --career-rail: 2px;
+    --career-ring: 3px;
+    --career-lane-pedagogy: 0.6875rem;
+    --career-lane-development: 1.9375rem;
+    --career-indent: 3.5rem;
+    --career-dot: 0.5rem;
+    --career-dot-now: 0.625rem;
+    --career-dot-y: 2.25rem;
+    --career-badge: 1.5rem;
+    --career-badge-border: 1.5px;
+    --career-badge-y: 4.6875rem;
+    --career-merge: 1.375rem;
+    --career-merge-radius: 0.875rem;
+    --career-reading-line: 35%;
+
     /* ---- Durations ---- */
     --dur-micro: 200ms;
     --dur-pivot: 240ms;
@@ -1182,5 +1197,184 @@ html:has(dialog[open]) {
 @media (scripting: enabled) {
     [data-reveal]:not([data-visible]) * {
         animation-play-state: paused;
+    }
+}
+
+@layer components {
+    .career-row {
+        position: relative;
+        padding: calc(var(--spacing) * 6) 0 0 var(--career-indent);
+        view-timeline-name: --career-row;
+        view-timeline-inset: 0 var(--career-reading-line);
+    }
+
+    .career-period {
+        view-timeline-name: --career-period;
+        view-timeline-inset: calc(99% - var(--career-reading-line))
+            var(--career-reading-line);
+    }
+
+    .career-head {
+        --career-dot-y: calc(var(--career-badge-y) + var(--career-badge) / 2);
+        padding-top: calc(var(--spacing) * 14);
+        padding-bottom: calc(var(--spacing) * 3);
+    }
+
+    .career-end {
+        padding-top: calc(var(--spacing) * 8);
+    }
+
+    .career-row::before,
+    .career-row::after {
+        position: absolute;
+        top: -1px;
+        bottom: -1px;
+        width: var(--career-rail);
+    }
+
+    .career-row:not([data-pedagogy="none"])::before {
+        content: "";
+        left: calc(var(--career-lane-pedagogy) - var(--career-rail) / 2);
+        background: var(--color-ink);
+    }
+
+    .career-row:not([data-development="none"])::after {
+        content: "";
+        left: calc(var(--career-lane-development) - var(--career-rail) / 2);
+        background: var(--color-brand);
+    }
+
+    .career-row[data-pedagogy="start"]::before,
+    .career-row[data-development="start"]::after {
+        top: var(--career-dot-y);
+    }
+
+    .career-row[data-pedagogy="end"]::before,
+    .career-row[data-development="end"]::after {
+        bottom: auto;
+        height: var(--career-dot-y);
+    }
+
+    .career-row[data-pedagogy="merge"]::before {
+        bottom: var(--career-merge);
+    }
+
+    .career-merge {
+        position: absolute;
+        left: calc(var(--career-lane-pedagogy) - var(--career-rail) / 2);
+        bottom: 0;
+        width: calc(
+            var(--career-lane-development) - var(--career-lane-pedagogy) +
+                var(--career-rail) / 2
+        );
+        height: var(--career-merge);
+        border-bottom-left-radius: var(--career-merge-radius);
+        border-left: var(--career-rail) solid var(--color-ink);
+        border-bottom: var(--career-rail) solid var(--color-ink);
+    }
+
+    .career-dot {
+        position: absolute;
+        top: calc(var(--career-dot-y) - var(--career-dot) / 2);
+        z-index: 1;
+        width: var(--career-dot);
+        height: var(--career-dot);
+        border-radius: 50%;
+        box-shadow: 0 0 0 var(--career-ring) var(--color-bg);
+    }
+
+    .career-dot[data-field="pedagogy"] {
+        left: calc(var(--career-lane-pedagogy) - var(--career-dot) / 2);
+        background: var(--color-ink);
+    }
+
+    .career-dot[data-field="development"] {
+        left: calc(var(--career-lane-development) - var(--career-dot) / 2);
+        background: var(--color-brand);
+    }
+
+    .career-dot[data-training] {
+        border: var(--career-rail) solid var(--color-ink);
+        background: var(--color-bg);
+    }
+
+    .career-dot[data-field="development"][data-training] {
+        border-color: var(--color-brand);
+    }
+
+    .career-dot[data-now] {
+        --career-dot: var(--career-dot-now);
+        box-shadow:
+            0 0 0 var(--career-ring) var(--color-bg),
+            0 0 calc(var(--career-ring) * 5) var(--career-ring)
+                var(--brand-border);
+    }
+
+    .career-badge {
+        position: absolute;
+        top: var(--career-badge-y);
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        width: var(--career-badge);
+        height: var(--career-badge);
+        border: var(--career-badge-border) solid currentColor;
+        border-radius: 50%;
+        background: var(--color-bg);
+        box-shadow: 0 0 0 var(--career-ring) var(--color-bg);
+    }
+
+    .career-badge[data-field="pedagogy"] {
+        left: calc(var(--career-lane-pedagogy) - var(--career-badge) / 2);
+        color: var(--color-ink);
+    }
+
+    .career-badge[data-field="development"] {
+        left: calc(var(--career-lane-development) - var(--career-badge) / 2);
+        color: var(--color-brand);
+    }
+}
+
+@keyframes career-draw {
+    from {
+        transform: scaleY(0);
+    }
+}
+
+@keyframes career-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes career-lit {
+    3%,
+    97% {
+        color: var(--color-warm);
+    }
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .career-row::before,
+        .career-row::after {
+            transform-origin: top;
+            animation: career-draw linear both;
+            animation-timeline: --career-row;
+            animation-range: entry 0% entry 100%;
+        }
+
+        .career-merge {
+            animation: career-fade linear both;
+            animation-timeline: --career-row;
+            animation-range: entry calc(100% - var(--career-merge)) entry 100%;
+        }
+    }
+
+    .career-period .career-badge,
+    .career-period .career-title {
+        animation: career-lit linear both;
+        animation-timeline: --career-period;
+        animation-range: cover 0% cover 100%;
     }
 }

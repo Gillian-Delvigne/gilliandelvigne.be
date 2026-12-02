@@ -249,46 +249,55 @@
 			"period": "{training, select, true {formation, } other {}}{shape, select, range {{start}-{end}} since {depuis {start}} single {{start}} other {}}",
 			"stages": {
 				"education": {
-					"name": "Langues et lettres"
+					"name": "Langues et lettres",
+					"description": "Des études de lettres ; le code, déjà, en autodidacte depuis mes 15 ans."
 				},
 				"editorial": {
-					"name": "UNamur et édition"
+					"name": "UNamur et édition",
+					"description": "Conseiller pédagogique à l'UNamur, puis assistant d'édition, en littérature et en droit."
 				},
 				"van-in": {
-					"name": "Van In/De Boeck"
+					"name": "Van In/De Boeck",
+					"description": "Assistant d'édition ICT : des manuels papier au numérique (plateformes et livres interactifs)."
 				},
 				"red-cross": {
-					"name": "Croix-Rouge"
+					"name": "Croix-Rouge",
+					"description": "Digital Learning Manager : dispositifs de formation, transition numérique, premiers outils codés en interne."
 				},
 				"ulb-cpfb": {
-					"name": "ULB et CPFB"
+					"name": "ULB et CPFB",
+					"description": "Ingénierie pédagogique : dispositifs de formation, simulations et plateformes."
 				},
 				"freelance": {
-					"name": "Freelance"
+					"name": "Freelance",
+					"description": "Des sites sur mesure pour des clients, de l'identité visuelle à la mise en ligne."
 				},
 				"42-belgium": {
-					"name": "42 Belgium"
+					"name": "42 Belgium",
+					"description": "École internationale de programmation."
 				},
 				"elausys": {
-					"name": "Elausys"
+					"name": "Elausys",
+					"description": "Refonte de l'architecture numérique d'une PME de domotique."
 				},
 				"technobel": {
-					"name": "Technobel"
+					"name": "Technobel",
+					"description": "Développeur Odoo : Python, PostgreSQL, modules métier."
 				}
 			},
 			"turns": {
 				"heading": "Trois périodes",
 				"code": {
 					"title": "Le code entre dans le métier",
-					"body": "Chez Van In/De Boeck et Érasme, je travaille sur les manuels numériques et les plateformes d'apprentissage (LMS). À la Croix-Rouge, je prends à ma charge certaines initiatives de développement. Je code en autodidacte."
+					"body": "Manuels numériques, plateformes d'apprentissage, premiers projets codés en autodidacte."
 				},
 				"both": {
-					"title": "Un métier et une activité complémentaire",
+					"title": "Deux voies en parallèle",
 					"body": "Je réalise des sites en freelance à côté de mon expertise en techno-pédagogie."
 				},
 				"fulltime": {
 					"title": "La programmation à temps plein",
-					"body": "42 Belgium, Technobel, Elausys : des projets livrés, la pratique s'approfondit."
+					"body": "Deux formations et des projets livrés : la pratique s'approfondit."
 				}
 			},
 			"hints": {
@@ -316,7 +325,10 @@
 				}
 			},
 			"list": {
-				"heading": "Le parcours, étape par étape"
+				"heading": "Mon parcours, étape par étape",
+				"today": "Aujourd'hui",
+				"ask": "Un besoin ? Une mission ?",
+				"contact": "Me contacter"
 			},
 			"point": "{year} <dot></dot> difficulté {score} / {max}"
 		}
