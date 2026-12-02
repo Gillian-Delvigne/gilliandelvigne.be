@@ -1,13 +1,14 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import portrait from "@/assets/portrait.webp";
+import portrait from "@/assets/portrait.jpg";
 import type { Locale } from "@/content";
 import { SITE } from "@/data/site";
 import { IconArrowRight } from "@/components/icons/icons";
 import Button from "@/components/ui/Button";
 import BrandMark from "./BrandMark";
 
-const PORTRAIT_SIZES = "(min-width: 40rem) 14.5rem, 6rem";
+const PORTRAIT_SIZES = "(min-width: 40rem) 24rem, 6rem";
+const PORTRAIT_QUALITY = 90;
 
 export const AboutCard = async ({ lang }: { lang: Locale }) => {
     const t = await getTranslations("About.card");
@@ -18,6 +19,7 @@ export const AboutCard = async ({ lang }: { lang: Locale }) => {
                 src={portrait}
                 alt={t("alt")}
                 sizes={PORTRAIT_SIZES}
+                quality={PORTRAIT_QUALITY}
                 placeholder="blur"
                 className="about-card-photo"
             />
