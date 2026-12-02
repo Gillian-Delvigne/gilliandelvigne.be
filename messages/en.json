@@ -10,7 +10,7 @@
 		},
 		"about": {
 			"label": "About",
-			"dek": "Ten years in learning technology, then development. Both halves serve the same thing."
+			"dek": "From teaching to development: understanding how tools are used, then designing them."
 		},
 		"portfolio": {
 			"label": "Projects",
@@ -233,5 +233,104 @@
 		"categories": "Blog categories",
 		"all": "All",
 		"count": "{count, plural, one {# post} other {# posts}}"
+	},
+	"About": {
+		"timeline": {
+			"field": {
+				"pedagogy": {
+					"title": "pedagogy",
+					"subtitle": "{start}-{end} <dot></dot> {years, plural, one {# year} other {# years}}"
+				},
+				"development": {
+					"title": "development",
+					"subtitle": "since {start}"
+				}
+			},
+			"period": "{training, select, true {training, } other {}}{shape, select, range {{start}-{end}} since {since {start}} single {{start}} other {}}",
+			"stages": {
+				"education": {
+					"name": "Languages and literature",
+					"description": "Literature studies; already coding, self-taught, since I was 15."
+				},
+				"editorial": {
+					"name": "UNamur, publishing",
+					"description": "Teaching advisor at UNamur, then editorial assistant, in literature and law."
+				},
+				"van-in": {
+					"name": "Van In/De Boeck",
+					"description": "ICT editorial assistant: textbooks from print to digital (platforms and interactive books)."
+				},
+				"red-cross": {
+					"name": "Red Cross",
+					"description": "Digital Learning Manager: training programmes, digital transition, first tools coded in-house."
+				},
+				"ulb-cpfb": {
+					"name": "ULB and CPFB",
+					"description": "Learning design: training programmes, simulations and platforms."
+				},
+				"freelance": {
+					"name": "Freelance",
+					"description": "Custom websites for clients, from visual identity to launch."
+				},
+				"42-belgium": {
+					"name": "42 Belgium",
+					"description": "International coding school."
+				},
+				"elausys": {
+					"name": "Elausys",
+					"description": "Rebuilding the digital architecture of a home automation SME."
+				},
+				"technobel": {
+					"name": "Technobel",
+					"description": "Odoo developer: Python, PostgreSQL, business modules."
+				}
+			},
+			"turns": {
+				"heading": "Three periods",
+				"code": {
+					"title": "Code enters the job",
+					"body": "Digital textbooks, learning platforms, first projects coded on my own."
+				},
+				"both": {
+					"title": "Two paths side by side",
+					"body": "I build websites as a freelancer alongside my expertise in learning technology."
+				},
+				"fulltime": {
+					"title": "Programming full time",
+					"body": "Two courses and delivered projects: a practice that deepens."
+				}
+			},
+			"hints": {
+				"turns": {
+					"mouse": {
+						"preview": "hover: preview",
+						"pin": "click: pin"
+					},
+					"touch": {
+						"pin": "tap: pin"
+					},
+					"keyboard": {
+						"browse": "<kbd>Tab</kbd>: browse",
+						"pin": "<kbd>Enter</kbd>: pin"
+					}
+				},
+				"points": {
+					"mouse": {
+						"preview": "hover a dot: preview",
+						"open": "click: open the project"
+					},
+					"touch": {
+						"open": "tap a dot: open the project"
+					}
+				}
+			},
+			"list": {
+				"heading": "My career, step by step",
+				"today": "Today",
+				"ask": "A need? A project?",
+				"contact": "Get in touch"
+			},
+			"point": "{year} <dot></dot> difficulty {score} / {max}"
+		}
 	}
 }

@@ -98,6 +98,32 @@ export const IconMute = ({ className }: IconProps) => (
     </Icon>
 );
 
+export const IconPreview = ({ className }: IconProps) => (
+    <Icon className={className}>
+        <path d="M30.94,15.66A16.69,16.69,0,0,0,16,5,16.69,16.69,0,0,0,1.06,15.66a1,1,0,0,0,0,.68A16.69,16.69,0,0,0,16,27,16.69,16.69,0,0,0,30.94,16.34,1,1,0,0,0,30.94,15.66ZM16,25c-5.3,0-10.9-3.93-12.93-9C5.1,10.93,10.7,7,16,7s10.9,3.93,12.93,9C26.9,21.07,21.3,25,16,25Z" />
+        <path d="M16,10a6,6,0,1,0,6,6A6,6,0,0,0,16,10Zm0,10a4,4,0,1,1,4-4A4,4,0,0,1,16,20Z" />
+    </Icon>
+);
+
+export const IconPin = ({ className }: IconProps) => (
+    <Icon className={className}>
+        <path d="M28.59,13.31,30,11.9,20,2,18.69,3.42,19.87,4.6,8.38,14.32,6.66,12.61,5.25,14l5.66,5.68L2,28.58,3.41,30l8.91-8.91L18,26.75l1.39-1.42-1.71-1.71L27.4,12.13ZM16.26,22.2,9.8,15.74,21.29,6,26,10.71Z" />
+    </Icon>
+);
+
+export const IconBrowse = ({ className }: IconProps) => (
+    <Icon className={className}>
+        <path d="M11.41 26.59 7.83 23 28 23 28 21 7.83 21 11.41 17.41 10 16 4 22 10 28 11.41 26.59z" />
+        <path d="M28 10 22 4 20.59 5.41 24.17 9 4 9 4 11 24.17 11 20.59 14.59 22 16 28 10z" />
+    </Icon>
+);
+
+export const IconOpen = ({ className }: IconProps) => (
+    <Icon className={className}>
+        <path d="M18 6 16.57 7.393 24.15 15 4 15 4 17 24.15 17 16.57 24.573 18 26 28 16 18 6z" />
+    </Icon>
+);
+
 const BAR = { x: -13.142, y: -1, width: 26.284, height: 2 };
 
 export const IconMenu = ({ className }: IconProps) => (

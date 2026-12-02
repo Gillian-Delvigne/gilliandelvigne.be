@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 export const RevealOnView = ({ children }: { children: ReactNode }) => {
     const sentinel = useRef<HTMLDivElement>(null);

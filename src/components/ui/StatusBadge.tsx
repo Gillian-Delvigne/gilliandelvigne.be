@@ -1,4 +1,4 @@
-import { Project } from "@/content";
+import type { Project } from "@/content";
 import { cn } from "@/lib/cn";
 import { getTranslations } from "next-intl/server";
 

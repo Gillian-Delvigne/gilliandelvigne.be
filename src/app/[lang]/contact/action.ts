@@ -2,7 +2,7 @@
 
 import * as z from "zod";
 import { getTranslations } from "next-intl/server";
-import { Locale, isLocale } from "@/content";
+import { type Locale, isLocale } from "@/content";
 import type {
     ContactInfo,
     ContactFormState,

@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useRef } from "react";
+import { type ReactNode, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/cn";
 import { Dialog, TARGET } from "../ui/Dialog";
