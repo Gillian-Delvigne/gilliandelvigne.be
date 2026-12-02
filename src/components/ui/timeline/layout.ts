@@ -65,20 +65,26 @@ export const GUTTER_PERIOD_OFFSET = 38;
 export const MARKER_RADIUS = 9;
 export const MARKER_STROKE_WIDTH = 1.2;
 export const MARKER_LABEL_BASELINE = 3.5;
+export const INTRO = {
+    threshold: 0.5,
+    duration: 850,
+    safety: 3000,
+};
+export const CURTAIN_BOTTOM = AXIS_HEIGHT - MARKER_RADIUS;
 export const MARKER_CN = {
     marker: "cursor-pointer",
-    circle: "transition-colors duration-150",
+    circle: "transition-colors duration-(--dur-land)",
     circleRest: "fill-bg stroke-(--line-abs)",
     circleLit: "fill-(--warm-surface) stroke-warm",
-    label: "font-mono font-semibold text-2xs pointer-events-none transition-colors duration-150",
+    label: "font-mono font-semibold text-2xs pointer-events-none transition-colors duration-(--dur-land)",
     labelRest: "fill-dim",
     labelLit: "fill-warm",
 };
 export const PERIOD_CN = {
-    tab: "group -mb-px flex flex-col gap-2 border-b-2 pb-3 text-left cursor-pointer transition-colors duration-(--dur-micro) ease-(--ease-out) focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-4 focus-visible:rounded-sm aria-selected:border-warm not-aria-selected:border-transparent not-aria-selected:hover:border-(--line)",
-    badge: "grid size-5 shrink-0 place-items-center rounded-full border font-mono font-semibold text-2xs transition-colors duration-(--dur-micro) group-aria-selected:border-warm group-aria-selected:text-warm group-not-aria-selected:border-(--line-abs) group-not-aria-selected:text-dim group-hover:border-warm group-hover:text-warm",
-    title: "block font-semibold text-sm leading-ui transition-colors duration-(--dur-micro) group-aria-selected:text-ink group-not-aria-selected:text-dim group-hover:text-ink",
-    panel: "col-start-1 row-start-1 transition-opacity duration-(--dur-land) ease-(--ease-out) focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-4 focus-visible:rounded-sm",
+    tab: "group relative -mb-px flex flex-col gap-2 border-b-2 pb-3 text-left cursor-pointer transition-colors duration-(--dur-micro) ease-(--ease-out) focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-4 focus-visible:rounded-sm border-transparent not-aria-selected:hover:border-(--line) after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-warm after:transition-transform after:duration-(--dur-land) after:ease-(--ease-out) aria-selected:after:scale-x-100",
+    badge: "period-badge grid size-5 shrink-0 place-items-center rounded-full border font-mono font-semibold text-2xs transition-colors duration-(--dur-land) group-aria-selected:border-warm group-aria-selected:text-warm group-not-aria-selected:border-(--line-abs) group-not-aria-selected:text-dim group-hover:border-warm group-hover:text-warm group-data-preview:border-warm group-data-preview:text-warm",
+    title: "period-title block font-semibold text-sm leading-ui transition-colors duration-(--dur-land) group-aria-selected:text-ink group-not-aria-selected:text-dim group-hover:text-ink group-data-preview:text-ink",
+    panel: "period-panel col-start-1 row-start-1 focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-4 focus-visible:rounded-sm",
 };
 export const CHIP_CN =
     "inline-flex min-h-9 items-center gap-1.5 rounded-md border border-(--line) px-3 py-1.5 font-medium text-sm text-ink transition-colors duration-(--dur-micro) hover:border-(--brand-border) focus-visible:outline-2 focus-visible:outline-brand pointer-coarse:min-h-(--size-target)";

@@ -14,6 +14,7 @@ interface TimelinePeriodsProps {
     points: TimelinePoint[];
     today: Date;
     selected: Turn;
+    previewed: Turn | null;
     onSelect: (turn: Turn) => void;
     onPreview: (turn: Turn | null) => void;
 }
@@ -22,6 +23,7 @@ export const TimelinePeriods = ({
     points,
     today,
     selected,
+    previewed,
     onSelect,
     onPreview,
 }: TimelinePeriodsProps) => {
@@ -62,6 +64,7 @@ export const TimelinePeriods = ({
                         role="tab"
                         type="button"
                         aria-selected={turn === selected}
+                        data-preview={turn === previewed || undefined}
                         aria-controls={panelIdOf(turn)}
                         tabIndex={turn === selected ? 0 : -1}
                         className={PERIOD_CN.tab}
@@ -94,13 +97,19 @@ export const TimelinePeriods = ({
                             PERIOD_CN.panel,
                             turn === selected
                                 ? "opacity-100"
-                                : "invisible opacity-0",
+                                : "invisible translate-y-2 opacity-0",
                         )}
                     >
-                        <div className="flex items-center justify-center gap-12">
+                        <div className="flex items-start justify-center gap-10">
                             <ul className="flex shrink-0 flex-col gap-4 text-sm leading-body">
-                                {stagesOf(turn).map(([step]) => (
-                                    <li key={step}>
+                                {stagesOf(turn).map(([step, stage]) => (
+                                    <li key={step} className="period-stage">
+                                        <span
+                                            aria-hidden="true"
+                                            className="period-dot"
+                                            data-field={stage.field}
+                                            data-training={stage.training || undefined}
+                                        />
                                         <span className="block font-semibold text-base text-ink">
                                             {t(`stages.${step}.name`)}
                                         </span>
@@ -114,7 +123,7 @@ export const TimelinePeriods = ({
                                 {t(`turns.${turn.name}.story`)}
                             </p>
                         </div>
-                        <ul className="mt-8 flex flex-wrap justify-center gap-2">
+                        <ul className="mt-6 flex flex-wrap justify-center gap-2">
                             {projectsOf(turn).map((point) => (
                                 <li key={point.slug}>
                                     <Link

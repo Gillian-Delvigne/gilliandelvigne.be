@@ -276,6 +276,10 @@
     --career-merge-radius: 0.875rem;
     --career-reading-line: 35%;
 
+    --timeline-reveal: 600ms;
+    --timeline-pop: 250ms;
+    --timeline-safety: 3s;
+
     /* ---- Durations ---- */
     --dur-micro: 200ms;
     --dur-pivot: 240ms;
@@ -1473,5 +1477,174 @@ html:has(dialog[open]) {
             margin: calc(var(--spacing) * 6) calc(var(--spacing) * 8)
                 calc(var(--spacing) * 7.5);
         }
+    }
+}
+
+@layer components {
+    .timeline-curtain {
+        position: absolute;
+        top: 0;
+        right: 0;
+        display: none;
+        background: var(--color-bg);
+        transform-origin: right;
+    }
+
+    .period-stage {
+        position: relative;
+        padding-left: calc(var(--career-dot) + var(--spacing) * 3);
+    }
+
+    .period-dot {
+        position: absolute;
+        top: calc(
+            var(--text-base) * var(--leading-body) / 2 - var(--career-dot) / 2
+        );
+        left: 0;
+        width: var(--career-dot);
+        height: var(--career-dot);
+        border-radius: 50%;
+        background: var(--color-ink);
+    }
+
+    .period-dot[data-field="development"] {
+        background: var(--color-brand);
+    }
+
+    .period-dot[data-training] {
+        border: var(--career-rail) solid var(--color-ink);
+        background: var(--color-bg);
+    }
+
+    .period-dot[data-field="development"][data-training] {
+        border-color: var(--color-brand);
+    }
+
+    .period-panel {
+        transition:
+            opacity var(--dur-land) var(--ease-out),
+            translate var(--dur-land) var(--ease-out),
+            visibility var(--dur-land);
+    }
+
+    .period-panel:not(.invisible) {
+        transition-delay: calc(var(--dur-land) / 4);
+    }
+}
+
+@keyframes timeline-reveal {
+    to {
+        scale: 0 1;
+    }
+}
+
+@keyframes timeline-pop {
+    from {
+        scale: 0;
+        opacity: 0;
+    }
+}
+
+@keyframes timeline-reveal-late {
+    to {
+        scale: 0 1;
+    }
+}
+
+@keyframes timeline-pop-late {
+    from {
+        scale: 0;
+        opacity: 0;
+    }
+}
+
+@keyframes timeline-hold-panel {
+    from {
+        opacity: 0;
+        translate: 0 calc(var(--spacing) * 2);
+    }
+}
+
+@keyframes timeline-hold-bar {
+    from {
+        scale: 0 1;
+    }
+}
+
+@keyframes timeline-hold-tab {
+    from {
+        border-color: var(--line-abs);
+        color: var(--color-dim);
+    }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    [data-intro="pending"] .timeline-curtain,
+    [data-intro="playing"] .timeline-curtain {
+        display: block;
+    }
+
+    [data-intro="pending"] .timeline-curtain {
+        animation: timeline-reveal-late var(--timeline-reveal) linear
+            var(--timeline-safety) forwards;
+    }
+
+    [data-intro="playing"] .timeline-curtain {
+        animation: timeline-reveal var(--timeline-reveal) linear forwards;
+    }
+
+    [data-intro="pending"] .timeline-point,
+    [data-intro="playing"] .timeline-point {
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+
+    [data-intro="pending"] .timeline-point {
+        animation: timeline-pop-late var(--timeline-pop) var(--ease-out)
+            calc(var(--timeline-safety) + var(--timeline-reveal)) both;
+    }
+
+    [data-intro="playing"] .timeline-point {
+        animation: timeline-pop var(--timeline-pop) var(--ease-out)
+            var(--timeline-reveal) both;
+    }
+
+    [data-intro="pending"] svg a,
+    [data-intro="playing"] svg a {
+        pointer-events: none;
+    }
+
+    [data-intro="pending"] [role="tabpanel"] {
+        animation: timeline-hold-panel 0s
+            calc(var(--timeline-safety) + var(--timeline-reveal)) both;
+    }
+
+    [data-intro="playing"] [role="tabpanel"] {
+        opacity: 0;
+        translate: 0 calc(var(--spacing) * 2);
+    }
+
+    [data-intro="pending"] [role="tab"]::after {
+        animation: timeline-hold-bar 0s
+            calc(var(--timeline-safety) + var(--timeline-reveal)) both;
+    }
+
+    [data-intro="playing"] [role="tab"]::after {
+        scale: 0 1;
+    }
+
+    [data-intro="pending"] .period-badge,
+    [data-intro="pending"] .period-title {
+        animation: timeline-hold-tab 0s
+            calc(var(--timeline-safety) + var(--timeline-reveal)) both;
+    }
+
+    [data-intro="playing"] .period-badge {
+        border-color: var(--line-abs);
+        color: var(--color-dim);
+    }
+
+    [data-intro="playing"] .period-title {
+        color: var(--color-dim);
     }
 }
