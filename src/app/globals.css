@@ -102,6 +102,8 @@
     --spacing-hex-rail: 15rem;
     --spacing-fact-label: 6.5rem;
     --spacing-brand: 1.3875rem;
+    --spacing-card-photo: 14.5rem;
+    --spacing-card-photo-sm: 6rem;
 
     --breakpoint-notation: 53.75rem;
     --breakpoint-xs: 30rem;
@@ -146,6 +148,7 @@
     --measure-prose: 66ch;
     --measure-dek: 56ch;
     --measure-lead: 60ch;
+    --measure-card: 46rem;
     --width-card: 19.375rem;
     --width-popover: 40rem;
     --width-content: 75rem;
@@ -185,6 +188,11 @@
         120% 70% at 50% -14%,
         var(--halo),
         transparent 62%
+    );
+    --halo-corner: radial-gradient(
+        90% 120% at 100% 0%,
+        var(--halo),
+        transparent 60%
     );
     --brand-solid: #52a8ff;
     --gauge-off: rgb(255 255 255 / 0.16);
@@ -1372,5 +1380,92 @@ html:has(dialog[open]) {
         animation: career-lit linear both;
         animation-timeline: --career-period;
         animation-range: cover 0% cover 100%;
+    }
+}
+
+@layer components {
+    .about-card {
+        --brand-dot: var(--brand-solid);
+        display: grid;
+        grid-template-columns: var(--spacing-card-photo-sm) minmax(0, 1fr);
+        grid-template-areas: "photo head" "text text" "action action";
+        column-gap: calc(var(--spacing) * 4);
+        width: 100%;
+        max-width: var(--measure-card);
+        margin-inline: auto;
+        padding: calc(var(--spacing) * 5);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        background: var(--halo-corner), var(--color-surface);
+        box-shadow: var(--lit);
+    }
+
+    .about-card-photo {
+        grid-area: photo;
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        object-position: 50% 16%;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+    }
+
+    .about-card-head {
+        grid-area: head;
+        display: flex;
+        flex-direction: column;
+        align-self: center;
+        gap: calc(var(--spacing) * 2.5);
+    }
+
+    .about-card-text {
+        grid-area: text;
+        margin-top: calc(var(--spacing) * 5);
+        padding-top: calc(var(--spacing) * 5);
+        border-top: 1px solid var(--line-soft);
+    }
+
+    .about-card-action {
+        grid-area: action;
+        margin-top: calc(var(--spacing) * 5.5);
+    }
+
+    @media (min-width: 40rem) {
+        .about-card {
+            grid-template-columns: var(--spacing-card-photo) minmax(0, 1fr);
+            grid-template-rows: auto auto 1fr;
+            grid-template-areas: "photo head" "photo text" "photo action";
+            column-gap: 0;
+            padding: 0;
+        }
+
+        .about-card-photo {
+            height: 100%;
+            aspect-ratio: auto;
+            border: 0;
+            border-right: 1px solid var(--line);
+            border-radius: 0;
+        }
+
+        .about-card-head {
+            align-self: start;
+            gap: calc(var(--spacing) * 3);
+            margin: calc(var(--spacing) * 7.5) calc(var(--spacing) * 8) 0;
+            padding-bottom: calc(var(--spacing) * 5);
+            border-bottom: 1px solid var(--line-soft);
+        }
+
+        .about-card-text {
+            margin: calc(var(--spacing) * 5) calc(var(--spacing) * 8) 0;
+            padding-top: 0;
+            border-top: 0;
+        }
+
+        .about-card-action {
+            align-self: end;
+            margin: calc(var(--spacing) * 6) calc(var(--spacing) * 8)
+                calc(var(--spacing) * 7.5);
+        }
     }
 }

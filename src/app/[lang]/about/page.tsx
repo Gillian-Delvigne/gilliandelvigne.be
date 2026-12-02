@@ -4,6 +4,7 @@ import { getNavItem } from "@/data/nav";
 import getCrumbs from "@/data/crumbs";
 import PageFrame from "@/components/layout/PageFrame";
 import { Timeline } from "@/components/ui/timeline/Timeline";
+import { AboutCard } from "@/components/layout/AboutCard";
 
 export default async function About({ params }: PageProps<"/[lang]/about">) {
     const { lang } = await params;
@@ -18,6 +19,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
             breadcrumb={await getCrumbs("about")}
         >
             <Timeline lang={lang} />
+            <AboutCard />
         </PageFrame>
     );
 }

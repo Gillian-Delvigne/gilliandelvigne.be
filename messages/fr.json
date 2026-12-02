@@ -323,6 +323,12 @@
 				"contact": "Me contacter"
 			},
 			"point": "{year} <dot></dot> difficulté {score} / {max}"
+		},
+		"card": {
+			"role": "Ingénierie pédagogique et logicielle",
+			"body": "Hors écran, je suis le fier papa de deux enfants, un éternel apprenant, un cuisinier enthousiaste et un sportif par nécessité. J'écris aussi à mes heures perdues (des études de lettres ne se quittent pas tout à fait).",
+			"shift": "À l'écran, le techno-pédagogue rédige les spécifications, le développeur écrit (de moins en moins) le code, et mon CV raconte le reste.",
+			"alt": "Gillian Delvigne sourit, bras croisés, en pull bleu marine, dans un jardin au pied des montagnes."
 		}
 	}
 }
