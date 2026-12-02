@@ -19,7 +19,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
             breadcrumb={await getCrumbs("about")}
         >
             <Timeline lang={lang} />
-            <AboutCard />
+            <AboutCard lang={lang} />
         </PageFrame>
     );
 }

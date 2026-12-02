@@ -27,13 +27,26 @@ type ExternalHref = `http${string}`;
 const isExternal = (href: unknown): href is ExternalHref =>
     typeof href === "string" && href.startsWith("http");
 
+type FileHref = `/${string}.pdf`;
+
 interface AsLink
-    extends BtnBase, Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> {
+    extends
+        BtnBase,
+        Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "download"> {
     href: InternalHref | ExternalHref;
     children: ReactNode;
 }
 
-type BtnProps = AsButton | AsLink;
+interface AsFile
+    extends
+        BtnBase,
+        Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "download"> {
+    href: FileHref;
+    download: true;
+    children: ReactNode;
+}
+
+type BtnProps = AsButton | AsLink | AsFile;
 
 const BASE =
     "inline-flex cursor-pointer items-center gap-2 rounded-md border border-transparent px-4 py-2.25 text-sm font-medium transition-colors duration-(--dur-micro) aria-disabled:cursor-default aria-disabled:opacity-55 not-aria-disabled:active:translate-y-px pointer-coarse:min-h-(--size-target)";
@@ -59,6 +72,15 @@ export default function Button({
             <button type={type ?? "button"} className={classes} {...props}>
                 {children}
             </button>
+        );
+    }
+
+    if ("download" in rest) {
+        const { href, ...props } = rest;
+        return (
+            <a href={href} className={classes} {...props}>
+                {children}
+            </a>
         );
     }
 

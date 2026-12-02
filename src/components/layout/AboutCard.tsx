@@ -1,12 +1,15 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import portrait from "@/assets/portrait.webp";
+import type { Locale } from "@/content";
 import { SITE } from "@/data/site";
+import { IconArrowRight } from "@/components/icons/icons";
+import Button from "@/components/ui/Button";
 import BrandMark from "./BrandMark";
 
 const PORTRAIT_SIZES = "(min-width: 40rem) 14.5rem, 6rem";
 
-export const AboutCard = async () => {
+export const AboutCard = async ({ lang }: { lang: Locale }) => {
     const t = await getTranslations("About.card");
 
     return (
@@ -34,6 +37,16 @@ export const AboutCard = async () => {
                 <p className="mt-3 max-w-(--measure-prose) text-base leading-body text-ink">
                     {t("shift")}
                 </p>
+            </div>
+            <div className="about-card-action">
+                <Button
+                    href={`/cv/${lang}/cv-delvigne-${lang}.pdf`}
+                    download
+                    className="max-sm:w-full max-sm:justify-center"
+                >
+                    {t("cv")}
+                    <IconArrowRight className="size-icon-xs rotate-90" />
+                </Button>
             </div>
         </section>
     );
