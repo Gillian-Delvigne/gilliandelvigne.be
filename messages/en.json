@@ -298,7 +298,7 @@
 				"heading": "Three career periods",
 				"code": {
 					"title": "Code makes its way into the job",
-					"story": "In 2014, at Van In/De Boeck, textbooks move from print to digital, and development becomes part of my job. In 2017, at the Red Cross, I design digital training for varied audiences (staff, volunteers, the general public): the First aid on the road e-learning, designed with subject-matter experts and then built, trained about 90,000 driving-licence candidates from 2018 to 2026. When a tool is missing, I write it (an Angular application for registrations); when it is beyond me, I steer it from the specifications to deployment: the First Aid App passed 25,000 users."
+					"story": "In 2014, at Van In/De Boeck, textbooks move from print to digital, and development becomes part of my job. In 2017, at the Red Cross, I design digital training for varied audiences (staff, volunteers, the general public): the First aid on the road e-learning, designed with subject-matter experts and then built, trained about 90,000 driving-licence candidates from 2018 to 2026. When a tool is missing, I build it (such as an application to manage training registrations); when it is beyond me, I steer it from the specifications to deployment: at its launch in 2019, the First Aid App passed 25,000 users."
 				},
 				"both": {
 					"title": "Two paths side by side",
