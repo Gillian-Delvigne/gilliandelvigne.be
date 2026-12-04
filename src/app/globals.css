@@ -30,6 +30,11 @@
     /* ---- Warm hue: ONLY inside a figure ---- */
     --color-warm: #ff8a4c; /* 21° · complement of the brand hue (171° apart) */
 
+    /* ---- Gold: inline code only (2026-12-04, Gillian's decision) ----
+       Between warm (21°) and warn (43°), so it reads as neither an
+       interaction nor a state. 9.88:1 on bg, 7.98:1 on its own pill, AAA. */
+    --color-gold: #f0b45c; /* 36° */
+
     /* ============================================================
      TEMPORARY ALIASES: the previous theme's token names.
      They keep components rendering while each one is migrated
@@ -1024,12 +1029,14 @@ body {
     border-bottom: 1px solid var(--line-soft);
 }
 
-/* ── Inline code, charte §9.5: mono, sunken pill, ink ──────────────────── */
+/* ── Inline code, charte §9.5: mono, gold on a gold-tinted pill ────────── */
 :where(.prose) :not(pre) > code {
     font-family: var(--font-mono), ui-monospace, monospace;
     font-size: 0.875em;
-    background: var(--color-parchment-sunken);
-    color: var(--color-ink);
+    background: rgb(240 180 92 / 0.12); /* gold at 12 % */
+    box-shadow: inset 0 0 0 1px rgb(240 180 92 / 0.22);
+    color: var(--color-gold);
+    white-space: nowrap; /* `ctrl-\` broke at its hyphen */
     border-radius: var(--radius-sm);
     padding: 0.1em 0.32em;
     font-variant-ligatures: none; /* §4.5: off in mono */
