@@ -1,0 +1,19 @@
+flowchart TB
+    accTitle: Helpdesk request layers
+    accDescr: A request reaches a Flask route, passes the auth_required decorator, which checks the JWT, the role or the ownership of the resource, then the controller. The controller turns the form into a DTO through a mapper and calls the service, which holds the business rule and works on the SQLAlchemy model stored in PostgreSQL. The answer goes back as a DTO to a Jinja view. Dependencies only point downwards.
+
+    ROUTE["Flask route"]
+    DEC{{"@auth_required<br/>JWT · role · owner"}}
+    CTRL["Controller"]
+    FORM["Form<br/>mapper · DTO"]
+    SRV["Service<br/>business rules"]
+    MODEL["SQLAlchemy model"]
+    DB[("PostgreSQL")]
+    VIEW["Jinja view"]
+
+    ROUTE --> DEC --> CTRL
+    CTRL --> FORM --> SRV
+    SRV --> MODEL --> DB
+    CTRL --> VIEW
+
+    class DEC accent
