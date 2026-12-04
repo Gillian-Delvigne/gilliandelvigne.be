@@ -1,7 +1,7 @@
 ---
 type: project
 title: Odoo business modules
-dek: "A ticket management module (helpdesk) written from scratch, plus Sales and CRM extensions, on a self-hosted Odoo 19 instance."
+dek: "In design: a ticket management module (helpdesk), plus Sales and CRM extensions, for a self-hosted Odoo 19 Community instance."
 translationKey: odoo-modules
 date: 2026-08-01
 status: wip
@@ -10,10 +10,8 @@ stages: [technobel]
 tags: [ERP, business modules, inheritance]
 stack: [Odoo 19, Python, PostgreSQL, XML, QWeb]
 ref: PRJ-03
-order: 1
-featured: true
-links:
-  repo: https://github.com/Gillian-Delvigne/odoo-integration-lab
+order: 11
+featured: false
 ---
 
 ## The need
@@ -25,17 +23,17 @@ license sits exactly there.
 
 ## The work
 
-A self-hosted Odoo 19 instance, installed from source, and the modules that close
-that gap.
+A self-hosted Odoo 19 Community instance, installed from source. The modules that
+close that gap are in design.
 
-`lab_helpdesk` runs the full life of a support request: automatic reference,
+`lab_helpdesk` will run the full life of a support request: automatic reference,
 customer record, team assignment, configurable stages in a kanban view,
 service-level rules per team and per priority with a computed deadline and a
-breach alert. Access is partitioned: a technician only sees their own teams, a
-customer only their own tickets. Cross-reporting, spreadsheet export, PDF reports.
+breach alert. Access will be partitioned: a technician will only see their own
+teams, a customer only their own tickets. Cross-reporting, spreadsheet export, PDF reports.
 
-The Sales and CRM extensions go **exclusively through Odoo's inheritance
-mechanisms**. No core file is modified, which keeps the upgrade path to future
+The Sales and CRM extensions will go **exclusively through Odoo's inheritance
+mechanisms**. No core file will be modified, which will keep the upgrade path to future
 versions intact.
 
 ## The takeaway

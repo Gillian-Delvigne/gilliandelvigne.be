@@ -4,15 +4,16 @@ title: Delvaux & Fils helpdesk
 dek: A ticketing application in Flask, built on a strict layered architecture.
 translationKey: helpdesk-flask
 date: 2026-06-01
-status: private
+status: live
 category: applicatif
 stages: [technobel]
 tags: [layered architecture, teamwork, JWT]
 stack: [Python, Flask, SQLAlchemy, PostgreSQL, Jinja, Docker]
 ref: PRJ-05
 order: 3
-featured: false
-links: {}
+featured: true
+links:
+  repo: https://github.com/Gillian-Delvigne/helpdesk-DF
 ---
 
 ## The need
@@ -23,7 +24,7 @@ was the application that replaces the spreadsheet.
 
 ## The work
 
-A four-developer team project over five days, starting from an in-house framework
+A five-developer team project over five days, starting from an in-house framework
 skeleton modelled on Odoo's architecture.
 
 Fourteen tables modelled in SQLAlchemy, with their one-to-many, one-to-one and
@@ -35,5 +36,5 @@ with the ticket life cycle and its reopening path.
 ## The takeaway
 
 A layered architecture is expensive on day one and pays for itself on day three,
-when four people change the same domain without colliding. The direction of
+when five people change the same domain without colliding. The direction of
 dependencies isn't a classroom rule: it's what makes parallel work possible.

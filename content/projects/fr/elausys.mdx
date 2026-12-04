@@ -1,7 +1,7 @@
 ---
 type: project
 title: Elausys
-dek: "L'architecture digitale d'une PME de domotique, refaite de zéro : une API, quatre sites, et une boutique reliée à ses outils de paiement, de livraison et de gestion client."
+dek: "L'architecture digitale d'une PME de domotique, refaite de zéro : une API conçue pour quatre sites, et une boutique reliée à ses outils de paiement, de livraison et de gestion client."
 translationKey: elausys
 date: 2025-10-01
 status: partial
@@ -13,14 +13,14 @@ ref: PRJ-04
 order: 2
 featured: true
 evidence:
-  scope: "Une API Express de 147 routes, une base PostgreSQL de 43 tables, quatre sites et un tableau de bord d'administration."
+  scope: "Une API Express de 147 routes et une base PostgreSQL de 43 tables, conçues pour quatre sites, et un tableau de bord d'administration."
   coupling: "Six services extérieurs à tenir d'accord : Stripe, Axonaut, Brevo, Notion, UPS et Google, une partie par n8n."
   stakes: "Une commande qui échoue est une vente perdue : paiement, facture et envoi s'enchaînent sans intervention."
-  conformance: "Aucun cahier des charges imposé : une demande en quatre lignes, à traduire en spécifications."
+  conformance: "Aucun cahier des charges écrit : les spécifications naissent d'un dialogue continu avec le fondateur, expert de son métier."
   rules: "Le prix dépend du client (invité, particulier, professionnel), de son numéro de TVA et du pays de livraison."
   disciplines: "Seul au développement : base de données, API, interfaces, déploiement et documentation."
 links:
-  live: https://elausys.be
+  live: https://elausys.com
 media:
   gallery:
     - kind: diagram
@@ -40,7 +40,7 @@ Elausys est une petite entreprise wallonne de domotique (l'automatisation des b�
 
 À mon arrivée, en octobre 2025, il y avait surtout des coquilles : une instance Supabase auto-hébergée encore vide, un n8n (un outil d'automatisation) dans le même état, et un vieux WordPress avec WooCommerce pour la boutique. Créer une fiche produit, suivre une commande, préparer un colis, publier un contenu : tout se faisait à la main, ou presque. Pour une structure de cette taille, chaque tâche répétée coûte directement de l'argent.
 
-La demande tenait en quatre lignes : une application web pour le site et sa boutique, des automatisations entre le site, le CRM et les outils de publication, et deux chantiers sur des applications existantes. La contrainte, elle, ne se discutait pas : tout devait tourner sur le serveur de l'entreprise, et être en ligne pour l'ISE 2026 (le grand salon européen de l'audiovisuel et de la domotique), en février. Il restait quatre mois.
+Le besoin, porté par l'expertise du fondateur et précisé au fil d'échanges constants, réunissait une application web pour le site et sa boutique, des automatisations entre le site, le CRM et les outils de publication, et deux chantiers sur des applications existantes. La contrainte, elle, ne se discutait pas : tout devait tourner sur le serveur de l'entreprise, et être en ligne pour l'ISE 2026 (le grand salon européen de l'audiovisuel et de la domotique), en février. Il restait quatre mois.
 
 <Diagram name="elausys-request-flow" caption="Le trajet d'une requête sur le serveur de l'entreprise : une seule porte d'entrée, qui envoie chaque adresse vers le bon site ou le bon service." />
 
@@ -74,7 +74,7 @@ Mon passé de pédagogue a joué, il me semble, à trois endroits : l'ergonomie 
 
 ## Le bilan
 
-La plateforme est en ligne et fonctionne : plus de 1 000 utilisateurs, et des ventes en ligne qui représentent en moyenne un chiffre d'affaires mensuel à cinq chiffres. Elle n'est pas sans défaut : des retours de clients m'ont appris que certaines actions étaient impossibles dans certaines langues. Le défaut n'apparaissait ni en français ni en anglais, les deux langues de mes tests : il venait de la table des traductions, que les langues ajoutées ensuite ne suivaient pas entièrement.
+La plateforme est en ligne et fonctionne, sur elausys.com et elaupro.com : plus de 1 000 utilisateurs, et des ventes en ligne qui représentent en moyenne un chiffre d'affaires mensuel à cinq chiffres. Elle n'est pas sans défaut : des retours de clients m'ont appris que certaines actions étaient impossibles dans certaines langues. Le défaut n'apparaissait ni en français ni en anglais, les deux langues de mes tests : il venait de la table des traductions, que les langues ajoutées ensuite ne suivaient pas entièrement.
 
 Je referais deux choses autrement. D'une part, je réduirais la part confiée aux automatisations n8n : elles ajoutent une dépendance et de la complexité, et elles manquent de robustesse. Une erreur qui survient à la frontière entre le site et un workflow est mal journalisée (enregistrée dans les logs), et difficile à rattraper dans le workflow lui-même. D'autre part, je ne changerais plus de framework en cours de route ; un audit SEO se fait avant d'écrire la première page.
 

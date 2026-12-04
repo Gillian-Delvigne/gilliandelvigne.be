@@ -42,8 +42,8 @@
 		},
 		"featured": {
 			"kicker": "Projets choisis",
-			"title": "De la simulation pédagogique à l'ERP",
-			"body": "D'une simulation où je n'avais qu'un doigt dans la programmation à des modules Odoo où j'y suis jusqu'au cou.",
+			"title": "De la simulation pédagogique à la plateforme en production",
+			"body": "D'une simulation où je n'avais qu'un doigt dans la programmation à une plateforme e-commerce où j'y suis jusqu'au cou.",
 			"all": "Voir les {count} projets"
 		},
 		"pedagogy": {

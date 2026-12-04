@@ -42,8 +42,8 @@
 		},
 		"featured": {
 			"kicker": "Selected projects",
-			"title": "From learning simulation to ERP",
-			"body": "From a simulation where I barely had a finger in the code to Odoo modules where I'm in up to my neck.",
+			"title": "From learning simulation to a platform in production",
+			"body": "From a simulation where I barely had a finger in the code to an e-commerce platform where I'm in up to my neck.",
 			"all": "See all {count} projects"
 		},
 		"pedagogy": {

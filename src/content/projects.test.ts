@@ -67,16 +67,16 @@ test("get all projects slugs without duplicates", () => {
 });
 
 describe("getNextProject", () => {
-    test("elausys leads to helpdesk-delvaux, third of eleven", () => {
+    test("elausys leads to helpdesk-delvaux, second of eleven", () => {
         const next = getNextProject("fr", "elausys");
         expect(next?.project.slug).toBe("helpdesk-delvaux");
-        expect(next?.position).toBe(3);
+        expect(next?.position).toBe(2);
         expect(next?.total).toBe(11);
     });
 
     test("the last project leads back to the first", () => {
-        const next = getNextProject("fr", "ab-decowood");
-        expect(next?.project.slug).toBe("modules-odoo");
+        const next = getNextProject("fr", "modules-odoo");
+        expect(next?.project.slug).toBe("elausys");
         expect(next?.position).toBe(1);
     });
 

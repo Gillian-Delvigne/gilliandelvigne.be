@@ -1,7 +1,7 @@
 ---
 type: project
 title: Elausys
-dek: "A home-automation SME's digital architecture, rebuilt from scratch: one API, four sites, and a shop wired to its payment, shipping and customer-management tools."
+dek: "A home-automation SME's digital architecture, rebuilt from scratch: one API built for four sites, and a shop wired to its payment, shipping and customer-management tools."
 translationKey: elausys
 date: 2025-10-01
 status: partial
@@ -13,14 +13,14 @@ ref: PRJ-04
 order: 2
 featured: true
 evidence:
-  scope: "An Express API with 147 routes, a PostgreSQL database with 43 tables, four sites and an admin dashboard."
+  scope: "An Express API with 147 routes and a PostgreSQL database with 43 tables, built for four sites, and an admin dashboard."
   coupling: "Six outside services to keep in step: Stripe, Axonaut, Brevo, Notion, UPS and Google, some of them through n8n."
   stakes: "A failed order is a lost sale: payment, invoice and shipping run in sequence with no one stepping in."
-  conformance: "No imposed specification: a four-line request, to be turned into specifications."
+  conformance: "No written specification: the specifications grew out of an ongoing dialogue with the founder, an expert in the trade."
   rules: "The price depends on the customer (guest, private, professional), their VAT number and the delivery country."
   disciplines: "The only developer: database, API, interfaces, deployment and documentation."
 links:
-  live: https://elausys.be
+  live: https://elausys.com
 media:
   gallery:
     - kind: diagram
@@ -40,7 +40,7 @@ Elausys is a small home-automation company in Wallonia (automating buildings, fr
 
 When I arrived, in October 2025, there were mostly empty shells: a self-hosted Supabase instance with nothing in it, an n8n instance (an automation tool) in the same state, and an old WordPress site running WooCommerce for the shop. Creating a product page, tracking an order, preparing a parcel, publishing content: almost everything was done by hand. For a business of that size, every repeated task costs money directly.
 
-The request fitted in four lines: a web application for the site and its shop, automations between the site, the CRM and the publishing tools, and two jobs on existing applications. The constraint was not up for discussion: everything had to run on the company's own server, and be live for ISE 2026 (Europe's major trade show for audiovisual and home automation), in February. That left four months.
+The need, carried by the founder's expertise and refined through constant exchanges, brought together a web application for the site and its shop, automations between the site, the CRM and the publishing tools, and two jobs on existing applications. The constraint was not up for discussion: everything had to run on the company's own server, and be live for ISE 2026 (Europe's major trade show for audiovisual and home automation), in February. That left four months.
 
 <Diagram name="elausys-request-flow" caption="The path of a request on the company's server: a single entry point, which sends each address to the right site or service." />
 
@@ -74,7 +74,7 @@ My background in learning design came into play, I think, in three places: the u
 
 ## The takeaway
 
-The platform is live and working: more than 1,000 users, and online sales that average a five-figure monthly turnover. It isn't flawless: customer feedback taught me that some actions were impossible in some languages. The fault showed up in neither French nor English, the two languages I tested in: it came from the translation table, which the languages added later didn't fully follow.
+The platform is live and working, on elausys.com and elaupro.com: more than 1,000 users, and online sales that average a five-figure monthly turnover. It isn't flawless: customer feedback taught me that some actions were impossible in some languages. The fault showed up in neither French nor English, the two languages I tested in: it came from the translation table, which the languages added later didn't fully follow.
 
 There are two things I'd do differently. On the one hand, I'd hand less over to n8n automations: they add a dependency and complexity, and they fail too easily. An error that occurs at the boundary between the site and a workflow is poorly logged, and hard to recover from within the workflow itself. On the other, I wouldn't switch frameworks mid-project again; an SEO audit belongs before the first page is written.
 
