@@ -124,7 +124,7 @@ describe("shouldLightUp", () => {
     });
 
     test("a point on the shared boundary lights up both turns", () => {
-        const boundary = pointOn("2023-07-01", "development");
+        const boundary = pointOn("2023-09-01", "development");
         expect(shouldLightUp(boundary, turn("both"), today)).toBe(true);
         expect(shouldLightUp(boundary, turn("fulltime"), today)).toBe(true);
     });

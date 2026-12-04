@@ -255,13 +255,18 @@
 				},
 				"editorial": {
 					"name": "UNamur, publishing",
-					"role": "Teaching advisor, then editorial assistant",
-					"description": "Teaching advisor at UNamur, then editorial assistant, in literature and law."
+					"role": "Teaching assistant, then editorial assistant",
+					"description": "Teaching assistant in linguistics at UNamur, then editorial assistant, in literature and law."
 				},
 				"van-in": {
 					"name": "Van In/De Boeck",
 					"role": "ICT editorial assistant",
 					"description": "ICT editorial assistant: platforms and interactive books."
+				},
+				"mediasset": {
+					"name": "Mediasset",
+					"role": "Founder, digital publishing and digital learning",
+					"description": "Founder: digital exercises and remediation for educational publishers."
 				},
 				"red-cross": {
 					"name": "Red Cross",
@@ -270,7 +275,7 @@
 				},
 				"ulb-cpfb": {
 					"name": "ULB and CPFB",
-					"role": "Learning engineer",
+					"role": "Educational technology advisor",
 					"description": "Learning design: training programmes, simulations and platforms."
 				},
 				"freelance": {
@@ -290,7 +295,7 @@
 				},
 				"technobel": {
 					"name": "Technobel",
-					"role": "Odoo developer track",
+					"role": "Intensive Odoo Developer programme",
 					"description": "Odoo developer: Python, PostgreSQL, business modules."
 				}
 			},
@@ -298,11 +303,11 @@
 				"heading": "Three career periods",
 				"code": {
 					"title": "Code makes its way into the job",
-					"story": "In 2014, at Van In/De Boeck, textbooks move from print to digital, and development becomes part of my job. In 2017, at the Red Cross, I design digital training for varied audiences (staff, volunteers, the general public): the First aid on the road e-learning, designed with subject-matter experts and then built, trained about 90,000 driving-licence candidates from 2018 to 2026. When a tool is missing, I build it (such as an application to manage training registrations); when it is beyond me, I steer it from the specifications to deployment: at its launch in 2019, the First Aid App passed 25,000 users."
+					"story": "In 2013, at Van In/De Boeck, textbooks move from print to digital, and development becomes part of my job. In 2017, at the Red Cross, I design digital training for varied audiences (staff, volunteers, the general public): the First aid on the road e-learning, designed with subject-matter experts and then built, trained about 90,000 driving-licence candidates from 2018 to 2026. When a tool is missing, I build it (such as an application to manage training registrations); when it is beyond me, I steer it from the specifications to deployment: at its launch in 2019, the First Aid App passed 25,000 users. In 2020, I become a freelance learning engineer, and earn an inter-university certificate in training engineering."
 				},
 				"both": {
 					"title": "Two paths side by side",
-					"story": "In 2021, as a learning technologist at ULB and CPFB, I design the virtual teaching pharmacy of the Faculty of Pharmacy, run Moodle and Azure, and help trainers move to digital. The same year, as a freelancer, I deliver my first websites. Either way, I start from the users: pharmacy students, a joiner, a training organisation."
+					"story": "As an educational technology advisor at CPFB from 2020, then at ULB in 2021, I design the virtual teaching pharmacy of the Faculty of Pharmacy, run Moodle and Azure, and help trainers move to digital. Also in 2021, as a freelancer, I deliver my first custom developments. Either way, I start from the users: pharmacy students, a joiner, a training organisation."
 				},
 				"fulltime": {
 					"title": "Programming full time",
