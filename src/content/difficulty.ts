@@ -78,7 +78,7 @@ export const PROFILES: Record<ProjectKey, Profile> = {
     },
     pser: {
         scope: 1,
-        coupling: 3,
+        coupling: 4,
         stakes: 4,
         conformance: 4,
         rules: 3,

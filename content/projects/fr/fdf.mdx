@@ -1,7 +1,7 @@
 ---
 type: project
 title: FdF (fil de fer)
-dek: Un moteur de rendu 3D filaire écrit en C, de la projection au tracé de ligne.
+dek: "Un moteur de rendu filaire en C : une carte de hauteurs devient un relief en 3D, qu'on fait tourner, zoomer et colorer, sur une bibliothèque graphique presque sans documentation."
 translationKey: fdf
 date: 2024-01-01
 status: live
@@ -12,24 +12,61 @@ stack: [C, MiniLibX, Make]
 ref: PRJ-07
 order: 5
 featured: false
+evidence:
+  scope: "Une boucle d'événements, une projection, un tracé de segments et un dégradé de couleurs, recalculés à chaque touche."
+  coupling: "Aucune : un programme, une bibliothèque graphique imposée et un fichier de carte."
+  stakes: "Un exercice d'école : un tracé faux ne fait de tort à personne."
+  conformance: "Le sujet de 42 et sa norme de code ; la MiniLibX, imposée, et rien d'autre pour dessiner."
+  rules: "Rotation sur deux axes, zoom, déplacement, échelle du relief, et la couleur interpolée entre deux points."
+  disciplines: "Le C, et un peu de géométrie : la projection isométrique et les rotations."
 links:
   repo: https://github.com/Gillian-Delvigne/Fdf
+media:
+  gallery:
+    - kind: video
+      src: /projects/fdf/demo.mp4
+      poster: ../assets/fdf/poster.webp
+      duration: "0:14"
+      caption: "Trois cartes, rendues par mon code : rotation, zoom, échelle du relief."
+    - kind: capture
+      src: ../assets/fdf/01-relief.webp
+      caption: "Une carte de 200 lignes : la couleur de chaque point vient du fichier, le dégradé se calcule entre deux points."
+    - kind: capture
+      src: ../assets/fdf/02-mars.webp
+      caption: La carte mars.fdf, fournie avec le sujet, en projection isométrique.
 ---
 
 ## Le besoin
 
-Lire une carte de hauteurs en deux dimensions et l'afficher comme un relief
-filaire en trois dimensions. Sans moteur graphique : une bibliothèque qui ouvre
-une fenêtre et allume des pixels, rien de plus.
+FdF (pour « fil de fer ») est l'un des projets graphiques du tronc commun de 42 : lire une carte de hauteurs, un simple fichier de nombres, et l'afficher comme un relief en trois dimensions, fait de points reliés par des segments. Sans moteur graphique : la MiniLibX, la bibliothèque imposée, ouvre une fenêtre et allume des pixels, rien de plus.
+
+## La difficulté
+
+La MiniLibX n'a presque pas de documentation : on apprend son fonctionnement en tâtonnant. La vraie question était ailleurs : comment articuler le code pour que l'ensemble reste fluide et consomme le moins possible, alors que chaque touche pressée oblige à recalculer tous les points et à redessiner tous les segments. Dessiner pixel par pixel dans la fenêtre est trop lent ; je dessine dans une image en mémoire, puis je l'affiche d'un coup.
 
 ## La réalisation
 
-La projection isométrique, le tracé de segments par l'algorithme de Bresenham,
-les transformations (rotation, zoom, translation) et la boucle d'événements
-clavier et souris. Tout écrit à partir des mathématiques, pas d'une API.
+La projection isométrique d'abord : chaque point de la carte, avec ses coordonnées x, y et sa hauteur z, est ramené à deux dimensions par un peu de trigonométrie.
+
+```c
+void	isometric_projection(t_point *point, float *z_scale)
+{
+	float	x;
+	float	y;
+	float	z;
+	float	angle;
+
+	x = point->coord[X];
+	y = point->coord[Y];
+	z = point->coord[Z] * *(z_scale);
+	angle = ISO_RAD;
+	point->iso[X] = (x - y) * cos(angle);
+	point->iso[Y] = (x + y) * sin(angle) - z;
+}
+```
+
+Puis le tracé des segments, pas à pas (l'algorithme DDA, qui avance d'une fraction de pixel sur chaque axe), avec une couleur interpolée entre celles des deux extrémités. Enfin les contrôles : rotation sur deux axes, zoom à la molette, déplacement aux flèches, et une touche pour écraser ou exagérer le relief.
 
 ## Le bilan
 
-Dessiner une ligne droite est un problème résolu depuis 1962, et le redécouvrir
-soi-même apprend davantage qu'une dizaine de tutoriels. C'est là que la géométrie
-cesse d'être une matière scolaire pour devenir un outil.
+Si je devais l'expliquer à un ami, je dirais que ce sont les prémices de Google Maps : une grille de nombres qui devient un paysage. C'est là que la géométrie cesse d'être une matière scolaire pour devenir un outil.

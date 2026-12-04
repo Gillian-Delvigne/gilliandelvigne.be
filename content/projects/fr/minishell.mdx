@@ -1,37 +1,70 @@
 ---
 type: project
 title: Minishell
-dek: Un shell UNIX réécrit en C, sans bibliothèque externe.
+dek: "Un shell UNIX réécrit en C, en binôme : l'analyse de la ligne, les guillemets, les variables, les tubes et les redirections, au plus près du comportement de bash."
 translationKey: minishell
 date: 2024-03-01
 status: live
 category: systeme
 stages: [42-belgium]
 tags: ["42", bas niveau, parsing]
-stack: [C, Unix, Make]
+stack: [C, Unix, Make, Valgrind]
 ref: PRJ-06
 order: 4
 featured: false
+evidence:
+  scope: "Quatre étages (analyse lexicale, analyse syntaxique, expansion, exécution) et sept commandes internes."
+  coupling: "Aucune : le shell ne parle qu'au système d'exploitation, et le code se partageait à deux."
+  stakes: "Un exercice d'école : une erreur coûte une évaluation, pas des données."
+  conformance: "Le sujet de 42, sa norme de code (25 lignes par fonction, cinq fonctions par fichier), et bash comme référence de comportement."
+  rules: "Les guillemets simples bloquent l'expansion, les doubles la laissent passer ; `$?`, les tubes et les redirections ont chacun leurs exceptions."
+  disciplines: "Une seule : le C, au plus près du système."
 links:
   repo: https://github.com/Gillian-Delvigne/minishell
 ---
 
 ## Le besoin
 
-Reconstruire les mécanismes d'un shell : analyse de la ligne de commande, tubes,
-redirections, variables d'environnement, gestion des processus et des signaux.
-Tout à la main, sans dépendance.
+Minishell est un projet du tronc commun de 42 : réécrire un shell en C, celui qu'on utilise des centaines de fois par jour sans y penser. Le sujet fixe le périmètre : une invite de commande, un historique, l'exécution des programmes, les tubes (`|`), les redirections (`<`, `>`, `>>` et le heredoc `<<`), les variables d'environnement, le code de retour `$?`, les signaux du clavier (`ctrl-C`, `ctrl-D`, `ctrl-\`) et sept commandes internes (`echo`, `cd`, `pwd`, `export`, `unset`, `env`, `exit`). Seule la bibliothèque `readline` est autorisée pour la saisie ; le reste s'écrit à la main.
+
+Nous l'avons fait en binôme, de mars à mai 2024.
+
+## La difficulté
+
+La première difficulté est l'analyse de la ligne. Avant d'exécuter quoi que ce soit, il faut découper la saisie en jetons, reconnaître les opérateurs, puis développer les variables, et chaque étape dépend des guillemets. Les simples protègent tout ; les doubles protègent tout sauf le `$`. Ainsi `echo '"$USER"'` affiche `"$USER"`, alors que `echo "'$USER'"` affiche le nom de l'utilisateur entre apostrophes. Il a fallu commencer par la théorie (l'analyse lexicale, l'analyse syntaxique, l'arbre de syntaxe), que j'ai consignée dans nos notes de projet au fil de l'avancement.
+
+La deuxième est la mémoire. Un shell tourne en boucle : chaque fuite, multipliée par le nombre de commandes saisies, finit par se voir. Valgrind (l'outil qui traque les fuites de mémoire) a donc été de toutes nos sessions de test.
+
+La troisième est la plus sournoise : savoir jusqu'où copier bash. Le sujet ne dit pas tout, et l'évaluation teste des comportements qu'on n'avait pas perçus. Que doit afficher `export $test` quand `test` n'existe pas ? Bash développe la variable en rien, exécute `export` seul et affiche toutes les variables exportées ; le nôtre n'affichait rien. Nous avons tenu une page de tests, cas par cas, en comparant chaque sortie à celle de bash.
 
 ## La réalisation
 
-Un analyseur qui découpe, quote et développe la ligne saisie ; l'exécution des
-commandes internes et externes ; les tubes et redirections ; le contrôle des
-codes de retour et des signaux. Une attention particulière portée à la fidélité
-au comportement réel de `bash`, et à l'absence de fuite mémoire.
+J'ai conçu l'architecture du projet et pris en charge l'analyse de la ligne (le découpage en jetons, la vérification des guillemets, l'expansion des variables), puis l'exécution des tubes et des redirections, heredoc compris. Mon binôme a écrit les commandes internes ; le reste de l'exécution, nous l'avons écrit à deux.
+
+Le cœur de l'expansion tient dans un petit automate. Deux interrupteurs, l'un pour les guillemets simples, l'autre pour les doubles, et une règle : un guillemet ne bascule son interrupteur que si l'autre est éteint. Le guillemet lui-même disparaît de la sortie ; tout le reste est recopié.
+
+```c
+void	ft_process_character(char **old, char **cursor, bool state[2])
+{
+	if (**old == SGL_Q && !state[IN_DBL_Q])
+	{
+		state[IN_SGL_Q] = !state[IN_SGL_Q];
+		(*old)++;
+	}
+	else if (**old == DBL_Q && !state[IN_SGL_Q])
+	{
+		state[IN_DBL_Q] = !state[IN_DBL_Q];
+		(*old)++;
+	}
+	else
+		*(*cursor)++ = *(*old)++;
+}
+```
+
+Le `$`, lui, n'est développé que si l'interrupteur des guillemets simples est éteint. La longueur de la chaîne finale est calculée avant d'allouer la mémoire, une seule fois, pour ne rien réallouer en cours de route.
 
 ## Le bilan
 
-On croit connaître un shell jusqu'à devoir décider ce que fait exactement
-`echo "a"'b'c`, puis découvrir que la réponse tient dans un automate d'états. Les
-projets bas niveau n'apprennent pas un langage, ils apprennent à lire une
-spécification jusqu'au bout.
+Notre minishell passe l'ensemble des tests de [minitester](https://github.com/mcombeau/minitester-minishell-tester), une batterie publique qui compare sa sortie à celle de bash, commande par commande.
+
+Ce type de projet bas niveau nous apprend surtout à lire une spécification jusqu'au bout ; et quand elle n'est pas claire, à aller voir le code source, ou ce que fait réellement le modèle. Minishell nous a imposé un usage intensif de bash, a étendu notre maîtrise du shell, et nous a forcés à remettre en cause ce que l'on croyait connaître : ce que fait exactement `echo "a"'b'c`, par exemple.
