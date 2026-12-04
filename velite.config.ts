@@ -292,6 +292,15 @@ export default defineConfig({
                         .object({
                             live: s.string().url().optional(),
                             repo: s.string().url().optional(),
+                            /* A running application to try, not a video
+                               (2026-12-04). */
+                            demo: s
+                                .string()
+                                .url()
+                                .refine((url) => url.startsWith("https://"), {
+                                    message: "demo: a secure url",
+                                })
+                                .optional(),
                         })
                         .default({}),
                     description: s.mdx(),

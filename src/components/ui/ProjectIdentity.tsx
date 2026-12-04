@@ -11,7 +11,15 @@ const readable = (href: string) => {
         .replace(/\/$/, "");
 };
 
-const ExternalLink = ({ href, newTab }: { href: string; newTab: string }) => (
+const ExternalLink = ({
+    href,
+    newTab,
+    label,
+}: {
+    href: string;
+    newTab: string;
+    label?: string;
+}) => (
     <a
         href={href}
         target="_blank"
@@ -20,7 +28,7 @@ const ExternalLink = ({ href, newTab }: { href: string; newTab: string }) => (
                    transition-colors duration-(--dur-micro)
                    hover:decoration-brand focus-visible:decoration-brand"
     >
-        {readable(href)}
+        {label ?? readable(href)}
         <IconExternal className="size-icon-sm" />
         <span className="sr-only"> {newTab}</span>
     </a>
@@ -60,6 +68,16 @@ export default async function ProjectIdentity({
             value: (
                 <ExternalLink
                     href={project.links.repo}
+                    newTab={t("identity.newTab")}
+                />
+            ),
+        },
+        project.links?.demo && {
+            label: t("identity.demo"),
+            value: (
+                <ExternalLink
+                    href={project.links.demo}
+                    label={t("identity.tryApp")}
                     newTab={t("identity.newTab")}
                 />
             ),
