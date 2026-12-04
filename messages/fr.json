@@ -1,12 +1,12 @@
 {
 	"Meta": {
-		"title": "Gillian Delvigne · Développeur full-stack",
-		"description": "Ingénieur pédagogique devenu développeur full-stack en Belgique. React, TypeScript, Node, PostgreSQL. Des applications comprises par ceux qui s'en servent."
+		"title": "Gillian Delvigne · Ingénieur pédagogique et développeur full-stack",
+		"description": "Ingénieur pédagogique et développeur full-stack en Belgique. React, TypeScript, Node, PostgreSQL. Des applications comprises par ceux qui s'en servent."
 	},
 	"Nav": {
 		"home": {
 			"label": "Accueil",
-			"dek": "Ingénieur pédagogique et développeur full-stack : {careerYears, plural, one {# an} other {# ans}} d'expérience, dont plus de 10 à concevoir des formations, des simulations et des serious games, et {devYears} dans le développement."
+			"dek": "Ingénieur pédagogique et développeur full-stack : {careerYears, plural, one {# an} other {# ans}} d'expérience, dont {pedagoYears} à concevoir des formations, des simulations et des serious games, et {devYears} dans le développement."
 		},
 		"about": {
 			"label": "À propos",
