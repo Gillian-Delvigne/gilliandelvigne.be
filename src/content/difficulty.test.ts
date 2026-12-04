@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
-import { PROFILES, peakAxes } from "./difficulty";
+import { projects } from "../../.velite";
+import type { ProjectKey } from "../../.velite/project-keys";
+import { AXES, PROFILES, peakAxes } from "./difficulty";
 
 test.each(Object.entries(PROFILES))(
     "%s has an axis at 1 or below",
@@ -63,7 +65,12 @@ describe("peakAxes", () => {
     });
 });
 
-test.todo(
-    "Each published project should have a profile and an evidence field",
-    () => {},
+test.each(projects)(
+    "$translationKey has a profile and evidence on every axis",
+    (project) => {
+        expect(PROFILES[project.translationKey as ProjectKey]).toBeDefined();
+        for (const axis of AXES) {
+            expect(project.evidence[axis], axis).toBeTruthy();
+        }
+    },
 );

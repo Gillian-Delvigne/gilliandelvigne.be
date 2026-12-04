@@ -1,7 +1,7 @@
 ---
 type: project
 title: Virtual pharmacy simulation (ULB)
-dek: "A virtual teaching pharmacy, designed with subject-matter experts from the ULB Faculty of Pharmacy: branching scenarios and gamification to train students in patient relations."
+dek: "A virtual teaching pharmacy for the ULB's Faculty of Pharmacy: branching scenarios where every wrong line is written to teach something. It is still in use."
 translationKey: ulb-pharmacy-simulation
 date: 2022-09-01
 status: private
@@ -9,28 +9,55 @@ category: serious-game
 stages: [ulb-cpfb]
 short: Pharmacy simulation
 tags: [simulation, health, instructional design]
-stack: [VTS Editor]
+stack: [VTS Editor, Moodle]
 ref: PRJ-09
 order: 7
 featured: true
+evidence:
+  scope: "One master's case has 832 blocks in its graph; the bachelor's case, four paths of three scenes each."
+  coupling: "The lecturers, the faculty's teaching assistants and the CAP, for a single adviser assigned to the project."
+  stakes: "Formative practice, ungraded: a mistake is caught at the debriefing, not at the counter."
+  conformance: "The pharmacist's competency framework, and the previous year's OSCE cases for the master's."
+  rules: "Every line is tied to a competency, earns or costs points, and can trigger a badge."
+  disciplines: "Instructional design, scriptwriting, integration in VTS Editor and Moodle courses."
 links: {}
+media:
+  gallery:
+    - kind: diagram
+      src: ulb-ba3-paths
+      caption: "The bachelor's case: four paths, each played in three scenes."
 ---
 
 ## The need
 
-The ULB Faculty of Pharmacy wanted to prepare its students for internships and
-for structured clinical examinations (OSCE). The existing seminars gave no way to
-rehearse a counter situation individually.
+The ULB's Faculty of Pharmacy trains its students at the counter in a teaching pharmacy: a real pharmacy, rebuilt for the purpose, where cases are played out with a community pharmacist. The students asked for more. Yet they felt poorly prepared for the OSCE (the objective structured clinical examination, where you face a simulated patient alone) and for their placement, and unsure of themselves in front of the patient.
+
+The problem was logistical. A single pharmacy, seminars already full, and hundreds of students (the community pharmacy placement alone involves 280): adding more was impossible. The seminars were also played in groups, so nobody really practised the clinical approach alone. The faculty obtained funding from the Teaching Encouragement Fund for a different answer: virtual patients, open to everyone, at the moment they need it most, before leaving for their placement.
+
+## The difficulty
+
+A multiple-choice simulation has a well-known flaw: the right answer can be guessed. It is the longest, the most polite, the most cautious. For a student to learn something, the mistakes had to be credible, and each of them had to match a specific competency.
+
+So, before the first line of dialogue, I wrote a grid that pairs each competency in the framework with a rule for the wrong answers. For "expressing oneself clearly", some lines are incomprehensible to the patient; for "adapting one's vocabulary", some are full of jargon; for "listening and questioning", some are not questions; for "assessing sources", some sources are unreliable; for "advising the patient", some advice is ill-judged, sometimes because a mistake earlier in the conversation makes it seem logical.
+
+The second difficulty was feedback. VTS Editor provides nothing of the kind: it had to be invented. I designed an "AI" in charge of feedback, well before large language models arrived: a mentor's voice, without a face, which comments on the student's choice the moment it is made and explains the mistake. All the educational feedback goes through what it says, and through when it says it.
 
 ## The work
 
-The instructional design of the simulation series, with academic experts and
-practising pharmacists, so that each scenario matched a real situation and
-targeted a precise learning outcome. Then the full implementation in VTS Editor:
-branching logic, interface, illustrations, interaction flow.
+I was the only adviser from the Teaching Support Centre (CAP) assigned to the project, working with the faculty's teaching assistants, and I reported to the professors and to the head of the CAP. The scenarios were co-written: the assistants brought the pharmaceutical accuracy, which I translated into an educational and technical form. I handled the design and the full implementation in VTS Editor, then the course on the Virtual University (the ULB's Moodle): enrolments, the online course that frames the experience, and a knowledge base the student consults during the game.
 
-## The takeaway
+A bachelor's case, for example: Mr Opernic leaves his gastroenterologist with two new medicines for his Crohn's disease, and he is worried. The student has to take the patient's history, check the prescription, give recommendations and organise the follow-up; each of these four paths is played in three scenes (the conversation, the search in the sources, the handover).
 
-In a simulation, the hard part isn't writing the right answer; it's writing the
-wrong ones. A believable mistake says more about your grasp of a domain than the
-expected solution does.
+<Diagram name="ulb-ba3-paths" caption="The bachelor's case: four paths, each played in three scenes, from the conversation to the handover." />
+
+The master's cases are denser. One of them has 832 blocks: every line is tied to a competency, earns points (or costs them), triggers feedback and, sometimes, a badge ("Bullseye", "Insight", but also "Bad shot" or "Big fib", for the student who tells the patient any old thing). Two gauges, trust and communication, change with every exchange.
+
+My two trades came into play here, it seems to me, right where they meet: a developer would have delivered the tree, an instructional designer would have written the dialogues, but the grid of mistakes is an object that is both educational and logical, and it is what holds the whole thing together.
+
+## The outcome
+
+The simulations were played by third-year bachelor's and second-year master's students, and they are still in use. They needed very little support: few breakdowns, few technical questions, which is probably the best sign that a student understands alone what is expected of them.
+
+To measure their effect, I drew on my thesis, devoted to the evaluation of training: I co-designed competency transfer questionnaires, filled in by the students before and after the training, to measure what it really changes in their practice. Their results were analysed after I left.
+
+What I keep from it fits in one sentence: in a simulation, the hard part is not writing the right answer, it is writing the wrong ones. A credible mistake says more about mastery of the field than the expected solution does.

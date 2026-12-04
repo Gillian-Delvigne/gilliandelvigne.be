@@ -1,7 +1,7 @@
 ---
 type: project
 title: First aid on the road
-dek: The first-aid training every driving-licence candidate in Brussels took, from 2018 to 2026.
+dek: "The first aid training required of every driving licence candidate in Brussels, from 2018 to 2026: a public contract, an LMS chosen for people far from digital tools, and a portal that reads the identity card. About 90,000 people trained."
 translationKey: pser
 date: 2018-11-01
 status: archived
@@ -12,24 +12,48 @@ stack: [Symfony, JavaScript, 360Learning]
 ref: PRJ-08
 order: 6
 featured: false
+evidence:
+  scope: "A Symfony portal, an LMS, the federal Cronos API and 13 bilingual modules, chained together for each candidate."
+  coupling: "Brussels Mobility, the Cronos API of the Federal Public Service Mobility, 360Learning, a motion design and video production studio, the Brussels driving test centres, an intern developer and the centre's trainers."
+  stakes: "Without a training record in Cronos, no practical test: a blocked candidate had to be unblocked within the hour."
+  conformance: "The specification of the public contract, its performance indicators, and the first aid guidelines of the Red Cross."
+  rules: "Eligibility is read from the identity card: theory test passed after 1 November 2018, no licence yet, and three special cases handled by hand."
+  disciplines: "Project management, module design, LMS configuration, co-development of the portal and second-line support."
+media:
+  gallery:
+    - kind: diagram
+      src: pser-candidate-flow
+      caption: A candidate's path, from the identity card to the certificate.
 ---
 
 ## The need
 
-From November 2018 to August 2026, anyone living in Brussels who applied for a
-driving licence had to complete four hours of first-aid training. A public contract awarded to the
-Belgian Red Cross by Bruxelles Mobilité.
+From 1 November 2018, anyone living in Brussels who was taking their driving test first had to follow a first aid course. Brussels Mobility put it out to public tender, with a thick specification and performance indicators; the Belgian Red Cross answered the call and won the contract. The deadlines were those of Brussels Mobility, and the follow-up meetings were held at their offices, at regular intervals.
+
+The audience, for its part, was like no other. The driving licence concerns a wide range of people: people in precarious situations, people ill at ease with digital tools, others who had never taken an online course. None of them had chosen to be there, and all of them had to finish the online part before their practical session.
+
+## The difficulty
+
+The slightest blockage stopped the candidate. A registration refused, a lost e-mail, a module that would not start: the person could no longer move towards their test. Hence a rare constraint, which shaped the whole organisation: unblock a user within the hour.
+
+On top of that came eligibility. Only certain people had the right (and the obligation) to take the course: those who had passed the theory test after 1 November 2018 and did not yet hold their licence. This is not something you ask the candidate; it is read in Cronos, the federal application of the Federal Public Service Mobility, from the national register number on the electronic identity card. And there were the exceptions: a foreign licence being converted, a test passed before the date but a provisional licence withdrawn after it, the thirty-hour route without a provisional licence. These special cases went through a form, checked by hand by Brussels Mobility, whose team was soon overwhelmed.
 
 ## The work
 
-I led the project end to end: the 13 modules, designed with subject-matter experts;
-the LMS (360Learning), which I configured; the bilingual registration portal
-(Symfony 4, electronic ID card reading, Cronos API), co-built with a developer
-intern. A blended programme: asynchronous online modules, then a face-to-face
-session.
+I carried the project from start to finish. First the choice of the LMS (the online learning platform). We ruled out Moodle, Cornerstone and itslearning and kept 360Learning, and that choice guided all the others: for such a broad audience, the path had to be as simple as possible, and 360Learning had the clearest interface. To decide, I brought together a working group of colleagues acting as "testers", with varied profiles, who tried out each tool in a demo.
 
-## The takeaway
+Then the registration portal, bilingual, which I designed and co-developed with an intern developer in the second year of a bachelor's degree (Symfony 4, MySQL). The candidate registers with their identity card; the portal asks Cronos about their eligibility and turns them away if they are not concerned. If they are, the portal enrols them on 360Learning through its API, which triggers the welcome e-mails and the reminders. After the practical session, the portal sends the training back to Cronos, and the candidate receives their certificate. For the centre's administrator and her teams, we added a dashboard next to the LMS: registrations and cancellations, session changes, an overview of learning paths and results, export for reporting.
 
-About 90,000 people trained in eight years. A mandatory programme cannot afford a vague sign-up flow: every point of friction
-turns into a phone call. Interface quality became a line in the budget, which is
-the most direct way of proving it matters.
+<Diagram name="pser-candidate-flow" caption="A candidate's path: the identity card, Cronos, the LMS, the practical session, then the return to Cronos." />
+
+Last, the 13 modules, in French and Dutch, designed with the subject-matter experts: the essential rules of intervention, calling 112, the assessment, bleeding, the unconscious casualty, burns, hypothermia… Videos featuring a first aider in uniform, shot and animated with a motion design and video production studio, interactive activities, a quiz at the start and the same one at the end, so that everyone can measure what they have learned.
+
+I thought of the support as remote tutoring. The centre's experts taught face to face (the practical part) and, in turns, provided support on the platform: technical and educational questions, chat, comments. Second-line support was me for our developments, and 360Learning's support for the LMS.
+
+## The outcome
+
+About 90,000 people took the course, until the scheme was abolished in August 2026, six years after I left the Red Cross.
+
+The first weeks were tough, and instructive (the bug-fix roadmap keeps a record of them). On 17 December 2018, a 360Learning update unenrolled candidates in bulk in the middle of their path; our logs showed no action on our side, and it was on that basis that we documented the incident with the vendor. We then coded tracking by error codes (an address different from the first registration, a badly formed phone number, a person already registered…), some of which were shown to the candidate so they could sort it out alone. The most stubborn bug did not come from the code: Excel strips the leading zeros of a number, and a national register number starting with 000 became invalid on import. The return to Cronos failed, silently.
+
+What I take from it: a mandatory scheme has no right to a sloppy registration path, because every bit of friction turns into a phone call. The quality of the interface becomes a budget item, which is the most direct way to prove that it matters.
