@@ -151,18 +151,20 @@
 		}
 	},
 	"Media": {
-		"demo": "Démo",
 		"gallery": "Galerie",
-		"demoTitle": "{project} <dot></dot> Démo",
 		"galleryTitle": "{project} <dot></dot> Galerie",
-		"fullTitle": "{project} <dot></dot> Image {current} / {total} <dot></dot> Plein écran",
+		"fullTitle": "{project} <dot></dot> Média {current} / {total} <dot></dot> Plein écran",
 		"close": "Fermer",
-		"previous": "Image précédente",
-		"next": "Image suivante",
+		"previous": "Média précédent",
+		"next": "Média suivant",
 		"counter": "{current} / {total}",
-		"counterLabel": "Image {current} sur {total}",
+		"counterLabel": "Média {current} sur {total}",
 		"expand": "Agrandir l'image",
-		"expandedClose": "Fermer la vue agrandie"
+		"expandedClose": "Fermer la vue agrandie",
+		"open": "Ouvrir la galerie ({total} médias)",
+		"openItem": "Ouvrir : {caption}",
+		"more": "et {count} médias de plus",
+		"video": "Vidéo"
 	},
 	"Difficulty": {
 		"axis": "Critère",
