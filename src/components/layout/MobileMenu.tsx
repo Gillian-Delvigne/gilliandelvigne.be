@@ -37,6 +37,7 @@ export default function MobileMenu({
                 dialogLabel={t("label")}
                 closeLabel={t("close")}
                 closeIcon={<IconMenu className="size-icon-md" />}
+                keepMounted
             >
                 {children}
                 <div className="mt-5 border-t border-(--line-soft) pt-5">

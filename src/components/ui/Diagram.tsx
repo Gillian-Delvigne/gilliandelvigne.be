@@ -1,4 +1,5 @@
 import { diagrams } from "@/diagrams/generated";
+import { FullscreenDiagram } from "./FullscreenDiagram";
 
 export type DiagramName = keyof typeof diagrams;
 
@@ -47,8 +48,16 @@ export const DiagramArt = ({
 
 export const Diagram = ({ name, caption }: DiagramProps) => {
     return (
-        <figure className="border border-(--line) rounded-card bg-surface">
+        <figure className="relative border border-(--line) rounded-card bg-surface">
             <DiagramArt name={name} descId={`${name}-desc`} />
+            <FullscreenDiagram title={diagrams[name].title}>
+                <DiagramArt
+                    name={name}
+                    descId={`${name}-full-desc`}
+                    zoomed
+                    className="mx-auto box-content p-5 [&>svg]:max-w-none!"
+                />
+            </FullscreenDiagram>
             <figcaption className="text-dim">{caption}</figcaption>
         </figure>
     );

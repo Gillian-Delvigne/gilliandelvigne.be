@@ -1,11 +1,14 @@
 "use client";
 
 import {
+    useId,
+    useState,
     type RefObject,
     type ReactNode,
-    useId,
     type KeyboardEvent,
     type ReactEventHandler,
+    type TransitionEvent,
+    useEffect,
 } from "react";
 import { IconClose } from "../icons/icons";
 import { cn } from "@/lib/cn";
@@ -20,7 +23,8 @@ interface DialogProps {
     closeIcon?: ReactNode;
     children: ReactNode;
     onKeyDown?: (event: KeyboardEvent<HTMLDialogElement>) => void;
-	onClose?: ReactEventHandler<HTMLDialogElement>;
+    onClose?: ReactEventHandler<HTMLDialogElement>;
+    keepMounted?: boolean;
 }
 
 export const TARGET =
@@ -59,14 +63,14 @@ const DIALOG = {
         bar: "",
         head: "mb-4",
     },
-	full: {
-    motion: FADE,
-    root: "relative m-auto w-[calc(100vw-2*var(--gutter-dialog))] h-(--height-dialog-full) scale-98 open:scale-100 starting:open:scale-98",
-    frame: "h-full rounded-card border border-(--line) shadow-(--lit)",
-    inner: "h-full flex flex-col px-5.5 pt-4.5 pb-5",
-    bar: "",
-    head: "mb-4",
-},
+    full: {
+        motion: FADE,
+        root: "m-auto w-[calc(100vw-2*var(--gutter-dialog))] h-(--height-dialog-full) scale-98 open:scale-100 starting:open:scale-98",
+        frame: "h-full rounded-card border border-(--line) shadow-(--lit)",
+        inner: "h-full flex flex-col px-5.5 pt-4.5 pb-5",
+        bar: "",
+        head: "mb-4",
+    },
 } as const;
 
 export const Dialog = ({
@@ -77,11 +81,36 @@ export const Dialog = ({
     closeIcon = <IconClose className="size-icon-md" />,
     children,
     onKeyDown,
-	onClose
+    onClose,
+    keepMounted = false,
 }: DialogProps) => {
+    const [mounted, setMounted] = useState<boolean>(keepMounted);
     const labelId = useId();
     const styles = DIALOG[variant];
     const close = () => ref.current?.close();
+    const unmountContent = (e: TransitionEvent<HTMLDialogElement>) => {
+        if (
+            e.target === e.currentTarget &&
+            e.propertyName === "opacity" &&
+            !e.currentTarget.open &&
+            !keepMounted
+        )
+            setMounted(false);
+    };
+
+    useEffect(() => {
+        const dialog = ref.current;
+
+        if (!dialog) return;
+
+        const mountContent = (e: ToggleEvent) => {
+            if (e.newState === "open") setMounted(true);
+        };
+
+        dialog.addEventListener("beforetoggle", mountContent);
+        return () => dialog.removeEventListener("beforetoggle", mountContent);
+    }, [ref]);
+
     return (
         <dialog
             ref={ref}
@@ -95,7 +124,8 @@ export const Dialog = ({
             }}
             className={cn(BASE, styles.motion, styles.root)}
             onKeyDown={onKeyDown}
-			onClose={onClose}
+            onClose={onClose}
+            onTransitionEnd={unmountContent}
         >
             <div className={cn(FRAME, styles.frame)}>
                 <div className={styles.inner}>
@@ -117,7 +147,7 @@ export const Dialog = ({
                             </button>
                         </div>
                     </div>
-                    {children}
+                    {mounted && children}
                 </div>
             </div>
         </dialog>
