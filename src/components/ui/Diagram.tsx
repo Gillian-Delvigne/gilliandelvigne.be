@@ -49,7 +49,11 @@ export const DiagramArt = ({
 export const Diagram = ({ name, caption }: DiagramProps) => {
     return (
         <figure className="relative border border-(--line) rounded-card bg-surface">
-            <DiagramArt name={name} descId={`${name}-desc`} />
+            <DiagramArt
+                name={name}
+                descId={`${name}-desc`}
+                className="flex justify-center"
+            />
             <FullscreenDiagram title={diagrams[name].title}>
                 <DiagramArt
                     name={name}
