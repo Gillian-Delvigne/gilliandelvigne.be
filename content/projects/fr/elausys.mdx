@@ -23,6 +23,30 @@ links:
   live: https://elausys.com
 media:
   gallery:
+    - kind: capture
+      src: ../assets/elausys/01-tableau-de-bord.webp
+      caption: "Le tableau de bord que j'ai construit, montré ici sur des données fictives : les clients, les commandes en cours par statut, le chiffre du mois, et les ventes par région des deux enseignes."
+    - kind: capture
+      src: ../assets/elausys/02-commandes.webp
+      caption: "Les commandes des quatre sites dans une seule table : le site d'origine, le statut, le suivi UPS, et l'expédition à créer d'un clic."
+    - kind: capture
+      src: ../assets/elausys/03-commande-lignes.webp
+      caption: "Le détail d'une commande : la remise du distributeur appliquée ligne par ligne, la TVA belge à 21 %, puis le bouton qui prépare l'envoi."
+    - kind: capture
+      src: ../assets/elausys/04-expedition.webp
+      caption: "Une expédition UPS, créée depuis sa commande : le numéro de suivi, le service, le colis et sa valeur déclarée."
+    - kind: capture
+      src: ../assets/elausys/05-societe-tva.webp
+      caption: "Une société cliente : son numéro de TVA vérifié, son statut de distributeur, et la remise qui s'applique à chacun de ses employés."
+    - kind: capture
+      src: ../assets/elausys/06-site.webp
+      caption: "L'accueil d'elausys.com, le site principal et sa boutique, qui tournent sur l'API et la base que j'ai conçues."
+    - kind: capture
+      src: ../assets/elausys/07-boutique.webp
+      caption: "La boutique : chaque prix hors TVA et TTC, calculé dans la base selon le client, et les tarifs professionnels après connexion."
+    - kind: capture
+      src: ../assets/elausys/08-alarme.webp
+      caption: "alarme-intrusion.be, l'un des deux sites vitrines, servi par la même plateforme."
     - kind: diagram
       src: elausys-architecture
       caption: Toute la plateforme sur un seul serveur, et les six services qu'elle tient d'accord.
@@ -32,6 +56,9 @@ media:
     - kind: diagram
       src: elausys-pricing
       caption: Trois remises en cascade, puis la TVA du pays de livraison.
+    - kind: diagram
+      src: elausys-data-model
+      caption: "Une seule base pour quatre sites : les commandes appartiennent à un site, le catalogue et les comptes sont partagés."
 ---
 
 ## Le besoin
@@ -52,6 +79,8 @@ Sur le papier, chaque brique est connue. La difficulté venait de leur nombre, e
 
 Le socle, d'abord. Une même base de données sert quatre sites distincts (une architecture dite multi-tenant, où chaque site est un locataire du même système). Un client qui crée son compte sur l'un se connecte avec les mêmes identifiants sur les autres ; chaque commande, elle, reste rattachée au site où elle a été passée.
 
+<Diagram name="elausys-data-model" caption="Le cœur du modèle : chaque commande porte l'identifiant de son site ; les produits forment un seul catalogue, que chaque site filtre par une table de liaison, et un compte client sert sur les quatre sites." />
+
 Les e-mails, ensuite. Supabase envoie lui-même ceux de l'authentification (création de compte, validation, mot de passe oublié), alors que l'entreprise voulait tout faire passer par Brevo, son outil d'e-mails transactionnels. Il a fallu intercepter les envois de Supabase par un webhook (un appel automatique d'un service vers un autre) et les réécrire, sans casser la connexion des clients.
 
 Le CRM, aussi. Axonaut gère les clients et les factures de deux sociétés distinctes, et je devais composer avec les lacunes de son API. Un client qui commande sur deux sites différents, une adresse modifiée, une facture à émettre sur le bon compte, plusieurs comptes pour une même société : chaque cas nécessitait une synchronisation sans heurt dans le CRM.
@@ -64,7 +93,7 @@ Les prix, enfin. Le montant affiché dépend du type de client (invité, particu
 
 J'étais seul au développement, avec le fondateur pour décider. J'ai conçu et maintenu l'ensemble : la base de données, l'API, les interfaces et la documentation. J'ai travaillé en développement guidé par les spécifications (chaque fonctionnalité est d'abord décrite, puis implémentée et vérifiée contre sa description), ce qui faisait de moi la mémoire du projet, ancrée par la suite dans un dossier de documentation.
 
-L'ensemble repose sur une seule API Express en TypeScript (147 routes, 27 services) et une seule base PostgreSQL de 43 tables, partagée par tous les sites. Chaque donnée porte l'identifiant de son site, et la base elle-même refuse qu'un site lise les données d'un autre. Autour, quatre applications React : la boutique principale (en 8 langues), les deux sites vitrines, et la place de marché.
+L'ensemble repose sur une seule API Express en TypeScript (147 routes, 27 services) et une seule base PostgreSQL de 43 tables, partagée par tous les sites. Les commandes, les paniers et les contenus portent l'identifiant de leur site ; le catalogue et les comptes clients sont partagés, et chaque site n'affiche que ses propres produits. La base elle-même refuse qu'un site lise les données d'un autre. Autour, quatre applications React : la boutique principale (en 8 langues), les deux sites vitrines, et la place de marché.
 
 La règle la plus importante ne vit pas dans l'API, mais dans la base. Le calcul des prix, des remises et de la TVA est écrit en PL/pgSQL (le langage des fonctions de PostgreSQL), avec 38 autres fonctions et 18 déclencheurs. Calculer les prix dans l'API aurait été plus simple à écrire ; mais chaque site aurait alors pu en avoir sa propre version, et une seule différence de centime suffit à fausser une facture.
 
