@@ -303,11 +303,24 @@ export const ProjectMedia = ({
                             <IconChevronRight className="size-icon-md" />
                         </Button>
                     </span>
+                    {/* Every caption sits in the same cell, only the current one
+                        visible: the cell keeps the height of the longest, so the
+                        centred dialog does not jump from one media to the next. */}
                     <figcaption
                         aria-hidden
-                        className="text-sm text-dim col-start-1 max-md:row-start-3 max-md:text-center max-md:min-h-12 flex items-center"
+                        className="grid items-center text-sm text-dim col-start-1 max-md:row-start-3 max-md:text-center max-md:min-h-12"
                     >
-                        {current.caption}
+                        {gallery.map((item, at) => (
+                            <span
+                                key={at}
+                                className={cn(
+                                    "[grid-area:1/1]",
+                                    at !== index && "invisible",
+                                )}
+                            >
+                                {item.caption}
+                            </span>
+                        ))}
                     </figcaption>
                 </figure>
             </Dialog>
