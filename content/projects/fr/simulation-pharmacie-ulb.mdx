@@ -14,7 +14,7 @@ ref: PRJ-09
 order: 7
 featured: true
 evidence:
-  scope: "Un cas de master compte 832 blocs dans son graphe ; le cas de bachelier, quatre parcours de trois scènes chacun."
+  scope: "Un cas de master compte 832 blocs dans son graphe : une cinquantaine d'échanges, chacun avec ses répliques, ses retours et ses badges."
   coupling: "Les enseignants, les assistants de la faculté et le CAP, pour un seul conseiller détaché sur le projet."
   stakes: "Un entraînement formatif, sans note : une erreur se rattrape au débriefing, pas au comptoir."
   conformance: "Le référentiel de compétences du pharmacien, et les cas de l'ECOS de l'année précédente pour le master."
@@ -48,8 +48,8 @@ media:
       src: ../assets/ulb-pharmacy-simulation/08-jauges.webp
       caption: "Les deux jauges que j'ai conçues, la confiance du patient et la qualité de la communication, qui bougent à chaque échange."
     - kind: diagram
-      src: ulb-ba3-paths
-      caption: "Le cas de bachelier : quatre parcours, chacun joué en trois scènes."
+      src: ulb-consultation-loop
+      caption: "Une consultation : répondre ou se renseigner, gagner ou perdre des points, revenir au comptoir."
 ---
 
 ## Le besoin
@@ -70,11 +70,11 @@ La seconde difficulté était le retour. VTS Editor ne fournit rien de tel : il 
 
 J'étais le seul conseiller du Centre d'appui pédagogique (CAP) détaché sur le projet, en collaboration avec les assistants de la faculté, et je rendais compte aux professeurs et au responsable du CAP. Les scénarios ont été coécrits : les assistants apportaient la justesse pharmaceutique, que je traduisais dans une forme pédagogique et technique. J'ai assuré la conception et l'implémentation complète dans VTS Editor, puis le parcours sur l'Université virtuelle (le Moodle de l'ULB) : les inscriptions, le cours en ligne qui encadre l'expérience, et une base de connaissances que l'étudiant consulte pendant le jeu.
 
-Un cas de bachelier, par exemple : M. Opernic sort de chez sa gastro-entérologue avec deux nouveaux médicaments pour sa maladie de Crohn, et il n'est pas rassuré. L'étudiant doit mener l'anamnèse, valider l'ordonnance, faire ses recommandations et organiser le suivi ; chacun de ces quatre parcours se joue en trois scènes (l'entretien, la recherche dans les sources, la transmission).
+Un cas de bachelier, par exemple : M. Opernic sort de chez sa gastro-entérologue avec deux nouveaux médicaments pour sa maladie de Crohn, et il n'est pas rassuré. Il se présente au comptoir et formule sa demande ; à partir de là, l'étudiant est libre, comme à l'officine. Il peut lui répondre tout de suite (plusieurs répliques lui sont proposées chaque fois), ou se renseigner d'abord : appeler un collègue, téléphoner au médecin traitant ou à un spécialiste, ouvrir le dossier du patient dans le logiciel de l'officine (la prescription électronique, le dossier pharmaceutique partagé, les résultats d'analyse, le schéma de médication, le matériel de démonstration), ou chercher, soit dans la base de connaissances fournie, des sources classées par thèmes, soit par une vraie recherche sur Internet. Les ressources fondées sur les preuves y côtoient des sources douteuses. Chaque action compte. Consulter un site du genre de Doctissimo, appeler le mauvais spécialiste ou mal répondre coûte des points : c'est ainsi que l'étudiant apprend la prise en charge optimale.
 
-<Diagram name="ulb-ba3-paths" caption="Le cas de bachelier : quatre parcours, chacun joué en trois scènes, de l'entretien à la transmission." />
+<Diagram name="ulb-consultation-loop" caption="Une consultation : le patient formule sa demande, puis l'étudiant choisit de répondre ou de se renseigner ; chaque action pertinente rapporte des points, chaque action inutile en coûte, jusqu'à la fin de la prise en charge." />
 
-Les cas de master sont plus denses. L'un d'eux compte 832 blocs : chaque réplique y est rattachée à une compétence, rapporte des points (ou en coûte), déclenche un retour et, parfois, un badge (« Dans le mille », « Perspicacité », mais aussi « Mauvais tireur » ou « Gros bobard », pour l'étudiant qui raconte n'importe quoi au patient). Deux jauges, la confiance et la communication, évoluent à chaque échange.
+Les cas de master sont plus denses. L'un d'eux compte 832 blocs : chaque réplique y est rattachée à une compétence, rapporte des points (ou en coûte), déclenche un retour et, parfois, un badge (« Dans le mille », « Perspicacité », mais aussi « Mauvais tireur » ou « Gros bobard », pour l'étudiant qui raconte n'importe quoi au patient). Deux jauges, la confiance et la communication, évoluent à chaque échange. Mme Gliss, diabétique, en est un exemple : l'étudiant doit lui présenter, avec le matériel de démonstration, le dispositif officiel qu'elle utilisera désormais.
 
 Mon double métier a joué ici, il me semble, au point de rencontre entre les deux : un développeur aurait livré l'arbre, un pédagogue aurait écrit les dialogues, mais la grille des erreurs est un objet à la fois pédagogique et logique, et c'est elle qui tient l'ensemble.
 
