@@ -21,13 +21,26 @@ evidence:
   disciplines: "Une seule : le C, au plus près du système."
 links:
   repo: https://github.com/Gillian-Delvigne/minishell
+media:
+  gallery:
+    - kind: video
+      src: /projects/minishell/session.mp4
+      poster: ../assets/minishell/session-poster.webp
+      duration: "0:14"
+      caption: "Notre minishell, filmé tel quel : des guillemets imbriqués, un heredoc envoyé dans un tube, puis le code de retour d'une commande qui échoue."
+    - kind: diagram
+      src: minishell-line-journey
+      caption: "Le trajet d'une ligne dans notre shell : quatre étages, du découpage en jetons à l'exécution ; à la première erreur, retour à l'invite."
+    - kind: diagram
+      src: minishell-quote-states
+      caption: "L'automate des guillemets : trois états, et un guillemet ne change l'état que si l'autre sorte de guillemet est fermée."
 ---
 
 ## Le besoin
 
 Minishell est un projet du tronc commun de 42 : réécrire un shell en C, celui qu'on utilise des centaines de fois par jour sans y penser. Le sujet fixe le périmètre : une invite de commande, un historique, l'exécution des programmes, les tubes (`|`), les redirections (`<`, `>`, `>>` et le heredoc `<<`), les variables d'environnement, le code de retour `$?`, les signaux du clavier (`ctrl-C`, `ctrl-D`, `ctrl-\`) et sept commandes internes (`echo`, `cd`, `pwd`, `export`, `unset`, `env`, `exit`). Seule la bibliothèque `readline` est autorisée pour la saisie ; le reste s'écrit à la main.
 
-Nous l'avons fait en binôme, de mars à mai 2024.
+Je l'ai fait en binôme avec [Jonathan Gasparoly](https://github.com/JNTHNN), de mars à mai 2024.
 
 ## La difficulté
 
@@ -39,7 +52,9 @@ La troisième est la plus sournoise : savoir jusqu'où copier bash. Le sujet ne 
 
 ## La réalisation
 
-J'ai conçu l'architecture du projet et pris en charge l'analyse de la ligne (le découpage en jetons, la vérification des guillemets, l'expansion des variables), puis l'exécution des tubes et des redirections, heredoc compris. Mon binôme a écrit les commandes internes ; le reste de l'exécution, nous l'avons écrit à deux.
+J'ai conçu l'architecture du projet et pris en charge l'analyse de la ligne (le découpage en jetons, la vérification des guillemets, l'expansion des variables), puis l'exécution des tubes et des redirections, heredoc compris. Jonathan a écrit les commandes internes ; le reste de l'exécution, nous l'avons écrit à deux.
+
+<Diagram name="minishell-line-journey" caption="Le trajet d'une ligne : le découpage en jetons, l'analyse, l'expansion, puis l'exécution ; à la première erreur, retour à l'invite." />
 
 Le cœur de l'expansion tient dans un petit automate. Deux interrupteurs, l'un pour les guillemets simples, l'autre pour les doubles, et une règle : un guillemet ne bascule son interrupteur que si l'autre est éteint. Le guillemet lui-même disparaît de la sortie ; tout le reste est recopié.
 

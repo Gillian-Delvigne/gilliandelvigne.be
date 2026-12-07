@@ -1,0 +1,14 @@
+flowchart TB
+    accTitle: The quote automaton of the Minishell expander
+    accDescr: The expander reads a word character by character in one of three states. Outside quotes, a dollar sign is expanded. A single quote switches to the single-quoted state, where everything is copied as is, the dollar sign included, until the next single quote switches back. A double quote switches to the double-quoted state, where the dollar sign is still expanded and a single quote is copied as an ordinary character, until the next double quote switches back. The quotes that switch the state are removed from the result.
+
+    OUT["Outside quotes<br/>$ expanded"]
+    SGL["Inside #39; #39;<br/>everything copied,<br/>$ included"]
+    DBL["Inside #quot; #quot;<br/>$ expanded,<br/>#39; copied"]
+
+    OUT -->|"#39;"| SGL
+    SGL -->|"#39;"| OUT
+    OUT -->|"#quot;"| DBL
+    DBL -->|"#quot;"| OUT
+
+    class OUT accent

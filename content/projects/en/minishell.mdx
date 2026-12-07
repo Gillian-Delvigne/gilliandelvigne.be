@@ -21,13 +21,26 @@ evidence:
   disciplines: "Just one: C, as close to the system as it gets."
 links:
   repo: https://github.com/Gillian-Delvigne/minishell
+media:
+  gallery:
+    - kind: video
+      src: /projects/minishell/session.mp4
+      poster: ../assets/minishell/session-poster.webp
+      duration: "0:14"
+      caption: "Our minishell, filmed as it is: nested quotes, a heredoc sent into a pipe, then the exit status of a command that fails."
+    - kind: diagram
+      src: minishell-line-journey
+      caption: "The journey of a line through our shell: four stages, from splitting into tokens to execution; at the first error, back to the prompt."
+    - kind: diagram
+      src: minishell-quote-states
+      caption: "The quote state machine: three states, and a quote only changes the state if the other kind of quote is closed."
 ---
 
 ## The need
 
 Minishell is a project of the 42 common core: rewrite a shell in C, the one we use hundreds of times a day without thinking about it. The subject sets the scope: a prompt, a history, running programs, pipes (`|`), redirections (`<`, `>`, `>>` and the heredoc `<<`), environment variables, the exit status `$?`, keyboard signals (`ctrl-C`, `ctrl-D`, `ctrl-\`) and seven built-in commands (`echo`, `cd`, `pwd`, `export`, `unset`, `env`, `exit`). Only the `readline` library is allowed for input; everything else is written by hand.
 
-We built it as a pair, from March to May 2024.
+I built it as a pair with [Jonathan Gasparoly](https://github.com/JNTHNN), from March to May 2024.
 
 ## The difficulty
 
@@ -39,7 +52,9 @@ The third is the most insidious: knowing how far to copy bash. The subject does 
 
 ## The work
 
-I designed the project's architecture and took charge of parsing the line (splitting it into tokens, checking the quotes, expanding the variables), then of executing pipes and redirections, heredoc included. My partner wrote the built-in commands; the rest of the execution we wrote together.
+I designed the project's architecture and took charge of parsing the line (splitting it into tokens, checking the quotes, expanding the variables), then of executing pipes and redirections, heredoc included. Jonathan wrote the built-in commands; the rest of the execution we wrote together.
+
+<Diagram name="minishell-line-journey" caption="The journey of a line: splitting into tokens, parsing, expansion, then execution; at the first error, back to the prompt." />
 
 The heart of the expansion fits in a small state machine. Two switches, one for single quotes, the other for double quotes, and one rule: a quote only flips its switch if the other one is off. The quote itself disappears from the output; everything else is copied.
 
