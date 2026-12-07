@@ -66,6 +66,17 @@ test("get all projects slugs without duplicates", () => {
     expect(getAllProjectSlugs()).toContain("first-aid-app");
 });
 
+test("no gallery leads with a diagram", () => {
+    // C-08, decision of 2026-12-04: the lead is a capture or a video; a
+    // diagram repeats the one in the text and does not draw the eye.
+    const withGallery = projects.filter((p) => p.media?.gallery?.length);
+    expect(withGallery.length).toBeGreaterThan(0);
+    const leadingWithDiagram = withGallery
+        .filter((p) => p.media?.gallery?.[0].kind === "diagram")
+        .map((p) => `${p.locale}/${p.slug}`);
+    expect(leadingWithDiagram).toEqual([]);
+});
+
 describe("getNextProject", () => {
     test("elausys leads to helpdesk-delvaux, second of eleven", () => {
         const next = getNextProject("fr", "elausys");
