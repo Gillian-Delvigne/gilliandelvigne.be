@@ -1,0 +1,22 @@
+flowchart TB
+    accTitle: A candidate's path through PSER
+    accDescr: The candidate registers on the bilingual portal with their national register number. The portal asks the federal Cronos API whether they are eligible. If not, they are turned away, or sent to the special-cases form checked by hand by Brussels Mobility. If eligible, the portal enrols them on 360Learning through its API, which sends the welcome e-mail and reminders. The candidate completes the 13 online modules, then a practical session at the centre. The portal then pushes the completed training back to Cronos, and the candidate receives a certificate.
+
+    REG["Registration on the portal<br/>national register number (eID)"]
+    CRONOS{{"Cronos (federal API)<br/>eligible?"}}
+    NO["Turned away"]
+    CASE["Special-cases form<br/>checked by hand"]
+    LMS["Enrolment on 360Learning<br/>via its API · e-mails, reminders"]
+    MOD["13 online modules<br/>FR · NL"]
+    PRAC["Practical session<br/>at the centre"]
+    PUSH["Training pushed<br/>back to Cronos"]
+    CERT["Certificate<br/>for the driving test"]
+
+    REG --> CRONOS
+    CRONOS -->|no| NO
+    NO -.->|special case| CASE
+    CASE -.-> LMS
+    CRONOS -->|yes| LMS
+    LMS --> MOD --> PRAC --> PUSH --> CERT
+
+    class CRONOS accent

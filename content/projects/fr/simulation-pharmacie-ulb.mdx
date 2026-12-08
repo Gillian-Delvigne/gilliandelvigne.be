@@ -1,7 +1,7 @@
 ---
 type: project
 title: Simulation virtuelle en pharmacie (ULB)
-dek: "Une officine pédagogique virtuelle, conçue avec les référents métier de la faculté de pharmacie de l'ULB : des scénarios à embranchements et une gamification pour former les étudiants à la relation au patient."
+dek: "Une officine pédagogique virtuelle pour la faculté de pharmacie de l'ULB : des scénarios à embranchements, où chaque mauvaise réplique est écrite pour enseigner quelque chose. Elle tourne toujours."
 translationKey: ulb-pharmacy-simulation
 date: 2022-09-01
 status: private
@@ -9,29 +9,79 @@ category: serious-game
 stages: [ulb-cpfb]
 short: Simulation en pharmacie
 tags: [simulation, santé, conception pédagogique]
-stack: [VTS Editor]
+stack: [VTS Editor, Moodle]
 ref: PRJ-09
 order: 7
 featured: true
+evidence:
+  scope: "Un cas de master compte 832 blocs dans son graphe : une cinquantaine d'échanges, chacun avec ses répliques, ses retours et ses badges."
+  coupling: "Les enseignants, les assistants de la faculté et le CAP, pour un seul conseiller détaché sur le projet."
+  stakes: "Un entraînement formatif, sans note : une erreur se rattrape au débriefing, pas au comptoir."
+  conformance: "Le référentiel de compétences du pharmacien, et les cas de l'ECOS de l'année précédente pour le master."
+  rules: "Chaque réplique est rattachée à une compétence, rapporte ou coûte des points, et peut déclencher un badge."
+  disciplines: "Conception pédagogique, scénarisation, intégration dans VTS Editor et parcours Moodle."
 links: {}
+media:
+  gallery:
+    - kind: capture
+      src: ../assets/ulb-pharmacy-simulation/01-comptoir.webp
+      caption: "Un cas de master : Mme Gliss au comptoir. J'ai dessiné toute l'interface, personnages mis à part : le logiciel de l'officine à l'écran, les scores par compétence, les boutons."
+    - kind: capture
+      src: ../assets/ulb-pharmacy-simulation/02-anamnese.webp
+      caption: "Le bilan de l'anamnèse, que j'ai illustré : ce que l'étudiant a appris du patient pendant l'entretien, élément par élément."
+    - kind: capture
+      src: ../assets/ulb-pharmacy-simulation/03-dialogue.webp
+      caption: "Un tour de dialogue dans l'aperçu de VTS Editor : le patient parle, l'étudiant choisira sa réplique."
+    - kind: capture
+      src: ../assets/ulb-pharmacy-simulation/04-graphe-vts.webp
+      caption: "La logique d'une scène dans VTS Editor : les conditions et les variables qui calculent le score derrière chaque réplique."
+    - kind: capture
+      src: ../assets/ulb-pharmacy-simulation/05-accueil-cas.webp
+      caption: "L'écran d'accueil du cas de bachelier : la prise en charge d'un patient atteint de la maladie de Crohn."
+    - kind: capture
+      src: ../assets/ulb-pharmacy-simulation/06-opernic.webp
+      caption: "M. Opernic, le patient du cas de bachelier, et sa prescription électronique dans Green Pharma, le logiciel d'officine que j'ai dessiné pour la simulation."
+    - kind: capture
+      src: ../assets/ulb-pharmacy-simulation/07-laboratoire.webp
+      caption: "Une autre scène, au laboratoire : le chronomètre, la jauge et les scores suivent l'étudiant d'un décor à l'autre."
+    - kind: capture
+      src: ../assets/ulb-pharmacy-simulation/08-jauges.webp
+      caption: "Les deux jauges que j'ai conçues, la confiance du patient et la qualité de la communication, qui bougent à chaque échange."
+    - kind: diagram
+      src: ulb-consultation-loop
+      caption: "Une consultation : répondre ou se renseigner, gagner ou perdre des points, revenir au comptoir."
 ---
 
 ## Le besoin
 
-La faculté de pharmacie de l'ULB cherchait à préparer ses étudiants aux stages et
-aux examens cliniques structurés (ECOS). Les séminaires existants ne permettaient
-pas de répéter individuellement une situation de comptoir.
+La faculté de pharmacie de l'ULB forme ses étudiants au comptoir dans une officine pédagogique : une vraie pharmacie, reconstituée, où l'on joue des cas avec un pharmacien d'officine. Les étudiants en redemandaient. Ils s'estimaient pourtant mal préparés à l'ECOS (l'examen clinique objectif structuré, où l'on affronte seul un patient joué) et au stage, et peu sûrs d'eux face au patient.
+
+Le problème était logistique. Une seule officine, des séminaires déjà saturés, et des centaines d'étudiants (le stage officinal en concerne 280 à lui seul) : impossible d'en ajouter. Les séminaires se jouaient en outre en groupe, si bien que personne ne s'exerçait vraiment seul à la démarche clinique. La faculté a obtenu un financement du Fonds d'encouragement à l'enseignement pour une autre réponse : des patients virtuels, accessibles à chacun, au moment où il en a le plus besoin, avant le départ en stage.
+
+## La difficulté
+
+Une simulation à choix multiples a un défaut connu : la bonne réponse se devine. Elle est la plus longue, la plus polie, la plus prudente. Pour qu'un étudiant apprenne quelque chose, il fallait des erreurs crédibles, et des erreurs qui correspondent chacune à une compétence précise.
+
+J'ai donc écrit, avant le premier dialogue, une grille qui associe à chaque compétence du référentiel une règle pour les mauvaises réponses. Pour « s'exprimer de façon compréhensible », certaines répliques sont incompréhensibles pour le patient ; pour « adapter son vocabulaire », certaines sont truffées de jargon ; pour « écouter et interroger », certaines ne sont pas des questions ; pour « évaluer les sources », certaines sources ne sont pas fiables ; pour « conseiller le patient », certains conseils sont malavisés, parfois parce qu'une erreur plus tôt dans l'entretien les rend logiques.
+
+La seconde difficulté était le retour. VTS Editor ne fournit rien de tel : il fallait l'inventer. J'ai conçu une « IA » chargée du feedback, bien avant l'arrivée des grands modèles de langage : une voix de mentor, sans visage, qui commente le choix de l'étudiant au moment où il le fait et lui explique son erreur. Tout le retour pédagogique passe par ce qu'elle dit, et par le moment où elle le dit.
 
 ## La réalisation
 
-La conception pédagogique de la série de simulations, avec les experts
-académiques et des pharmaciens de terrain, pour que chaque scénario corresponde à
-une situation réelle et vise un objectif d'apprentissage précis. Puis
-l'implémentation complète sous VTS Editor : logique de branchement, interface,
-illustrations, enchaînement des interactions.
+J'étais le seul conseiller du Centre d'appui pédagogique (CAP) détaché sur le projet, en collaboration avec les assistants de la faculté, et je rendais compte aux professeurs et au responsable du CAP. Les scénarios ont été coécrits : les assistants apportaient la justesse pharmaceutique, que je traduisais dans une forme pédagogique et technique. J'ai assuré la conception et l'implémentation complète dans VTS Editor, puis le parcours sur l'Université virtuelle (le Moodle de l'ULB) : les inscriptions, le cours en ligne qui encadre l'expérience, et une base de connaissances que l'étudiant consulte pendant le jeu.
+
+Un cas de bachelier, par exemple : M. Opernic sort de chez sa gastro-entérologue avec deux nouveaux médicaments pour sa maladie de Crohn, et il n'est pas rassuré. Il se présente au comptoir et formule sa demande ; à partir de là, l'étudiant est libre, comme à l'officine. Il peut lui répondre tout de suite (plusieurs répliques lui sont proposées chaque fois), ou se renseigner d'abord : appeler un collègue, téléphoner au médecin traitant ou à un spécialiste, ouvrir le dossier du patient dans le logiciel de l'officine (la prescription électronique, le dossier pharmaceutique partagé, les résultats d'analyse, le schéma de médication, le matériel de démonstration), ou chercher, soit dans la base de connaissances fournie, des sources classées par thèmes, soit par une vraie recherche sur Internet. Les ressources fondées sur les preuves y côtoient des sources douteuses. Chaque action compte. Consulter un site du genre de Doctissimo, appeler le mauvais spécialiste ou mal répondre coûte des points : c'est ainsi que l'étudiant apprend la prise en charge optimale.
+
+<Diagram name="ulb-consultation-loop" caption="Une consultation : le patient formule sa demande, puis l'étudiant choisit de répondre ou de se renseigner ; chaque action pertinente rapporte des points, chaque action inutile en coûte, jusqu'à la fin de la prise en charge." />
+
+Les cas de master sont plus denses. L'un d'eux compte 832 blocs : chaque réplique y est rattachée à une compétence, rapporte des points (ou en coûte), déclenche un retour et, parfois, un badge (« Dans le mille », « Perspicacité », mais aussi « Mauvais tireur » ou « Gros bobard », pour l'étudiant qui raconte n'importe quoi au patient). Deux jauges, la confiance et la communication, évoluent à chaque échange. Mme Gliss, diabétique, en est un exemple : l'étudiant doit lui présenter, avec le matériel de démonstration, le dispositif officiel qu'elle utilisera désormais.
+
+Mon double métier a joué ici, il me semble, au point de rencontre entre les deux : un développeur aurait livré l'arbre, un pédagogue aurait écrit les dialogues, mais la grille des erreurs est un objet à la fois pédagogique et logique, et c'est elle qui tient l'ensemble.
 
 ## Le bilan
 
-Dans une simulation, la difficulté n'est pas d'écrire la bonne réponse ; c'est
-d'écrire les mauvaises. Une erreur crédible en dit plus long sur la maîtrise du
-domaine que la solution attendue.
+Les simulations ont été jouées par les étudiants de BA3 et de MA2, et elles tournent toujours. Elles ont demandé très peu de support : peu de casse, peu de questions techniques, ce qui est sans doute le meilleur indice qu'un étudiant comprend seul ce qu'on attend de lui.
+
+Pour en mesurer l'effet, je me suis appuyé sur mon mémoire, consacré à l'évaluation de la formation : j'ai coconstruit des questionnaires de transfert de compétences, remplis par les étudiants avant et après la formation, pour mesurer ce qu'elle change réellement dans leur pratique. Leurs résultats ont été analysés après mon départ.
+
+Ce que j'en garde tient en une phrase : dans une simulation, la difficulté n'est pas d'écrire la bonne réponse, c'est d'écrire les mauvaises. Une erreur crédible en dit plus long sur la maîtrise du domaine que la solution attendue.

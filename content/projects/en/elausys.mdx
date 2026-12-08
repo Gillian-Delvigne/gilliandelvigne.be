@@ -1,7 +1,7 @@
 ---
 type: project
 title: Elausys
-dek: "A home-automation SME's digital architecture, rebuilt from scratch: one API, four sites, and a shop wired to its payment, shipping and customer-management tools."
+dek: "A home-automation SME's digital architecture, rebuilt from scratch: one API built for four sites, and a shop wired to its payment, shipping and customer-management tools."
 translationKey: elausys
 date: 2025-10-01
 status: partial
@@ -13,16 +13,40 @@ ref: PRJ-04
 order: 2
 featured: true
 evidence:
-  scope: "An Express API with 147 routes, a PostgreSQL database with 43 tables, four sites and an admin dashboard."
+  scope: "An Express API with 147 routes and a PostgreSQL database with 43 tables, built for four sites, and an admin dashboard."
   coupling: "Six outside services to keep in step: Stripe, Axonaut, Brevo, Notion, UPS and Google, some of them through n8n."
   stakes: "A failed order is a lost sale: payment, invoice and shipping run in sequence with no one stepping in."
-  conformance: "No imposed specification: a four-line request, to be turned into specifications."
+  conformance: "No written specification: the specifications grew out of an ongoing dialogue with the founder, an expert in the trade."
   rules: "The price depends on the customer (guest, private, professional), their VAT number and the delivery country."
   disciplines: "The only developer: database, API, interfaces, deployment and documentation."
 links:
-  live: https://elausys.be
+  live: https://elausys.com
 media:
   gallery:
+    - kind: capture
+      src: ../assets/elausys/01-tableau-de-bord.webp
+      caption: "The dashboard I built, shown here on fictitious data: clients, open orders by status, the month's revenue, and sales by region for both brands."
+    - kind: capture
+      src: ../assets/elausys/02-commandes.webp
+      caption: "Orders from all four sites in a single table: the site of origin, the status, UPS tracking, and the shipment to create in one click."
+    - kind: capture
+      src: ../assets/elausys/03-commande-lignes.webp
+      caption: "An order in detail: the distributor discount applied line by line, Belgian VAT at 21%, then the button that prepares the shipment."
+    - kind: capture
+      src: ../assets/elausys/04-expedition.webp
+      caption: "A UPS shipment, created from its order: the tracking number, the service, the parcel and its declared value."
+    - kind: capture
+      src: ../assets/elausys/05-societe-tva.webp
+      caption: "A client company: its VAT number checked, its distributor status, and the discount that applies to each of its employees."
+    - kind: capture
+      src: ../assets/elausys/06-site.webp
+      caption: "The elausys.com home page, the main site and its shop, running on the API and database I designed."
+    - kind: capture
+      src: ../assets/elausys/07-boutique.webp
+      caption: "The shop: every price before and after VAT, computed in the database for each customer, and trade prices once signed in."
+    - kind: capture
+      src: ../assets/elausys/08-alarme.webp
+      caption: "alarme-intrusion.be, one of the two showcase sites, served by the same platform."
     - kind: diagram
       src: elausys-architecture
       caption: The whole platform on a single server, and the six services it keeps in step.
@@ -32,6 +56,9 @@ media:
     - kind: diagram
       src: elausys-pricing
       caption: Three discounts in a row, then the VAT of the delivery country.
+    - kind: diagram
+      src: elausys-data-model
+      caption: "One database for four sites: orders belong to a site, the catalogue and the accounts are shared."
 ---
 
 ## The need
@@ -40,7 +67,7 @@ Elausys is a small home-automation company in Wallonia (automating buildings, fr
 
 When I arrived, in October 2025, there were mostly empty shells: a self-hosted Supabase instance with nothing in it, an n8n instance (an automation tool) in the same state, and an old WordPress site running WooCommerce for the shop. Creating a product page, tracking an order, preparing a parcel, publishing content: almost everything was done by hand. For a business of that size, every repeated task costs money directly.
 
-The request fitted in four lines: a web application for the site and its shop, automations between the site, the CRM and the publishing tools, and two jobs on existing applications. The constraint was not up for discussion: everything had to run on the company's own server, and be live for ISE 2026 (Europe's major trade show for audiovisual and home automation), in February. That left four months.
+The need, carried by the founder's expertise and refined through constant exchanges, brought together a web application for the site and its shop, automations between the site, the CRM and the publishing tools, and two jobs on existing applications. The constraint was not up for discussion: everything had to run on the company's own server, and be live for ISE 2026 (Europe's major trade show for audiovisual and home automation), in February. That left four months.
 
 <Diagram name="elausys-request-flow" caption="The path of a request on the company's server: a single entry point, which sends each address to the right site or service." />
 
@@ -51,6 +78,8 @@ On paper, every building block was familiar. The difficulty came from how many t
 <Diagram name="elausys-architecture" caption="Every building block of the platform, on a single server: one entry point, four sites, one API, and the outside services it has to keep in step." />
 
 The foundation, first. A single database serves four separate sites (a multi-tenant architecture, where each site is a tenant of the same system). A customer who creates an account on one site signs in with the same credentials on the others; each order, however, stays attached to the site where it was placed.
+
+<Diagram name="elausys-data-model" caption="The core of the model: every order carries its site's identifier; products form a single catalogue, which each site filters through a junction table, and one customer account works on all four sites." />
 
 Then the emails. Supabase sends its own authentication emails (account creation, confirmation, forgotten password), whereas the company wanted everything to go through Brevo, its transactional email tool. I had to intercept Supabase's emails through a webhook (an automatic call from one service to another) and rewrite them, without breaking customer sign-in.
 
@@ -64,7 +93,7 @@ Finally, the prices. The amount shown depends on the type of customer (guest, pr
 
 I was the only developer, with the founder making the decisions. I designed and maintained the whole system: the database, the API, the interfaces and the documentation. I worked in spec-driven development (each feature is described first, then implemented and checked against its description), which made me the project's memory, later anchored in a documentation folder.
 
-Everything rests on a single Express API in TypeScript (147 routes, 27 services) and a single PostgreSQL database of 43 tables, shared by all the sites. Every record carries its site's identifier, and the database itself refuses to let one site read another's data. Around it sit four React applications: the main shop (in 8 languages), the two showcase sites, and the marketplace.
+Everything rests on a single Express API in TypeScript (147 routes, 27 services) and a single PostgreSQL database of 43 tables, shared by all the sites. Orders, carts and content carry their site's identifier; the catalogue and the customer accounts are shared, and each site shows only its own products. The database itself refuses to let one site read another's data. Around it sit four React applications: the main shop (in 8 languages), the two showcase sites, and the marketplace.
 
 The most important rule lives in the database rather than in the API. Prices, discounts and VAT are calculated in PL/pgSQL (PostgreSQL's function language), alongside 38 other functions and 18 triggers. Calculating prices in the API would have been easier to write; but each site could then have ended up with its own version, and a single cent's difference is enough to get an invoice wrong.
 
@@ -74,7 +103,7 @@ My background in learning design came into play, I think, in three places: the u
 
 ## The takeaway
 
-The platform is live and working: more than 1,000 users, and online sales that average a five-figure monthly turnover. It isn't flawless: customer feedback taught me that some actions were impossible in some languages. The fault showed up in neither French nor English, the two languages I tested in: it came from the translation table, which the languages added later didn't fully follow.
+The platform is live and working, on elausys.com and elaupro.com: more than 1,000 users, and online sales that average a five-figure monthly turnover. It isn't flawless: customer feedback taught me that some actions were impossible in some languages. The fault showed up in neither French nor English, the two languages I tested in: it came from the translation table, which the languages added later didn't fully follow.
 
 There are two things I'd do differently. On the one hand, I'd hand less over to n8n automations: they add a dependency and complexity, and they fail too easily. An error that occurs at the boundary between the site and a workflow is poorly logged, and hard to recover from within the workflow itself. On the other, I wouldn't switch frameworks mid-project again; an SEO audit belongs before the first page is written.
 

@@ -235,43 +235,6 @@ export default defineConfig({
                         .default({}),
                     media: s
                         .object({
-                            demo: s
-                                .discriminatedUnion("kind", [
-                                    s.object({
-                                        kind: s.literal("video"),
-                                        src: s
-                                            .string()
-                                            .refine(isSitePath, {
-                                                message:
-                                                    "Video path should be valid",
-                                            })
-                                            .or(
-                                                s
-                                                    .string()
-                                                    .url(
-                                                        "Video url should be valid",
-                                                    ),
-                                            ),
-                                        poster: s.image().optional(),
-                                    }),
-                                    s.object({
-                                        kind: s.literal("live"),
-                                        src: s
-                                            .string()
-                                            .url(
-                                                "Live path should be a valid external url",
-                                            )
-                                            .refine(
-                                                (val) =>
-                                                    val.startsWith("https://"),
-                                                {
-                                                    message:
-                                                        "Plese provide a secure url",
-                                                },
-                                            ),
-                                    }),
-                                ])
-                                .optional(),
                             gallery: s
                                 .array(
                                     s.discriminatedUnion("kind", [
@@ -295,6 +258,24 @@ export default defineConfig({
                                             src: s.image(),
                                             caption: s.string(),
                                         }),
+                                        /* A video is a gallery item like the
+                                           others (2026-12-04): its poster is
+                                           its thumbnail. */
+                                        s.object({
+                                            kind: s.literal("video"),
+                                            src: s
+                                                .string()
+                                                .refine(isSitePath, {
+                                                    message:
+                                                        "Video path should be valid",
+                                                }),
+                                            poster: s.image(),
+                                            duration: s
+                                                .string()
+                                                .regex(/^\d{1,2}:\d{2}$/, "duration: m:ss")
+                                                .optional(),
+                                            caption: s.string(),
+                                        }),
                                     ]),
                                 )
                                 .optional(),
@@ -311,6 +292,15 @@ export default defineConfig({
                         .object({
                             live: s.string().url().optional(),
                             repo: s.string().url().optional(),
+                            /* A running application to try, not a video
+                               (2026-12-04). */
+                            demo: s
+                                .string()
+                                .url()
+                                .refine((url) => url.startsWith("https://"), {
+                                    message: "demo: a secure url",
+                                })
+                                .optional(),
                         })
                         .default({}),
                     description: s.mdx(),

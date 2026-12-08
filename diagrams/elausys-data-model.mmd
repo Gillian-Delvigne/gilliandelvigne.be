@@ -1,0 +1,23 @@
+flowchart TB
+    accTitle: The core of the Elausys data model
+    accDescr: One PostgreSQL database serves four sites. Orders carry a website_id column, so each order belongs to the site where it was placed. Products form one shared catalogue, and the website_products junction table says which products each site shows. Users and companies are shared by all four sites, so one account works everywhere. An order contains order lines that reference products, and leaves through UPS shipments.
+
+    W["websites<br/>the four sites"]
+    U["users<br/>company_id"]
+    C["companies<br/>VAT number, discount"]
+    O["orders<br/>website_id, user_id"]
+    WP["website_products<br/>website_id, product_id"]
+    OL["order_lines<br/>order_id, product_id"]
+    S["shipments<br/>order_id, UPS tracking"]
+    P["products<br/>one shared catalogue"]
+
+    W -->|owns| O
+    W -->|shows| WP
+    U -->|places| O
+    U -->|works for| C
+    O --> OL
+    O --> S
+    WP --> P
+    OL --> P
+
+    class O,WP accent

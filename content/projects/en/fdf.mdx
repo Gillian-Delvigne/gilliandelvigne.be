@@ -1,7 +1,7 @@
 ---
 type: project
 title: FdF (wireframe)
-dek: A 3D wireframe renderer written in C, from projection maths to line drawing.
+dek: "A wireframe renderer in C: a height map becomes a 3D landscape that you can rotate, zoom and colour, on a graphics library with almost no documentation."
 translationKey: fdf
 date: 2024-01-01
 status: live
@@ -12,24 +12,61 @@ stack: [C, MiniLibX, Make]
 ref: PRJ-07
 order: 5
 featured: false
+evidence:
+  scope: "An event loop, a projection, a line drawing routine and a colour gradient, all recomputed at every key press."
+  coupling: "None: a program, an imposed graphics library and a map file."
+  stakes: "A school exercise: a wrong line harms no one."
+  conformance: "The 42 subject and its coding standard; the MiniLibX, imposed, and nothing else to draw with."
+  rules: "Rotation on two axes, zoom, panning, relief scale, and the colour interpolated between two points."
+  disciplines: "C, and a bit of geometry: isometric projection and rotations."
 links:
   repo: https://github.com/Gillian-Delvigne/Fdf
+media:
+  gallery:
+    - kind: video
+      src: /projects/fdf/demo.mp4
+      poster: ../assets/fdf/poster.webp
+      duration: "0:14"
+      caption: "Three maps, rendered by my code: rotation, zoom, relief scale."
+    - kind: capture
+      src: ../assets/fdf/01-relief.webp
+      caption: "A 200-line map: each point takes its colour from the file, and the gradient is computed between two points."
+    - kind: capture
+      src: ../assets/fdf/02-mars.webp
+      caption: The mars.fdf map, supplied with the subject, in isometric projection.
 ---
 
 ## The need
 
-Read a two-dimensional height map and draw it as a three-dimensional wireframe
-relief. No graphics engine: a library that opens a window and lights pixels,
-nothing more.
+FdF (for *fil de fer*, French for "wireframe") is one of the graphics projects of the 42 common core: read a height map, a plain file of numbers, and display it as a three-dimensional landscape made of points joined by lines. No graphics engine: the MiniLibX, the imposed library, opens a window and lights up pixels, nothing more.
+
+## The difficulty
+
+The MiniLibX has almost no documentation: you learn how it works by trial and error. The real question lay elsewhere: how to structure the code so that the whole thing stays smooth and uses as little as possible, when every key press means recomputing every point and redrawing every line. Drawing pixel by pixel into the window is too slow; I draw into an image in memory, then display it in one go.
 
 ## The work
 
-Isometric projection, segment drawing through Bresenham's algorithm, the
-transformations (rotation, zoom, translation) and the keyboard and mouse event
-loop. All written from the mathematics, not from an API.
+The isometric projection first: each point of the map, with its x and y coordinates and its height z, is brought down to two dimensions with a little trigonometry.
 
-## The takeaway
+```c
+void	isometric_projection(t_point *point, float *z_scale)
+{
+	float	x;
+	float	y;
+	float	z;
+	float	angle;
 
-Drawing a straight line is a problem solved in 1962, and rediscovering it
-yourself teaches more than a dozen tutorials. That's where geometry stops being a
-school subject and becomes a tool.
+	x = point->coord[X];
+	y = point->coord[Y];
+	z = point->coord[Z] * *(z_scale);
+	angle = ISO_RAD;
+	point->iso[X] = (x - y) * cos(angle);
+	point->iso[Y] = (x + y) * sin(angle) - z;
+}
+```
+
+Then the line drawing, step by step (the DDA algorithm, which moves forward by a fraction of a pixel on each axis), with a colour interpolated between those of the two ends. Last, the controls: rotation on two axes, zoom with the mouse wheel, panning with the arrow keys, and a key to flatten or exaggerate the relief.
+
+## The outcome
+
+If I had to explain it to a friend, I would say it is the very beginnings of Google Maps: a grid of numbers that turns into a landscape. That is where geometry stops being a school subject and becomes a tool.

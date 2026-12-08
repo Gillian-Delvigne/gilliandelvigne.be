@@ -1,36 +1,85 @@
 ---
 type: project
 title: Minishell
-dek: A UNIX shell rewritten in C, with no external library.
+dek: "A UNIX shell rewritten in C, as a pair: parsing the command line, quotes, variables, pipes and redirections, as close as possible to the behaviour of bash."
 translationKey: minishell
 date: 2024-03-01
 status: live
 category: systeme
 stages: [42-belgium]
 tags: ["42", low level, parsing]
-stack: [C, Unix, Make]
+stack: [C, Unix, Make, Valgrind]
 ref: PRJ-06
 order: 4
 featured: false
+evidence:
+  scope: "Four stages (lexical analysis, parsing, expansion, execution) and seven built-in commands."
+  coupling: "None: the shell only talks to the operating system, and the code was shared between two people."
+  stakes: "A school exercise: a mistake costs an evaluation, not data."
+  conformance: "The 42 subject, its coding standard (25 lines per function, five functions per file), and bash as the reference for behaviour."
+  rules: "Single quotes block expansion, double quotes let it through; `$?`, pipes and redirections each have their own exceptions."
+  disciplines: "Just one: C, as close to the system as it gets."
 links:
   repo: https://github.com/Gillian-Delvigne/minishell
+media:
+  gallery:
+    - kind: video
+      src: /projects/minishell/session.mp4
+      poster: ../assets/minishell/session-poster.webp
+      duration: "0:14"
+      caption: "Our minishell, filmed as it is: nested quotes, a heredoc sent into a pipe, then the exit status of a command that fails."
+    - kind: diagram
+      src: minishell-line-journey
+      caption: "The journey of a line through our shell: four stages, from splitting into tokens to execution; at the first error, back to the prompt."
+    - kind: diagram
+      src: minishell-quote-states
+      caption: "The quote state machine: three states, and a quote only changes the state if the other kind of quote is closed."
 ---
 
 ## The need
 
-Rebuild the mechanics of a shell: command-line parsing, pipes, redirections,
-environment variables, process and signal handling. All by hand, with no
-dependency.
+Minishell is a project of the 42 common core: rewrite a shell in C, the one we use hundreds of times a day without thinking about it. The subject sets the scope: a prompt, a history, running programs, pipes (`|`), redirections (`<`, `>`, `>>` and the heredoc `<<`), environment variables, the exit status `$?`, keyboard signals (`ctrl-C`, `ctrl-D`, `ctrl-\`) and seven built-in commands (`echo`, `cd`, `pwd`, `export`, `unset`, `env`, `exit`). Only the `readline` library is allowed for input; everything else is written by hand.
+
+I built it as a pair with [Jonathan Gasparoly](https://github.com/JNTHNN), from March to May 2024.
+
+## The difficulty
+
+The first difficulty is parsing the line. Before running anything, the input has to be cut into tokens, the operators recognised, then the variables expanded, and every step depends on the quotes. Single quotes protect everything; double quotes protect everything except `$`. So `echo '"$USER"'` prints `"$USER"`, while `echo "'$USER'"` prints the user's name between apostrophes. We had to start with the theory (lexical analysis, parsing, the syntax tree), which I recorded in our project notes as we went along.
+
+The second is memory. A shell runs in a loop: every leak, multiplied by the number of commands typed, ends up showing. Valgrind (the tool that tracks memory leaks) was therefore part of every one of our test sessions.
+
+The third is the most insidious: knowing how far to copy bash. The subject does not say everything, and the evaluation tests behaviours we had not noticed. What should `export $test` print when `test` does not exist? Bash expands the variable to nothing, runs `export` on its own and prints every exported variable; ours printed nothing. We kept a test page, case by case, comparing each output with bash's.
 
 ## The work
 
-A parser that splits, quotes and expands the typed line; execution of built-in
-and external commands; pipes and redirections; exit-code and signal handling.
-Particular attention went to matching `bash`'s real behaviour, and to leaving no
-memory leaks.
+I designed the project's architecture and took charge of parsing the line (splitting it into tokens, checking the quotes, expanding the variables), then of executing pipes and redirections, heredoc included. Jonathan wrote the built-in commands; the rest of the execution we wrote together.
 
-## The takeaway
+<Diagram name="minishell-line-journey" caption="The journey of a line: splitting into tokens, parsing, expansion, then execution; at the first error, back to the prompt." />
 
-You think you know a shell until you have to decide exactly what `echo "a"'b'c`
-does, then find that the answer lives in a state machine. Low-level projects don't
-teach a language, they teach you to read a specification all the way through.
+The heart of the expansion fits in a small state machine. Two switches, one for single quotes, the other for double quotes, and one rule: a quote only flips its switch if the other one is off. The quote itself disappears from the output; everything else is copied.
+
+```c
+void	ft_process_character(char **old, char **cursor, bool state[2])
+{
+	if (**old == SGL_Q && !state[IN_DBL_Q])
+	{
+		state[IN_SGL_Q] = !state[IN_SGL_Q];
+		(*old)++;
+	}
+	else if (**old == DBL_Q && !state[IN_SGL_Q])
+	{
+		state[IN_DBL_Q] = !state[IN_DBL_Q];
+		(*old)++;
+	}
+	else
+		*(*cursor)++ = *(*old)++;
+}
+```
+
+The `$`, for its part, is only expanded if the single-quote switch is off. The length of the final string is computed before allocating the memory, once, so that nothing is reallocated along the way.
+
+## The outcome
+
+Our minishell passes the whole of [minitester](https://github.com/mcombeau/minitester-minishell-tester), a public test suite that compares its output with bash's, command by command.
+
+This kind of low-level project above all teaches you to read a specification to the end; and when it is unclear, to go and look at the source code, or at what the reference actually does. Minishell made us use bash intensively, broadened our command of the shell, and forced us to question what we thought we knew: what exactly `echo "a"'b'c` does, for instance.

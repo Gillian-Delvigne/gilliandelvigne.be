@@ -1,23 +1,31 @@
 ---
 type: project
 title: First Aid App
-dek: Life-saving skills in your pocket, for the Belgian Red Cross.
+dek: Life-saving gestures in your pocket, for the Belgian Red Cross.
 translationKey: first-aid-app
 date: 2019-03-01
-status: live
+status: archived
 category: e-learning
 stages: [red-cross]
-tags: [mobile, open source, project management]
-stack: [JavaScript, HTML, CSS]
+tags: [mobile, project management]
+stack: [iOS, Android, Storm]
 ref: PRJ-10
 order: 8
 featured: false
+evidence:
+  scope: "A mobile app: the emergencies, illustrated step-by-step gestures, corrected quizzes and a metronome for chest compressions."
+  coupling: "The GDPC's base, the app stores, and the marketing and communication department for the launch."
+  stakes: "A gesture explained badly is a casualty helped badly: every text and every illustration speaks for the Red Cross."
+  conformance: "The first aid guidelines of the Belgian Red Cross: about 90 % of the basic course, carried over gesture by gesture."
+  rules: "Quizzes where every answer is corrected and explained, and a compression rhythm set at 110 per minute."
+  disciplines: "Project management, content adaptation, design and usability, and the launch, prepared with marketing."
 media:
-  demo:
-    kind: video
-    src: /projects/first-aid-app/demo.mp4
-    poster: ../assets/first-aid-app/poster.webp
   gallery:
+    - kind: video
+      src: /projects/first-aid-app/demo.mp4
+      poster: ../assets/first-aid-app/poster.webp
+      duration: "0:54"
+      caption: "The app in motion: the emergency, the step-by-step gestures, the quiz."
     - kind: capture
       src: ../assets/first-aid-app/01-apercu.webp
       caption: The emergency screen, the step-by-step guide and the quiz.
@@ -26,10 +34,10 @@ media:
       caption: One illustration and a short text per step.
     - kind: capture
       src: ../assets/first-aid-app/03-metronome.webp
-      caption: The compression metronome, at 110 beats per minute.
+      caption: The compression metronome, at 110 per minute.
     - kind: capture
       src: ../assets/first-aid-app/04-illustrations.webp
-      caption: The six steps of resuscitation.
+      caption: The six gestures of resuscitation.
     - kind: capture
       src: ../assets/first-aid-app/05-quiz.webp
       caption: Every answer is corrected and explained.
@@ -37,20 +45,12 @@ media:
 
 ## The need
 
-Widen public access to first-aid knowledge at low cost, as part of the
-organisation's digital transformation.
+The Belgian Red Cross wanted to put life-saving gestures in everyone's pocket, quickly and at low cost, and to carry its training beyond the classroom: about 90 % of the basic course, available after the training. For this, the International Federation of the Red Cross offers a base app, developed by its global disaster preparedness centre (the GDPC), which each national society adapts to its own country.
 
 ## The work
 
-Led the development and launch, starting from the open-source codebase provided
-by the International Federation (GDPC), adapted to the Belgian context and
-aligned with Belgian Red Cross training standards.
+I led the project, from the specification to the release on the app stores. With the base provided, the job was less to develop the app than to adapt it: to the Belgian public and to the guidelines of the Belgian Red Cross (the gestures, the texts, the quizzes), but also in its design and usability, reworked to suit our needs. With the marketing and communication department, we planned a release in two stages: first to people who had been trained, then to the general public.
 
-The app now has more than **25,000 users** and doubles as a digital companion during
-courses, replacing the printed booklet.
+## The outcome
 
-## The takeaway
-
-Reusing an existing codebase rather than starting over was the right budget call,
-and the least comfortable one: most of the work went into understanding code I
-hadn't written before earning the right to touch it.
+More than 25,000 users from its launch, and first place in the Belgian download charts on release, ahead of Vinted. The app was discontinued in 2024, five years after its release. Looking back, I can see its limit: when the moment comes to act, nobody takes out their phone to find out what to do, and downloading an app in order to learn is not an obvious step. The project taught me, at least, to understand a codebase I had not designed before earning the right to change it.

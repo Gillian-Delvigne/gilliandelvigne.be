@@ -1,0 +1,16 @@
+flowchart TB
+    accTitle: The Save Lives gameplay loop
+    accDescr: The player starts in their flat, the hub of the game, where Reddy the cat brings tomorrow's newspaper. From there they go out into the city and choose a mission on the map of Brussels. Missions are either mandatory or optional. After a mission the player can go back to the city for another one; the loop closes on a conclusion, the assessment, then the player goes to bed and wakes up in the flat to a new paper.
+
+    HUB["1 · The flat<br/>tomorrow's paper"]
+    CITY["2 · The city<br/>choosing a mission"]
+    MIS["3 · A mission<br/>mandatory or optional"]
+    END["4 · Conclusion<br/>the assessment"]
+
+    HUB --> CITY
+    CITY --> MIS
+    MIS -.->|another mission| CITY
+    MIS --> END
+    END -->|to bed| HUB
+
+    class MIS accent

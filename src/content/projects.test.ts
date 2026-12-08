@@ -66,17 +66,28 @@ test("get all projects slugs without duplicates", () => {
     expect(getAllProjectSlugs()).toContain("first-aid-app");
 });
 
+test("no gallery leads with a diagram", () => {
+    // C-08, decision of 2026-12-04: the lead is a capture or a video; a
+    // diagram repeats the one in the text and does not draw the eye.
+    const withGallery = projects.filter((p) => p.media?.gallery?.length);
+    expect(withGallery.length).toBeGreaterThan(0);
+    const leadingWithDiagram = withGallery
+        .filter((p) => p.media?.gallery?.[0].kind === "diagram")
+        .map((p) => `${p.locale}/${p.slug}`);
+    expect(leadingWithDiagram).toEqual([]);
+});
+
 describe("getNextProject", () => {
-    test("elausys leads to helpdesk-delvaux, third of eleven", () => {
+    test("elausys leads to helpdesk-delvaux, second of eleven", () => {
         const next = getNextProject("fr", "elausys");
         expect(next?.project.slug).toBe("helpdesk-delvaux");
-        expect(next?.position).toBe(3);
+        expect(next?.position).toBe(2);
         expect(next?.total).toBe(11);
     });
 
     test("the last project leads back to the first", () => {
-        const next = getNextProject("fr", "ab-decowood");
-        expect(next?.project.slug).toBe("modules-odoo");
+        const next = getNextProject("fr", "modules-odoo");
+        expect(next?.project.slug).toBe("elausys");
         expect(next?.position).toBe(1);
     });
 

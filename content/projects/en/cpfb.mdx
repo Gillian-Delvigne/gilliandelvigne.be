@@ -1,7 +1,7 @@
 ---
 type: project
 title: CPFB
-dek: A full redesign of a training centre's website.
+dek: "The redesign of a training centre's website, from the mockup to a custom theme: a catalogue where visitors find their course and register online, which the team has kept alive on its own since 2023."
 translationKey: cpfb
 date: 2023-06-01
 status: live
@@ -13,24 +13,44 @@ stack: [WordPress, PHP, CSS, Adobe XD]
 ref: PRJ-11
 order: 9
 featured: false
+evidence:
+  scope: "A child theme whose design was entirely rewritten, a home-made search plugin, an extended events plugin, and a manual with 59 screenshots."
+  coupling: "The centre's team, who approve the site and then run it, and the third-party plugins it relies on."
+  stakes: "A registration that fails is an empty seat in a course."
+  conformance: "The mockups approved by the centre, and the structure of a parent theme that had to be understood before it could be rewritten."
+  rules: "A course is a content type of its own, with its sessions, its information sessions and its registrations."
+  disciplines: "Mockups, theme and plugin development, and an admin manual written for the team."
 links:
   live: https://www.cpfb.be
-  repo: https://github.com/Gillian-Delvigne/CPFB_Website
+media:
+  gallery:
+    - kind: capture
+      src: ../assets/cpfb/01-accueil.webp
+      caption: "The home page: a single way in, \"Discover our courses\", towards the catalogue."
+    - kind: capture
+      src: ../assets/cpfb/02-recherche.webp
+      caption: "The catalogue's quick search, the plugin I wrote: courses appear as you type."
+    - kind: capture
+      src: ../assets/cpfb/03-formation.webp
+      caption: "A course page, on the template I rewrote: its key facts (qualification, organisation, admission) beside the text."
+    - kind: capture
+      src: ../assets/cpfb/04-seances.webp
+      caption: "The information sessions, on the events plugin I extended."
+    - kind: capture
+      src: ../assets/cpfb/05-mobile.webp
+      caption: "On a phone: the home page, the search, a course."
 ---
 
 ## The need
 
-Modernise the site's visual identity and make it genuinely usable by students and
-staff alike. The client had to be able to run their own content after delivery.
+The CPFB, a training centre, had an old website built with SPIP, in an outdated version. It had three problems: a menu that did not guide visitors to the courses, editing that was a chore for the staff, and above all no easy way to register from the site. The centre wanted a catalogue, with course registration and the management of information sessions.
 
 ## The work
 
-Wireframes in Adobe XD, then theme development. The choice of WordPress came from
-an explicit constraint: editorial autonomy for the client once I was gone.
-Carried from design to deployment, in continuous dialogue with stakeholders.
+I designed the mockups in Adobe XD, then built the site on WordPress, chosen for a simple reason: the team had to be able to run it alone once I had left. I created a child theme of Education Center, picked for its structure, and rewrote its templates and its whole design, so that it has little left in common with its parent; the time saved on the structure went into the catalogue and its custom course pages. For the information sessions, I extended and adapted an events plugin that did not cover every need; for the course search, I wrote a dedicated plugin.
 
-## The takeaway
+Last, an admin manual, illustrated with 59 screenshots: the back office, the block editor, a course, an event, the theme customisation.
 
-The real deliverable of an institutional site isn't the site: it's the team's
-ability to keep it alive without me. A feature the client doesn't dare use has
-not been delivered.
+## The outcome
+
+The CPFB has run its website on its own since 2023. That was the point: the real deliverable of an institutional website is the team's ability to keep it alive without me, and a feature the client does not dare to use has not really been delivered.

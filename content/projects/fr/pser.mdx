@@ -1,37 +1,78 @@
 ---
 type: project
-title: PSER
-dek: La formation aux premiers secours obligatoire pour tout nouveau conducteur bruxellois.
+title: Premiers secours en route
+dek: "La formation aux premiers secours imposée à chaque candidat au permis de conduire à Bruxelles, de 2018 à 2026 : un marché public, un LMS choisi pour des publics éloignés du numérique, et un portail qui lit la carte d'identité. Environ 90 000 personnes formées."
 translationKey: pser
 date: 2018-11-01
-status: live
+status: archived
 category: e-learning
 stages: [red-cross]
-short: Premiers secours en route
 tags: [marché public, dispositif hybride, LMS]
-stack: [Symfony, JavaScript, LMS]
+stack: [Symfony, JavaScript, 360Learning]
 ref: PRJ-08
 order: 6
 featured: false
-links:
-  live: https://pser.brussels
+evidence:
+  scope: "Un portail Symfony, un LMS, l'API fédérale Cronos et 13 modules bilingues, enchaînés pour chaque candidat."
+  coupling: "Bruxelles Mobilité, l'API Cronos du SPF Mobilité, 360Learning, un studio de motion design et de réalisation, les centres d'examen du permis bruxellois, un développeur stagiaire et les formateurs du centre."
+  stakes: "Sans formation enregistrée dans Cronos, pas d'examen pratique : un candidat bloqué devait être débloqué dans l'heure."
+  conformance: "Le cahier des charges du marché public, ses indicateurs de performance, et le référentiel de premiers secours de la Croix-Rouge."
+  rules: "L'éligibilité se lit sur la carte d'identité : examen théorique réussi après le 1er novembre 2018, pas encore de permis, et trois cas particuliers traités à la main."
+  disciplines: "Gestion de projet, conception des modules, paramétrage du LMS, codéveloppement du portail et support de deuxième ligne."
+media:
+  gallery:
+    - kind: video
+      src: /projects/pser/activite-securite.mp4
+      poster: ../assets/pser/activite-securite-poster.webp
+      duration: "0:20"
+      caption: "Une des activités interactives que j'ai conçues et montées : témoin d'un accident, le candidat choisit où se garer, et l'activité lui dit aussitôt pourquoi."
+    - kind: capture
+      src: ../assets/pser/hypothermie.webp
+      caption: "L'hypothermie et le coup de chaleur dans une même activité : glisser chaque objet vers la victime qu'il aide."
+    - kind: capture
+      src: ../assets/pser/traumatismes.webp
+      caption: "Les traumatismes des membres, en dialogue : le candidat pose ses questions au médecin."
+    - kind: capture
+      src: ../assets/pser/appel.webp
+      caption: "L'appel au 112 : vingt secondes pour observer la scène, puis donner aux secours les informations utiles."
+    - kind: video
+      src: /projects/pser/accueil.mp4
+      poster: ../assets/pser/accueil-poster.webp
+      duration: "1:20"
+      caption: "La vidéo d'accueil, tournée avec le studio : le secouriste présente le parcours, 90 minutes en ligne, puis trois heures de pratique en petit groupe."
+    - kind: diagram
+      src: pser-candidate-flow
+      caption: Le trajet d'un candidat, de la carte d'identité à l'attestation.
 ---
 
 ## Le besoin
 
-Depuis novembre 2018, toute personne domiciliée à Bruxelles qui passe son permis
-de conduire doit suivre quatre heures de formation aux premiers secours. Marché
-public commandé par Bruxelles Mobilité à la Croix-Rouge de Belgique.
+Depuis le 1er novembre 2018, toute personne domiciliée à Bruxelles qui passait son permis de conduire devait d'abord suivre une formation aux premiers secours. Bruxelles Mobilité l'a mise en marché public, avec un cahier des charges épais et des indicateurs de performance ; la Croix-Rouge de Belgique a répondu à l'appel d'offres et remporté le marché. Les délais étaient ceux de Bruxelles Mobilité, et les réunions de suivi se tenaient chez eux, à intervalles réguliers.
+
+Le public, lui, ne ressemblait à aucun autre. Le permis de conduire concerne une grande variété de profils : des publics précaires, des personnes peu à l'aise avec le numérique, d'autres qui n'avaient jamais suivi de formation en ligne. Aucun n'avait choisi d'être là, et tous devaient terminer la partie en ligne avant leur séance pratique.
+
+## La difficulté
+
+Le moindre blocage arrêtait le candidat. Une inscription refusée, un e-mail perdu, un module qui ne se lance pas : la personne ne pouvait plus avancer vers son examen. D'où une contrainte rare, qui a pesé sur toute l'organisation : débloquer un utilisateur dans l'heure.
+
+À cela s'ajoutait l'éligibilité. Seules certaines personnes avaient le droit (et l'obligation) de suivre la formation : celles qui avaient réussi l'examen théorique après le 1er novembre 2018 et n'avaient pas encore leur permis. Cette information ne se demande pas au candidat ; elle se lit dans Cronos, l'application fédérale du SPF Mobilité, à partir du numéro de registre national inscrit sur la carte d'identité électronique. Et il y avait les exceptions : un permis étranger en cours d'équivalence, un examen réussi avant la date mais un permis provisoire retiré après, la filière de trente heures sans permis provisoire. Ces cas particuliers passaient par un formulaire, vérifiés à la main par Bruxelles Mobilité, dont l'équipe a vite été débordée.
 
 ## La réalisation
 
-La conception pédagogique complète du parcours, et une contribution au
-développement de la plateforme d'inscription et de l'infrastructure e-learning.
-Un dispositif hybride : modules en ligne asynchrones, puis session en présentiel.
+J'ai porté le projet de bout en bout. D'abord le choix du LMS (la plateforme d'apprentissage en ligne). Nous avons écarté Moodle, Cornerstone et itslearning pour retenir 360Learning, et ce choix a guidé tous les autres : pour un public aussi large, il fallait le parcours le plus simple possible, et 360Learning avait l'ergonomie la plus claire. Pour trancher, j'ai réuni un groupe de travail de collègues « testeurs », aux profils variés, qui ont essayé chaque outil en démonstration.
+
+Ensuite le portail d'inscription, bilingue, que j'ai conçu et codéveloppé avec un développeur stagiaire de deuxième année de bachelier (Symfony 4, MySQL). Le candidat s'inscrit avec sa carte d'identité ; le portail interroge Cronos sur son éligibilité et l'éconduit s'il n'est pas concerné. S'il l'est, le portail l'inscrit sur 360Learning par son API, ce qui déclenche les e-mails d'accueil et les rappels. Après la séance pratique, le portail renvoie la formation dans Cronos, et le candidat reçoit son attestation. Pour l'administratrice du centre et ses équipes, nous avons ajouté un tableau de bord à côté du LMS : inscriptions et désinscriptions, changements de session, aperçu des parcours et des résultats, export pour le reporting.
+
+<Diagram name="pser-candidate-flow" caption="Le trajet d'un candidat : la carte d'identité, Cronos, le LMS, la séance pratique, puis le retour dans Cronos." />
+
+Enfin les 13 modules, en français et en néerlandais, conçus avec les référents métier : les règles essentielles d'intervention, l'appel au 112, le bilan, les hémorragies, la victime inconsciente, les brûlures, l'hypothermie… Des vidéos avec un secouriste en tenue, tournées et animées avec un studio de motion design et de réalisation, des activités interactives, un quiz au début et le même à la fin, pour que chacun mesure ce qu'il a appris. Au total, 90 minutes en ligne, à son rythme, puis trois heures de pratique au centre, par groupes de quinze ; aucun examen au bout, une attestation de réussite.
+
+L'accompagnement, je l'ai pensé comme un tutorat à distance. Les référents du centre formaient en présentiel (la partie pratique) et assuraient, en alternance, le support sur la plateforme : questions techniques et pédagogiques, chat, commentaires. La deuxième ligne, c'était moi pour nos développements, et le support de 360Learning pour le LMS.
 
 ## Le bilan
 
-Un dispositif obligatoire n'a pas le droit d'avoir un parcours d'inscription
-approximatif : chaque friction se transforme en appel téléphonique. La qualité de
-l'interface est devenue une variable budgétaire, ce qui est la façon la plus
-directe de prouver qu'elle compte.
+Environ 90 000 personnes ont suivi la formation, jusqu'à la suppression du dispositif en août 2026, six ans après mon départ de la Croix-Rouge.
+
+Les premières semaines ont été rudes, et instructives (la feuille de route des corrections en garde la trace). Le 17 décembre 2018, une mise à jour de 360Learning a désinscrit en masse des candidats en cours de parcours ; nos journaux ne montraient aucune action de notre côté, et c'est sur cette base que nous avons documenté l'incident auprès de l'éditeur. Nous avons alors codé un suivi par codes d'erreur (adresse différente de la première inscription, numéro de téléphone mal formé, personne déjà inscrite…), dont certains s'affichaient au candidat pour qu'il se dépanne seul. Le bug le plus têtu ne venait pas du code : Excel supprime les zéros en tête d'un nombre, et un numéro de registre national qui commence par 000 devenait invalide à l'import. Le retour vers Cronos échouait, sans bruit.
+
+Ce que j'en retiens : un dispositif obligatoire n'a pas le droit d'avoir un parcours d'inscription approximatif, parce que chaque friction se transforme en appel téléphonique. La qualité de l'interface y devient une variable budgétaire, ce qui est la façon la plus directe de prouver qu'elle compte.

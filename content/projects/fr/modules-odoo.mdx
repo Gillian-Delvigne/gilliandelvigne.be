@@ -1,7 +1,7 @@
 ---
 type: project
 title: Modules métier Odoo
-dek: "Un module de gestion de tickets (helpdesk) écrit de zéro, et des extensions de Ventes et du CRM, sur une instance Odoo 19 auto-hébergée."
+dek: "En conception : un module de gestion de tickets (helpdesk) et des extensions de Ventes et du CRM, pour une instance Odoo 19 Community auto-hébergée."
 translationKey: odoo-modules
 date: 2026-08-01
 status: wip
@@ -10,10 +10,20 @@ stages: [technobel]
 tags: [ERP, modules métier, héritage]
 stack: [Odoo 19, Python, PostgreSQL, XML, QWeb]
 ref: PRJ-03
-order: 1
-featured: true
-links:
-  repo: https://github.com/Gillian-Delvigne/odoo-integration-lab
+order: 11
+featured: false
+evidence:
+  scope: "Un module de tickets complet et des extensions de Ventes et du CRM, sur une instance Odoo 19 installée depuis les sources."
+  coupling: "Les applications standards d'Odoo (Ventes, CRM, Contacts) et leurs montées de version : chaque extension s'y greffe par héritage."
+  stakes: "Un ERP porte les ventes et la facturation : une extension qui casse arrête l'activité de toute l'entreprise."
+  conformance: "Les conventions d'Odoo et ses mécanismes d'héritage, sans modifier une ligne du cœur applicatif."
+  rules: "Des délais d'intervention par équipe et par priorité, une échéance calculée, et des droits cloisonnés par équipe et par client."
+  disciplines: "Le développement seul : modèles Python, vues XML et rapports QWeb."
+media:
+  gallery:
+    - kind: capture
+      src: ../assets/odoo-modules/en-construction.webp
+      caption: "Le module de tickets est en chantier : la galerie se remplira au premier ticket traité par lab_helpdesk."
 ---
 
 ## Le besoin
@@ -25,19 +35,19 @@ besoin et la licence est exactement là.
 
 ## La réalisation
 
-Une instance Odoo 19 auto-hébergée, installée depuis les sources, et les modules
-qui comblent cet écart.
+Une instance Odoo 19 Community auto-hébergée, installée depuis les sources. Les
+modules qui comblent cet écart sont en conception.
 
-`lab_helpdesk` gère le cycle complet d'une demande de support : référence
+`lab_helpdesk` gérera le cycle complet d'une demande de support : référence
 automatique, rattachement au client, affectation à une équipe, étapes
 configurables en kanban, règles de délai d'intervention par équipe et par
-priorité avec échéance calculée et alerte de dépassement. Les droits sont
-cloisonnés : un technicien ne voit que ses équipes, un client que ses propres
+priorité avec échéance calculée et alerte de dépassement. Les droits seront
+cloisonnés : un technicien ne verra que ses équipes, un client que ses propres
 tickets. Reporting croisé, export tableur, rapports PDF.
 
-L'extension des applications Ventes et CRM passe **exclusivement par les
-mécanismes d'héritage d'Odoo**. Aucun fichier du cœur applicatif n'est modifié,
-ce qui préserve le chemin de mise à jour vers les versions suivantes.
+L'extension des applications Ventes et CRM passera **exclusivement par les
+mécanismes d'héritage d'Odoo**. Aucun fichier du cœur applicatif ne sera modifié,
+ce qui préservera le chemin de mise à jour vers les versions suivantes.
 
 ## Le bilan
 

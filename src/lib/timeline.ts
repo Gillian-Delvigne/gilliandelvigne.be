@@ -3,7 +3,13 @@ import type { ProjectKey } from "../../.velite/project-keys";
 import { FIELD_OF, FIELDS, type Field } from "@/content/fields";
 import { yearOf } from "./yearOf";
 import { PROFILES } from "@/content/difficulty";
-import type { Turn, Stage, Step, Period } from "@/data/timeline";
+import {
+    STAGE_ENTRIES,
+    type Turn,
+    type Stage,
+    type Step,
+    type Period,
+} from "@/data/timeline";
 
 export interface TimelinePoint {
     position: number; // yearOf project date
@@ -134,3 +140,8 @@ export const railsOf = (groups: Field[][][]): Record<Field, Rail>[][] => {
         rails.filter((_, index) => rows[index].groupIndex === groupIndex),
     );
 };
+
+export const stagesOf = (turn: Turn): [Step, Stage][] =>
+    STAGE_ENTRIES.filter(([step]) => turn.stages.includes(step)).toSorted(
+        ([, a], [, b]) => a.start.getTime() - b.start.getTime(),
+    );

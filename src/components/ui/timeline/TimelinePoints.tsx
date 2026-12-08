@@ -72,7 +72,7 @@ export const TimelinePoints = ({
                                 cy={y}
                                 r={CIRCLE_RADIUS}
                                 className={cn(
-                                    "group-hover:fill-warm",
+                                    "timeline-point transition-colors duration-(--dur-land) group-hover:fill-warm",
                                     activeTurn &&
                                         shouldLightUp(point, activeTurn, today)
                                         ? "fill-warm"

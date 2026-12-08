@@ -14,6 +14,7 @@ import Mdx from "@/components/ui/Mdx";
 import Prose from "@/components/ui/Prose";
 import ProjectNext from "@/components/layout/ProjectNext";
 import { ProjectRail } from "@/components/ui/ProjectRail";
+import { ProjectGallery } from "@/components/ui/ProjectGallery";
 
 export async function generateStaticParams() {
     return LOCALES.flatMap((lang) =>
@@ -55,6 +56,7 @@ export default async function Page({
             <div className="grid gap-y-16 lg:grid-cols-12 lg:gap-x-8">
                 <div className="lg:col-span-7 lg:row-start-1">
                     <PageHeading title={project.title} dek={project.dek} />
+                    <ProjectGallery project={project} />
                 </div>
                 <ProjectRail project={project} />
 

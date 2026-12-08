@@ -1,39 +1,93 @@
 ---
 type: project
 title: Delvaux & Fils helpdesk
-dek: A ticketing application in Flask, built on a strict layered architecture.
+dek: "A ticketing application in Flask, written by a team of four on an in-house framework inspired by Odoo: I owned accounts, authentication and teams, from the database to the screen."
 translationKey: helpdesk-flask
 date: 2026-06-01
-status: private
+status: live
 category: applicatif
 stages: [technobel]
 tags: [layered architecture, teamwork, JWT]
 stack: [Python, Flask, SQLAlchemy, PostgreSQL, Jinja, Docker]
 ref: PRJ-05
 order: 3
-featured: false
-links: {}
+featured: true
+evidence:
+  scope: "Fourteen tables, and for each of them seven layers: model, form, DTO, mapper, service, controller, view."
+  coupling: "Four developers on the same repository, one branch per feature, and an imposed framework skeleton."
+  stakes: "A flaw in access rights would expose one customer's tickets to another: that is why every route goes through the same decorator."
+  conformance: "The trainers' brief and an imposed framework skeleton, with its split into layers."
+  rules: "Three separated profiles (customer, technician, administrator), and a ticket life cycle that allows reopening."
+  disciplines: "Modelling, server logic, security and Jinja interfaces."
+links:
+  repo: https://github.com/Gillian-Delvigne/helpdesk-DF
+media:
+  gallery:
+    - kind: capture
+      src: ../assets/helpdesk-flask/01-tickets.webp
+      caption: "The ticket queue as a technician sees it; the layout, reused on every screen of the app, and the demo tickets are mine."
+    - kind: capture
+      src: ../assets/helpdesk-flask/02-ticket.webp
+      caption: "A resolved ticket, with its status, category and priority; the rule that decides who may open it is mine."
+    - kind: capture
+      src: ../assets/helpdesk-flask/03-connexion.webp
+      caption: "Signing in: a signed token stored in a cookie, then everyone lands on their own dashboard, staff on one side, clients on the other."
+    - kind: capture
+      src: ../assets/helpdesk-flask/04-utilisateurs.webp
+      caption: "Accounts and their roles, as the administration sees them. One account can be both client and administrator."
+    - kind: capture
+      src: ../assets/helpdesk-flask/05-equipes.webp
+      caption: "The support teams, the part I developed: list, create, edit, delete."
+    - kind: capture
+      src: ../assets/helpdesk-flask/06-equipe-modifier.webp
+      caption: "Editing a team and choosing its members among the technicians."
+    - kind: diagram
+      src: helpdesk-layers
+      caption: The path of a request, from the protected route to the database, layer by layer.
 ---
 
 ## The need
 
-A 200-person logistics company ran its internal IT support over email and a
-shared Excel file: lost requests, no audit trail, no statistics. What was needed
-was the application that replaces the spreadsheet.
+Delvaux & Fils is a fictitious logistics company of 200 people, made up by our trainers at Technobel. Its IT support handles requests by e-mail and in a shared Excel file: lost requests, no traceability, no statistics. The brief was the application that replaces the file, built by four people, on an in-house framework skeleton inspired by Odoo's architecture.
+
+## The difficulty
+
+The fourteen models were written together on the first day; after that, each of us owned the upper layers of our own entities. The risk was well known: four people working on the same domain end up treading on each other's toes. The layered architecture (the model, the DTO that carries the data, the mapper that converts it, the service that holds the rule, the controller that answers the route) is expensive on day one; it pays for itself when everyone can move forward in their own layer without waiting for the others.
+
+<Diagram name="helpdesk-layers" caption="A request goes through the layers in one direction only: the route, the decorator, the controller, the service, then the database." />
 
 ## The work
 
-A four-developer team project over five days, starting from an in-house framework
-skeleton modelled on Odoo's architecture.
+Within the team, I owned the accounts, roles and teams domain, and the security of the whole application. I wrote the models, DTOs and mappers of my domain, the whole user registration, authentication with JWT (with passwords hashed with argon2), team management (create, edit, delete, add and remove members) and their interfaces in Flask and Jinja, with macros shared by the whole team for forms, confirmation dialogs and notifications.
 
-Fourteen tables modelled in SQLAlchemy, with their one-to-many, one-to-one and
-many-to-many relations. For every entity, **the whole stack**: model → form →
-DTO → mapper → service → controller → view. JWT authentication, argon2 hashing,
-many-to-many roles. Three partitioned profiles (employee, technician, IT manager),
-with the ticket life cycle and its reopening path.
+The piece I would show first is a decorator. One line above a route is enough to protect it: the administrator always gets through, a role can be required, or else only the owner of the resource is let in.
 
-## The takeaway
+```python
+def auth_required(role_name=None, is_current_user=False):
+    def decorator(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            auth_service = app.injector["AbstractAuthService"]
+            current_user = auth_service.get_current_user()
 
-A layered architecture is expensive on day one and pays for itself on day three,
-when four people change the same domain without colliding. The direction of
-dependencies isn't a classroom rule: it's what makes parallel work possible.
+            if current_user is None:
+                flash("Vous devez être connecté pour accéder à cette page.", "warning")
+                return redirect(url_for("login", next=request.path))
+            if current_user.is_admin():
+                return func(*args, **kwargs)
+            if role_name is not None and current_user.has_role(role_name):
+                return func(*args, **kwargs)
+            if is_current_user and current_user.user_id == kwargs.get("user_id"):
+                return func(*args, **kwargs)
+            if not role_name and not is_current_user:
+                return func(*args, **kwargs)
+            abort(403)
+
+        return wrapper
+
+    return decorator
+```
+
+## The outcome
+
+The application runs, with its three separated profiles and the full ticket life cycle. The direction of dependencies, which you learn as a textbook rule, is in fact what lets a team work in parallel: with four people, it is the difference between a repository that moves forward and one that gets stuck.

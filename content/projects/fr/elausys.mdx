@@ -1,7 +1,7 @@
 ---
 type: project
 title: Elausys
-dek: "L'architecture digitale d'une PME de domotique, refaite de zéro : une API, quatre sites, et une boutique reliée à ses outils de paiement, de livraison et de gestion client."
+dek: "L'architecture digitale d'une PME de domotique, refaite de zéro : une API conçue pour quatre sites, et une boutique reliée à ses outils de paiement, de livraison et de gestion client."
 translationKey: elausys
 date: 2025-10-01
 status: partial
@@ -13,16 +13,40 @@ ref: PRJ-04
 order: 2
 featured: true
 evidence:
-  scope: "Une API Express de 147 routes, une base PostgreSQL de 43 tables, quatre sites et un tableau de bord d'administration."
+  scope: "Une API Express de 147 routes et une base PostgreSQL de 43 tables, conçues pour quatre sites, et un tableau de bord d'administration."
   coupling: "Six services extérieurs à tenir d'accord : Stripe, Axonaut, Brevo, Notion, UPS et Google, une partie par n8n."
   stakes: "Une commande qui échoue est une vente perdue : paiement, facture et envoi s'enchaînent sans intervention."
-  conformance: "Aucun cahier des charges imposé : une demande en quatre lignes, à traduire en spécifications."
+  conformance: "Aucun cahier des charges écrit : les spécifications naissent d'un dialogue continu avec le fondateur, expert de son métier."
   rules: "Le prix dépend du client (invité, particulier, professionnel), de son numéro de TVA et du pays de livraison."
   disciplines: "Seul au développement : base de données, API, interfaces, déploiement et documentation."
 links:
-  live: https://elausys.be
+  live: https://elausys.com
 media:
   gallery:
+    - kind: capture
+      src: ../assets/elausys/01-tableau-de-bord.webp
+      caption: "Le tableau de bord que j'ai construit, montré ici sur des données fictives : les clients, les commandes en cours par statut, le chiffre du mois, et les ventes par région des deux enseignes."
+    - kind: capture
+      src: ../assets/elausys/02-commandes.webp
+      caption: "Les commandes des quatre sites dans une seule table : le site d'origine, le statut, le suivi UPS, et l'expédition à créer d'un clic."
+    - kind: capture
+      src: ../assets/elausys/03-commande-lignes.webp
+      caption: "Le détail d'une commande : la remise du distributeur appliquée ligne par ligne, la TVA belge à 21 %, puis le bouton qui prépare l'envoi."
+    - kind: capture
+      src: ../assets/elausys/04-expedition.webp
+      caption: "Une expédition UPS, créée depuis sa commande : le numéro de suivi, le service, le colis et sa valeur déclarée."
+    - kind: capture
+      src: ../assets/elausys/05-societe-tva.webp
+      caption: "Une société cliente : son numéro de TVA vérifié, son statut de distributeur, et la remise qui s'applique à chacun de ses employés."
+    - kind: capture
+      src: ../assets/elausys/06-site.webp
+      caption: "L'accueil d'elausys.com, le site principal et sa boutique, qui tournent sur l'API et la base que j'ai conçues."
+    - kind: capture
+      src: ../assets/elausys/07-boutique.webp
+      caption: "La boutique : chaque prix hors TVA et TTC, calculé dans la base selon le client, et les tarifs professionnels après connexion."
+    - kind: capture
+      src: ../assets/elausys/08-alarme.webp
+      caption: "alarme-intrusion.be, l'un des deux sites vitrines, servi par la même plateforme."
     - kind: diagram
       src: elausys-architecture
       caption: Toute la plateforme sur un seul serveur, et les six services qu'elle tient d'accord.
@@ -32,6 +56,9 @@ media:
     - kind: diagram
       src: elausys-pricing
       caption: Trois remises en cascade, puis la TVA du pays de livraison.
+    - kind: diagram
+      src: elausys-data-model
+      caption: "Une seule base pour quatre sites : les commandes appartiennent à un site, le catalogue et les comptes sont partagés."
 ---
 
 ## Le besoin
@@ -40,7 +67,7 @@ Elausys est une petite entreprise wallonne de domotique (l'automatisation des b�
 
 À mon arrivée, en octobre 2025, il y avait surtout des coquilles : une instance Supabase auto-hébergée encore vide, un n8n (un outil d'automatisation) dans le même état, et un vieux WordPress avec WooCommerce pour la boutique. Créer une fiche produit, suivre une commande, préparer un colis, publier un contenu : tout se faisait à la main, ou presque. Pour une structure de cette taille, chaque tâche répétée coûte directement de l'argent.
 
-La demande tenait en quatre lignes : une application web pour le site et sa boutique, des automatisations entre le site, le CRM et les outils de publication, et deux chantiers sur des applications existantes. La contrainte, elle, ne se discutait pas : tout devait tourner sur le serveur de l'entreprise, et être en ligne pour l'ISE 2026 (le grand salon européen de l'audiovisuel et de la domotique), en février. Il restait quatre mois.
+Le besoin, porté par l'expertise du fondateur et précisé au fil d'échanges constants, réunissait une application web pour le site et sa boutique, des automatisations entre le site, le CRM et les outils de publication, et deux chantiers sur des applications existantes. La contrainte, elle, ne se discutait pas : tout devait tourner sur le serveur de l'entreprise, et être en ligne pour l'ISE 2026 (le grand salon européen de l'audiovisuel et de la domotique), en février. Il restait quatre mois.
 
 <Diagram name="elausys-request-flow" caption="Le trajet d'une requête sur le serveur de l'entreprise : une seule porte d'entrée, qui envoie chaque adresse vers le bon site ou le bon service." />
 
@@ -51,6 +78,8 @@ Sur le papier, chaque brique est connue. La difficulté venait de leur nombre, e
 <Diagram name="elausys-architecture" caption="Toutes les briques de la plateforme, sur un seul serveur : une porte d'entrée, quatre sites, une API, et les services extérieurs qu'elle doit tenir d'accord." />
 
 Le socle, d'abord. Une même base de données sert quatre sites distincts (une architecture dite multi-tenant, où chaque site est un locataire du même système). Un client qui crée son compte sur l'un se connecte avec les mêmes identifiants sur les autres ; chaque commande, elle, reste rattachée au site où elle a été passée.
+
+<Diagram name="elausys-data-model" caption="Le cœur du modèle : chaque commande porte l'identifiant de son site ; les produits forment un seul catalogue, que chaque site filtre par une table de liaison, et un compte client sert sur les quatre sites." />
 
 Les e-mails, ensuite. Supabase envoie lui-même ceux de l'authentification (création de compte, validation, mot de passe oublié), alors que l'entreprise voulait tout faire passer par Brevo, son outil d'e-mails transactionnels. Il a fallu intercepter les envois de Supabase par un webhook (un appel automatique d'un service vers un autre) et les réécrire, sans casser la connexion des clients.
 
@@ -64,7 +93,7 @@ Les prix, enfin. Le montant affiché dépend du type de client (invité, particu
 
 J'étais seul au développement, avec le fondateur pour décider. J'ai conçu et maintenu l'ensemble : la base de données, l'API, les interfaces et la documentation. J'ai travaillé en développement guidé par les spécifications (chaque fonctionnalité est d'abord décrite, puis implémentée et vérifiée contre sa description), ce qui faisait de moi la mémoire du projet, ancrée par la suite dans un dossier de documentation.
 
-L'ensemble repose sur une seule API Express en TypeScript (147 routes, 27 services) et une seule base PostgreSQL de 43 tables, partagée par tous les sites. Chaque donnée porte l'identifiant de son site, et la base elle-même refuse qu'un site lise les données d'un autre. Autour, quatre applications React : la boutique principale (en 8 langues), les deux sites vitrines, et la place de marché.
+L'ensemble repose sur une seule API Express en TypeScript (147 routes, 27 services) et une seule base PostgreSQL de 43 tables, partagée par tous les sites. Les commandes, les paniers et les contenus portent l'identifiant de leur site ; le catalogue et les comptes clients sont partagés, et chaque site n'affiche que ses propres produits. La base elle-même refuse qu'un site lise les données d'un autre. Autour, quatre applications React : la boutique principale (en 8 langues), les deux sites vitrines, et la place de marché.
 
 La règle la plus importante ne vit pas dans l'API, mais dans la base. Le calcul des prix, des remises et de la TVA est écrit en PL/pgSQL (le langage des fonctions de PostgreSQL), avec 38 autres fonctions et 18 déclencheurs. Calculer les prix dans l'API aurait été plus simple à écrire ; mais chaque site aurait alors pu en avoir sa propre version, et une seule différence de centime suffit à fausser une facture.
 
@@ -74,7 +103,7 @@ Mon passé de pédagogue a joué, il me semble, à trois endroits : l'ergonomie 
 
 ## Le bilan
 
-La plateforme est en ligne et fonctionne : plus de 1 000 utilisateurs, et des ventes en ligne qui représentent en moyenne un chiffre d'affaires mensuel à cinq chiffres. Elle n'est pas sans défaut : des retours de clients m'ont appris que certaines actions étaient impossibles dans certaines langues. Le défaut n'apparaissait ni en français ni en anglais, les deux langues de mes tests : il venait de la table des traductions, que les langues ajoutées ensuite ne suivaient pas entièrement.
+La plateforme est en ligne et fonctionne, sur elausys.com et elaupro.com : plus de 1 000 utilisateurs, et des ventes en ligne qui représentent en moyenne un chiffre d'affaires mensuel à cinq chiffres. Elle n'est pas sans défaut : des retours de clients m'ont appris que certaines actions étaient impossibles dans certaines langues. Le défaut n'apparaissait ni en français ni en anglais, les deux langues de mes tests : il venait de la table des traductions, que les langues ajoutées ensuite ne suivaient pas entièrement.
 
 Je referais deux choses autrement. D'une part, je réduirais la part confiée aux automatisations n8n : elles ajoutent une dépendance et de la complexité, et elles manquent de robustesse. Une erreur qui survient à la frontière entre le site et un workflow est mal journalisée (enregistrée dans les logs), et difficile à rattraper dans le workflow lui-même. D'autre part, je ne changerais plus de framework en cours de route ; un audit SEO se fait avant d'écrire la première page.
 

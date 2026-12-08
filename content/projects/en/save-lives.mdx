@@ -1,26 +1,62 @@
 ---
 type: project
 title: Save Lives
-dek: A first-aid reflex game, built by the Red Cross for Brussels Prevention and Security.
+dek: "A first aid serious game for everyone in Brussels, funded by Brussels Prevention & Security: eleven emergencies set in places around the city, in three languages, on the web and the app stores, from 2020 to 2025."
 translationKey: save-lives
 date: 2019-06-01
-status: live
-order: 6
+status: archived
 category: serious-game
 stages: [red-cross]
 tags: [serious game, training]
 stack: [Unity, C#]
 ref: PRJ-01
+order: 6
 featured: false
-links:
-  live: https://savelives.be/
+evidence:
+  scope: "A Unity game with eleven missions, in three languages, released on the web and on the app stores."
+  coupling: "Brussels Prevention & Security, a steering committee, the studio My Serious Game, the first aid experts, Rode Kruis Vlaanderen and the SIAMU."
+  stakes: "A bug annoys a player and endangers no one; the schedule, however, was set by the grant, which had to be spent in 2019."
+  conformance: "The specification of the public contract, and the first aid guidelines of the Red Cross, gesture by gesture."
+  rules: "Eleven emergencies, each with its scenes, its choices, its points and its ways to fail."
+  disciplines: "Project management, scriptwriting, gamification, graphics, content review and release on the app stores."
+media:
+  gallery:
+    - kind: capture
+      src: ../assets/save-lives/trio.webp
+      caption: "Three screens from the game: the message that opens a mission, a question from Reddy, the cat who keeps the player company, and the settings."
+    - kind: capture
+      src: ../assets/save-lives/en-main.webp
+      caption: "The picture choice in the Central Station mission: how should the head be placed to check breathing? Five points at stake."
+    - kind: capture
+      src: ../assets/save-lives/gare.webp
+      caption: "Central Station, photographed while scouting, and the scene the studio drew from it for the faint in the first mission."
+    - kind: capture
+      src: ../assets/save-lives/terrasse.webp
+      caption: "The rooftop terrace of the MIM, photographed the same day; a customer feels a pain in the chest there, and the table numbers made it into the drawing."
+    - kind: diagram
+      src: save-lives-gameplay-loop
+      caption: "The gameplay loop: tomorrow's paper in the flat, a mission chosen on the map of Brussels, the debrief with Reddy, then to bed, until the next paper."
+    - kind: diagram
+      src: save-lives-mission-graph
+      caption: "The Central Station mission step by step: 19 points over five questions, and a possible failure at the third quiz."
 ---
 
 ## The need
 
-Train volunteers in first-aid skills, with no room and no instructor
-available. The game had to fit in a lunch break.
+The Belgian Red Cross had set itself an ambitious goal: one person trained in first aid in every household. [Brussels Prevention & Security](https://www.safe.brussels) funded, through a public contract, a way in towards that goal: a free serious game, open to all, that takes away the fear of acting and makes people want to follow a real course afterwards. The project document summed up the expected effect as a chain: I feel reassured, I dare to act, I make a difference to society.
 
-## The takeaway
+## The difficulty
 
-Designing the time constraint *before* the content changes everything else.
+The schedule came from the grant: most of the spending had to fall in 2019, which left May to December to design, produce and translate a game in three languages. And the audience had no profile: a game for "everyone in Brussels" has to speak to a teenager as much as to a pensioner.
+
+## The work
+
+I carried the project from start to finish. The scenarios were designed as a team, with the first aid experts, the communication department and the studio My Serious Game, in charge of development, whose work I directed. I created part of the graphics, reviewed all the content, and handled the technical release on the app stores. I also photographed the locations while scouting, in September 2019, so that the studio's illustrators could start from the real setting.
+
+Every morning Reddy, the player's cat, brings in the newspaper; except that it is tomorrow's, and the incidents it reports have not happened yet. So the player goes to the scene, with Reddy at their side for advice, and goes through eleven emergencies set in places around Brussels (a faint at Central Station, a bike accident in the Cinquantenaire, a resuscitation at the Fallon stadium, a choking on a café terrace), with summary cards of the gestures, points and a final badge. The game lasts about an hour, in French, Dutch and English.
+
+<Diagram name="save-lives-gameplay-loop" caption="The gameplay loop, the same for every mission: the flat and the paper, the city, the mission, the debrief, then to bed." />
+
+## The outcome
+
+The game was launched on 3 March 2020, a few days before the first lockdown, on the web and on the app stores; it was my last project at the Red Cross. It was withdrawn at the end of its five-year cycle, when the grant ended. The project aimed for 8,000 players in two years, and that target was comfortably exceeded.

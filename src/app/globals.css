@@ -30,6 +30,11 @@
     /* ---- Warm hue: ONLY inside a figure ---- */
     --color-warm: #ff8a4c; /* 21° · complement of the brand hue (171° apart) */
 
+    /* ---- Gold: inline code only (2026-12-04, Gillian's decision) ----
+       Between warm (21°) and warn (43°), so it reads as neither an
+       interaction nor a state. 9.88:1 on bg, 7.98:1 on its own pill, AAA. */
+    --color-gold: #f0b45c; /* 36° */
+
     /* ============================================================
      TEMPORARY ALIASES: the previous theme's token names.
      They keep components rendering while each one is migrated
@@ -102,6 +107,8 @@
     --spacing-hex-rail: 15rem;
     --spacing-fact-label: 6.5rem;
     --spacing-brand: 1.3875rem;
+    --spacing-card-photo: 18rem;
+    --spacing-card-photo-sm: 6rem;
 
     --breakpoint-notation: 53.75rem;
     --breakpoint-xs: 30rem;
@@ -146,6 +153,7 @@
     --measure-prose: 66ch;
     --measure-dek: 56ch;
     --measure-lead: 60ch;
+    --measure-card: 46rem;
     --width-card: 19.375rem;
     --width-popover: 40rem;
     --width-content: 75rem;
@@ -185,6 +193,11 @@
         120% 70% at 50% -14%,
         var(--halo),
         transparent 62%
+    );
+    --halo-corner: radial-gradient(
+        90% 120% at 100% 0%,
+        var(--halo),
+        transparent 60%
     );
     --brand-solid: #52a8ff;
     --gauge-off: rgb(255 255 255 / 0.16);
@@ -267,6 +280,10 @@
     --career-merge: 1.375rem;
     --career-merge-radius: 0.875rem;
     --career-reading-line: 35%;
+
+    --timeline-reveal: 600ms;
+    --timeline-pop: 250ms;
+    --timeline-safety: 3s;
 
     /* ---- Durations ---- */
     --dur-micro: 200ms;
@@ -1012,12 +1029,14 @@ body {
     border-bottom: 1px solid var(--line-soft);
 }
 
-/* ── Inline code, charte §9.5: mono, sunken pill, ink ──────────────────── */
+/* ── Inline code, charte §9.5: mono, gold on a gold-tinted pill ────────── */
 :where(.prose) :not(pre) > code {
     font-family: var(--font-mono), ui-monospace, monospace;
     font-size: 0.875em;
-    background: var(--color-parchment-sunken);
-    color: var(--color-ink);
+    background: rgb(240 180 92 / 0.12); /* gold at 12 % */
+    box-shadow: inset 0 0 0 1px rgb(240 180 92 / 0.22);
+    color: var(--color-gold);
+    white-space: nowrap; /* `ctrl-\` broke at its hyphen */
     border-radius: var(--radius-sm);
     padding: 0.1em 0.32em;
     font-variant-ligatures: none; /* §4.5: off in mono */
@@ -1206,6 +1225,12 @@ html:has(dialog[open]) {
         padding: calc(var(--spacing) * 6) 0 0 var(--career-indent);
     }
 
+    .career-track {
+        view-timeline-name: --career-track;
+        view-timeline-inset: calc(99% - var(--career-reading-line))
+            var(--career-reading-line);
+    }
+
     .career-period {
         view-timeline-name: --career-period;
         view-timeline-inset: calc(99% - var(--career-reading-line))
@@ -1356,12 +1381,13 @@ html:has(dialog[open]) {
     }
 }
 
-@supports (animation-timeline: scroll()) {
+@supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
         .career-curtain {
             display: block;
             animation: career-reveal linear both;
-            animation-timeline: scroll(root);
+            animation-timeline: --career-track;
+            animation-range: cover 0% cover 100%;
         }
     }
 }
@@ -1372,5 +1398,260 @@ html:has(dialog[open]) {
         animation: career-lit linear both;
         animation-timeline: --career-period;
         animation-range: cover 0% cover 100%;
+    }
+}
+
+@layer components {
+    .about-card {
+        --brand-dot: var(--brand-solid);
+        display: grid;
+        grid-template-columns: var(--spacing-card-photo-sm) minmax(0, 1fr);
+        grid-template-areas: "photo head" "text text" "action action";
+        column-gap: calc(var(--spacing) * 4);
+        width: 100%;
+        margin-top: calc(var(--spacing) * 12);
+        padding: calc(var(--spacing) * 5);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        background: var(--halo-corner), var(--color-surface);
+        box-shadow: var(--lit);
+    }
+
+    .about-card-photo {
+        grid-area: photo;
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        object-position: 50% 16%;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+    }
+
+    .about-card-head {
+        grid-area: head;
+        display: flex;
+        flex-direction: column;
+        align-self: center;
+        gap: calc(var(--spacing) * 2.5);
+    }
+
+    .about-card-text {
+        grid-area: text;
+        margin-top: calc(var(--spacing) * 5);
+        padding-top: calc(var(--spacing) * 5);
+        border-top: 1px solid var(--line-soft);
+    }
+
+    .about-card-action {
+        grid-area: action;
+        margin-top: calc(var(--spacing) * 5.5);
+    }
+
+    @media (min-width: 40rem) {
+        .about-card {
+            grid-template-columns: var(--spacing-card-photo) minmax(0, 1fr);
+            grid-template-rows: auto auto 1fr;
+            grid-template-areas: "photo head" "photo text" "photo action";
+            column-gap: 0;
+            padding: 0;
+        }
+
+        .about-card-photo {
+            height: 100%;
+            aspect-ratio: auto;
+            border: 0;
+            border-right: 1px solid var(--line);
+            border-radius: 0;
+        }
+
+        .about-card-head {
+            align-self: start;
+            gap: calc(var(--spacing) * 3);
+            margin: calc(var(--spacing) * 7.5) calc(var(--spacing) * 8) 0;
+            padding-bottom: calc(var(--spacing) * 5);
+            border-bottom: 1px solid var(--line-soft);
+        }
+
+        .about-card-text {
+            margin: calc(var(--spacing) * 5) calc(var(--spacing) * 8) 0;
+            padding-top: 0;
+            border-top: 0;
+        }
+
+        .about-card-action {
+            align-self: end;
+            margin: calc(var(--spacing) * 6) calc(var(--spacing) * 8)
+                calc(var(--spacing) * 7.5);
+        }
+    }
+}
+
+@layer components {
+    .timeline-curtain {
+        position: absolute;
+        top: 0;
+        right: 0;
+        display: none;
+        background: var(--color-bg);
+        transform-origin: right;
+    }
+
+    .period-stage {
+        position: relative;
+        padding-left: calc(var(--career-dot) + var(--spacing) * 3);
+    }
+
+    .period-dot {
+        position: absolute;
+        top: calc(
+            var(--text-base) * var(--leading-body) / 2 - var(--career-dot) / 2
+        );
+        left: 0;
+        width: var(--career-dot);
+        height: var(--career-dot);
+        border-radius: 50%;
+        background: var(--color-ink);
+    }
+
+    .period-dot[data-field="development"] {
+        background: var(--color-brand);
+    }
+
+    .period-dot[data-training] {
+        border: var(--career-rail) solid var(--color-ink);
+        background: var(--color-bg);
+    }
+
+    .period-dot[data-field="development"][data-training] {
+        border-color: var(--color-brand);
+    }
+
+    .period-panel {
+        transition:
+            opacity var(--dur-land) var(--ease-out),
+            translate var(--dur-land) var(--ease-out),
+            visibility var(--dur-land);
+    }
+
+    .period-panel:not(.invisible) {
+        transition-delay: calc(var(--dur-land) / 4);
+    }
+}
+
+@keyframes timeline-reveal {
+    to {
+        scale: 0 1;
+    }
+}
+
+@keyframes timeline-pop {
+    from {
+        scale: 0;
+        opacity: 0;
+    }
+}
+
+@keyframes timeline-reveal-late {
+    to {
+        scale: 0 1;
+    }
+}
+
+@keyframes timeline-pop-late {
+    from {
+        scale: 0;
+        opacity: 0;
+    }
+}
+
+@keyframes timeline-hold-panel {
+    from {
+        opacity: 0;
+        translate: 0 calc(var(--spacing) * 2);
+    }
+}
+
+@keyframes timeline-hold-bar {
+    from {
+        scale: 0 1;
+    }
+}
+
+@keyframes timeline-hold-tab {
+    from {
+        border-color: var(--line-abs);
+        color: var(--color-dim);
+    }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    [data-intro="pending"] .timeline-curtain,
+    [data-intro="playing"] .timeline-curtain {
+        display: block;
+    }
+
+    [data-intro="pending"] .timeline-curtain {
+        animation: timeline-reveal-late var(--timeline-reveal) linear
+            var(--timeline-safety) forwards;
+    }
+
+    [data-intro="playing"] .timeline-curtain {
+        animation: timeline-reveal var(--timeline-reveal) linear forwards;
+    }
+
+    [data-intro="pending"] .timeline-point,
+    [data-intro="playing"] .timeline-point {
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+
+    [data-intro="pending"] .timeline-point {
+        animation: timeline-pop-late var(--timeline-pop) var(--ease-out)
+            calc(var(--timeline-safety) + var(--timeline-reveal)) both;
+    }
+
+    [data-intro="playing"] .timeline-point {
+        animation: timeline-pop var(--timeline-pop) var(--ease-out)
+            var(--timeline-reveal) both;
+    }
+
+    [data-intro="pending"] svg a,
+    [data-intro="playing"] svg a {
+        pointer-events: none;
+    }
+
+    [data-intro="pending"] [role="tabpanel"] {
+        animation: timeline-hold-panel 0s
+            calc(var(--timeline-safety) + var(--timeline-reveal)) both;
+    }
+
+    [data-intro="playing"] [role="tabpanel"] {
+        opacity: 0;
+        translate: 0 calc(var(--spacing) * 2);
+    }
+
+    [data-intro="pending"] [role="tab"]::after {
+        animation: timeline-hold-bar 0s
+            calc(var(--timeline-safety) + var(--timeline-reveal)) both;
+    }
+
+    [data-intro="playing"] [role="tab"]::after {
+        scale: 0 1;
+    }
+
+    [data-intro="pending"] .period-badge,
+    [data-intro="pending"] .period-title {
+        animation: timeline-hold-tab 0s
+            calc(var(--timeline-safety) + var(--timeline-reveal)) both;
+    }
+
+    [data-intro="playing"] .period-badge {
+        border-color: var(--line-abs);
+        color: var(--color-dim);
+    }
+
+    [data-intro="playing"] .period-title {
+        color: var(--color-dim);
     }
 }

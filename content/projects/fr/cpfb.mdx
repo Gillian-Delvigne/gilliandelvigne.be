@@ -1,7 +1,7 @@
 ---
 type: project
 title: CPFB
-dek: La refonte complète du site d'un centre de formation.
+dek: "La refonte du site d'un centre de formation, de la maquette au thème sur mesure : un catalogue où l'on trouve sa formation et s'inscrit en ligne, que l'équipe fait vivre seule depuis 2023."
 translationKey: cpfb
 date: 2023-06-01
 status: live
@@ -13,26 +13,44 @@ stack: [WordPress, PHP, CSS, Adobe XD]
 ref: PRJ-11
 order: 9
 featured: false
+evidence:
+  scope: "Un thème enfant au design entièrement réécrit, une extension maison de recherche, une extension d'événements étendue, et un manuel de 59 captures."
+  coupling: "L'équipe du centre, qui valide puis fait vivre le site, et les extensions tierces sur lesquelles il repose."
+  stakes: "Une inscription qui n'aboutit pas, c'est une place vide dans une formation."
+  conformance: "Les maquettes validées par le centre, et la structure d'un thème parent qu'il fallait comprendre avant de la réécrire."
+  rules: "Une formation est un type de contenu à part, avec ses sessions, ses séances d'information et ses inscriptions."
+  disciplines: "Maquettes, développement du thème et des extensions, et un manuel d'administration écrit pour l'équipe."
 links:
   live: https://www.cpfb.be
-  repo: https://github.com/Gillian-Delvigne/CPFB_Website
+media:
+  gallery:
+    - kind: capture
+      src: ../assets/cpfb/01-accueil.webp
+      caption: "L'accueil : une seule porte d'entrée, « Découvrir nos formations », vers le catalogue."
+    - kind: capture
+      src: ../assets/cpfb/02-recherche.webp
+      caption: "La recherche rapide du catalogue, l'extension que j'ai écrite : les formations s'affichent pendant la frappe."
+    - kind: capture
+      src: ../assets/cpfb/03-formation.webp
+      caption: "Une page de formation, sur le gabarit que j'ai réécrit : ses caractéristiques (titre délivré, organisation, admission) à côté du texte."
+    - kind: capture
+      src: ../assets/cpfb/04-seances.webp
+      caption: "Les séances d'information, sur l'extension d'événements que j'ai étendue."
+    - kind: capture
+      src: ../assets/cpfb/05-mobile.webp
+      caption: "Sur téléphone : l'accueil, la recherche, une formation."
 ---
 
 ## Le besoin
 
-Moderniser l'identité visuelle du site, et le rendre réellement utilisable par
-les étudiants comme par le personnel. Le client devait pouvoir gérer son contenu
-seul après la livraison.
+L'ancien site du CPFB, un centre de formation, était construit avec SPIP, dans une version obsolète. Il posait trois problèmes : un menu qui ne guidait pas les visiteurs vers les formations, une édition pénible pour les gestionnaires, et surtout aucun moyen de s'inscrire facilement depuis le site. Le centre voulait un catalogue, avec les inscriptions aux formations et la gestion des séances d'information.
 
 ## La réalisation
 
-Maquettage sous Adobe XD, puis développement du thème. Le choix de WordPress
-tenait à une contrainte explicite : l'autonomie éditoriale du client après mon
-départ. Projet mené de la conception au déploiement, en dialogue continu avec les
-parties prenantes.
+J'ai conçu les maquettes sous Adobe XD, puis développé le site sur WordPress, choisi pour une raison simple : l'équipe devait pouvoir le gérer seule après mon départ. J'ai créé un thème enfant d'Education Center, retenu pour sa structure, et j'en ai réécrit les gabarits et tout le design, si bien qu'il n'a plus grand-chose à voir avec son parent ; le temps gagné sur la structure est allé au catalogue, avec ses pages de formation sur mesure. Pour les séances d'information, j'ai étendu et adapté une extension d'événements qui ne couvrait pas tous les besoins ; pour la recherche de formations, j'ai écrit une extension dédiée.
+
+Enfin, un manuel d'administration, illustré de 59 captures : le back-office, l'éditeur de blocs, une formation, un événement, la personnalisation du thème.
 
 ## Le bilan
 
-Le vrai livrable d'un site institutionnel n'est pas le site : c'est la capacité
-de l'équipe à le faire vivre sans moi. Une fonctionnalité que le client n'ose pas
-utiliser n'a pas été livrée.
+Le CPFB fait vivre son site seul depuis 2023. C'était le but : le vrai livrable d'un site institutionnel est la capacité de l'équipe à le faire vivre sans moi, et une fonctionnalité que le client n'ose pas utiliser n'a pas été livrée.

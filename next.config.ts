@@ -18,7 +18,9 @@ const AsyncConfigWithVelite = async (phase: string): Promise<NextConfig> => {
     const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
     const nextConfig: NextConfig = {
-        /* config options here */
+        images: {
+            qualities: [75, 90],
+        },
     };
     return withNextIntl(nextConfig);
 };

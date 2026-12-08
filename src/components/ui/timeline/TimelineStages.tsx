@@ -138,7 +138,7 @@ export const TimelineStages = ({
                             <div className="flex flex-col">
                                 <span
                                     className={cn(
-                                        "font-sans font-medium text-xs leading-title text-balance",
+                                        "font-sans font-medium text-xs leading-title text-balance transition-colors duration-(--dur-land)",
                                         isLit ? "text-warm" : "text-ink",
                                     )}
                                 >
@@ -173,7 +173,10 @@ export const TimelineStages = ({
                             }
                             y1={y}
                             y2={y}
-                            className={isLit ? "stroke-warm" : lane.stroke}
+                            className={cn(
+                                "transition-colors duration-(--dur-land)",
+                                isLit ? "stroke-warm" : lane.stroke,
+                            )}
                             strokeWidth={TRAINING_STROKE_WIDTH}
                             strokeDasharray={TRAINING_DASH}
                             strokeLinecap="round"
@@ -187,7 +190,7 @@ export const TimelineStages = ({
                             y={y + TRAINING_LABEL_BASELINE}
                             textAnchor="end"
                             className={cn(
-                                "font-sans font-medium text-xs",
+                                "font-sans font-medium text-xs transition-colors duration-(--dur-land)",
                                 isLit ? "fill-warm" : "fill-ink",
                             )}
                         >
@@ -245,7 +248,7 @@ export const TimelineStages = ({
                             x2={getPositionOf(yearOf(turn.end ?? today))}
                             y1={LANES[field].y}
                             y2={LANES[field].y}
-                            className="stroke-warm"
+                            className="stroke-warm transition-opacity duration-(--dur-land)"
                             strokeWidth={STAGE_LINE_WIDTH}
                             strokeLinecap="round"
                             opacity={activeTurn === turn ? 1 : 0}

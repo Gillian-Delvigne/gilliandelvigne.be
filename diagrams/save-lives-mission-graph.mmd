@@ -1,0 +1,25 @@
+flowchart TB
+    accTitle: The graph of one Save Lives mission
+    accDescr: The first mission, at Brussels-Central station, as designed. Illustrated scenes and dialogues lead to a first quiz worth 4 points, then a choice between pictures worth 5 points, then a second quiz worth 3 points. There the mission forks: one branch runs through three scenes to a failure; the other continues with two scenes, a third quiz worth 4 points, scenes and a dialogue, an inventory worth 3 points where the player picks what helps the casualty, then a dialogue and four closing scenes. Nineteen points in all.
+
+    START(["Start"])
+    A["2 scenes · a dialogue · a scene"]
+    Q1["Quiz · 4 pts"]
+    C1["Picture choice · 5 pts"]
+    Q2{{"Quiz · 3 pts"}}
+    F["3 scenes"]
+    FAIL(["Failure"])
+    B["2 scenes"]
+    Q3["Quiz · 4 pts"]
+    C["Scene · dialogue · scene"]
+    INV["Inventory · 3 pts<br/>what helps the casualty?"]
+    D["A dialogue · 4 scenes"]
+    DONE(["End of the mission"])
+
+    START --> A --> Q1
+    Q1 -->|a scene| C1
+    C1 -->|a scene| Q2
+    Q2 --> F --> FAIL
+    Q2 --> B --> Q3 --> C --> INV --> D --> DONE
+
+    class Q2 accent

@@ -1,12 +1,12 @@
 {
 	"Meta": {
-		"title": "Gillian Delvigne · Full-stack Developer",
-		"description": "A learning engineer turned full-stack developer in Belgium. React, TypeScript, Node, PostgreSQL. Applications built to be understood by the people who use them."
+		"title": "Gillian Delvigne · Learning engineer and full-stack developer",
+		"description": "Learning engineer and full-stack developer in Belgium. React, TypeScript, Node, PostgreSQL. Applications built to be understood by the people who use them."
 	},
 	"Nav": {
 		"home": {
 			"label": "Home",
-			"dek": "Learning engineer and full-stack developer: {careerYears, plural, one {# year} other {# years}} of experience, more than 10 of them designing courses, simulations and serious games, and {devYears} in development."
+			"dek": "Learning engineer and full-stack developer: {careerYears, plural, one {# year} other {# years}} of experience, {pedagoYears} of them designing courses, simulations and serious games, and {devYears} in development."
 		},
 		"about": {
 			"label": "About",
@@ -42,8 +42,8 @@
 		},
 		"featured": {
 			"kicker": "Selected projects",
-			"title": "From learning simulation to ERP",
-			"body": "From a simulation where I barely had a finger in the code to Odoo modules where I'm in up to my neck.",
+			"title": "From learning simulation to a platform in production",
+			"body": "From a simulation where I barely had a finger in the code to an e-commerce platform where I'm in up to my neck.",
 			"all": "See all {count} projects"
 		},
 		"pedagogy": {
@@ -127,7 +127,9 @@
 			"link": "Link",
 			"repository": "Repository",
 			"stack": "Stack",
-			"newTab": "(opens in a new tab)"
+			"newTab": "(opens in a new tab)",
+			"demo": "Demo",
+			"tryApp": "try the app"
 		},
 		"categories": {
 			"web": "Web",
@@ -151,18 +153,20 @@
 		}
 	},
 	"Media": {
-		"demo": "Demo",
 		"gallery": "Gallery",
-		"demoTitle": "{project} <dot></dot> Demo",
 		"galleryTitle": "{project} <dot></dot> Gallery",
-		"fullTitle": "{project} <dot></dot> Image {current} / {total} <dot></dot> Fullscreen",
+		"fullTitle": "{project} <dot></dot> Media {current} / {total} <dot></dot> Fullscreen",
 		"close": "Close",
-		"previous": "Previous image",
-		"next": "Next image",
+		"previous": "Previous media",
+		"next": "Next media",
 		"counter": "{current} / {total}",
-		"counterLabel": "Image {current} of {total}",
+		"counterLabel": "Media {current} of {total}",
 		"expand": "Expand the image",
-		"expandedClose": "Close the expanded view"
+		"expandedClose": "Close the expanded view",
+		"open": "Open the gallery ({total} media)",
+		"openItem": "Open: {caption}",
+		"more": "and {count} more media",
+		"video": "Video"
 	},
 	"Difficulty": {
 		"axis": "Criterion",
@@ -250,87 +254,97 @@
 			"stages": {
 				"education": {
 					"name": "Languages and literature",
+					"role": "University studies",
 					"description": "Literature studies; already coding, self-taught, since I was 15."
 				},
 				"editorial": {
 					"name": "UNamur, publishing",
-					"description": "Teaching advisor at UNamur, then editorial assistant, in literature and law."
+					"role": "Teaching assistant, then editorial assistant",
+					"description": "Teaching assistant in linguistics at UNamur, then editorial assistant, in literature and law."
 				},
 				"van-in": {
 					"name": "Van In/De Boeck",
-					"description": "ICT editorial assistant: textbooks from print to digital (platforms and interactive books)."
+					"role": "ICT editorial assistant",
+					"description": "ICT editorial assistant: platforms and interactive books."
+				},
+				"mediasset": {
+					"name": "Mediasset",
+					"role": "Founder, digital publishing and digital learning",
+					"description": "Founder: digital exercises and remediation for educational publishers."
 				},
 				"red-cross": {
 					"name": "Red Cross",
+					"role": "Digital Learning Manager",
 					"description": "Digital Learning Manager: training programmes, digital transition, first tools coded in-house."
 				},
 				"ulb-cpfb": {
 					"name": "ULB and CPFB",
+					"role": "Educational technology advisor",
 					"description": "Learning design: training programmes, simulations and platforms."
 				},
 				"freelance": {
 					"name": "Freelance",
+					"role": "Web developer",
 					"description": "Custom websites for clients, from visual identity to launch."
 				},
 				"42-belgium": {
 					"name": "42 Belgium",
+					"role": "Student",
 					"description": "International coding school."
 				},
 				"elausys": {
 					"name": "Elausys",
+					"role": "Full-stack developer",
 					"description": "Rebuilding the digital architecture of a home automation SME."
 				},
 				"technobel": {
 					"name": "Technobel",
+					"role": "Intensive Odoo Developer programme",
 					"description": "Odoo developer: Python, PostgreSQL, business modules."
 				}
 			},
 			"turns": {
-				"heading": "Three periods",
+				"heading": "Three career periods",
 				"code": {
-					"title": "Code enters the job",
-					"body": "Digital textbooks, learning platforms, first projects coded on my own."
+					"title": "Code makes its way into the job",
+					"story": "In 2013, at Van In/De Boeck, textbooks move from print to digital, and development becomes part of my job. In 2017, at the Red Cross, I design digital training for varied audiences (staff, volunteers, the general public): the First aid on the road e-learning, designed with subject-matter experts and then built, trained about 90,000 driving-licence candidates from 2018 to 2026. When a tool is missing, I build it (such as an application to manage training registrations); when it is beyond me, I steer it from the specifications to deployment: at its launch in 2019, the First Aid App passed 25,000 users. In 2020, I become a freelance learning engineer, and earn an inter-university certificate in training engineering."
 				},
 				"both": {
 					"title": "Two paths side by side",
-					"body": "I build websites as a freelancer alongside my expertise in learning technology."
+					"story": "As an educational technology advisor at CPFB from 2020, then at ULB in 2021, I design the virtual teaching pharmacy of the Faculty of Pharmacy, run Moodle and Azure, and help trainers move to digital. Also in 2021, as a freelancer, I deliver my first custom developments. Either way, I start from the users: pharmacy students, a joiner, a training organisation."
 				},
 				"fulltime": {
 					"title": "Programming full time",
-					"body": "Two courses and delivered projects: a practice that deepens."
+					"story": "In 2023, I make code my job: tired of outsourcing complex, costly developments that always miss the need a little, I train at 42 Belgium for the foundations, move into production at Elausys in 2025, then into Odoo at Technobel in 2026. AI now writes part of the code; what remains is deciding what to build, and answering for it once it is live. That is what teaching prepared me for: understanding the use before designing."
 				}
 			},
 			"hints": {
-				"turns": {
+				"figure": {
 					"mouse": {
-						"preview": "hover: preview",
-						"pin": "click: pin"
+						"read": "Hover over a dot to read about the project, click to open it.",
+						"choose": "Hover over ① ② ③ to see a period, click to read its story."
 					},
 					"touch": {
-						"pin": "tap: pin"
+						"open": "Tap a dot to open the project.",
+						"choose": "Tap ① ② ③ to read a period's story."
 					},
-					"keyboard": {
-						"browse": "<kbd>Tab</kbd>: browse",
-						"pin": "<kbd>Enter</kbd>: pin"
-					}
-				},
-				"points": {
-					"mouse": {
-						"preview": "hover a dot: preview",
-						"open": "click: open the project"
-					},
-					"touch": {
-						"open": "tap a dot: open the project"
-					}
+					"keyboard": "<kbd>←</kbd> <kbd>→</kbd> to change period."
 				}
 			},
 			"list": {
 				"heading": "My career, step by step",
-				"today": "Today",
-				"ask": "A need? A project?",
-				"contact": "Get in touch"
+				"today": "Today"
 			},
 			"point": "{year} <dot></dot> difficulty {score} / {max}"
+		},
+		"card": {
+			"role": "Learning and software engineering",
+			"body": "Off screen, I'm the proud dad of two children, a lifelong learner, an enthusiastic cook and an athlete out of necessity. I also write in my spare time (you never quite leave literature studies behind).",
+			"shift": "On screen, the learning technologist drafts the specifications, the developer writes (less and less of) the code, and my CV tells the rest.",
+			"ask": "A need? A project? I reply within two working days, with first ideas.",
+			"contact": "Get in touch",
+			"alt": "Gillian Delvigne smiling, arms crossed, in a navy jumper, in a garden below the mountains.",
+			"cv": "Download my CV (PDF)"
 		}
 	}
 }

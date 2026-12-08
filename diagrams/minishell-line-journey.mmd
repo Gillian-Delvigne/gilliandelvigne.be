@@ -1,0 +1,17 @@
+flowchart TB
+    accTitle: The journey of a line through Minishell
+    accDescr: readline returns the line typed at the prompt. The lexer cuts it into words and operators and refuses unclosed quotes. The parser groups the tokens into commands, each with its arguments and redirections. The expander replaces the variables and the exit status, then removes the quotes. The executor reads the heredocs, opens the pipes, forks one process per command, redirects its input and output with dup2 and runs it with execve, or runs a builtin directly. It waits for the children and keeps the last exit status in $?. At the first error, at any stage, the line stops there and $? is set. Either way the shell frees the line and shows the prompt again.
+
+    IN["readline<br/>the line typed"]
+    LEX["1 · Lexer<br/>words and operators"]
+    PAR["2 · Parser<br/>commands, arguments,<br/>redirections"]
+    EXP["3 · Expander<br/>$VAR and $?,<br/>quotes removed"]
+    EXE["4 · Executor<br/>heredoc, pipe, fork,<br/>dup2, execve"]
+
+    IN --> LEX
+    LEX --> PAR
+    PAR --> EXP
+    EXP --> EXE
+    EXE -->|"waitpid, $?, next prompt"| IN
+
+    class EXP accent

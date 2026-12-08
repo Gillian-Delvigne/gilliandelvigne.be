@@ -1,12 +1,12 @@
 {
 	"Meta": {
-		"title": "Gillian Delvigne · Développeur full-stack",
-		"description": "Ingénieur pédagogique devenu développeur full-stack en Belgique. React, TypeScript, Node, PostgreSQL. Des applications comprises par ceux qui s'en servent."
+		"title": "Gillian Delvigne · Ingénieur pédagogique et développeur full-stack",
+		"description": "Ingénieur pédagogique et développeur full-stack en Belgique. React, TypeScript, Node, PostgreSQL. Des applications comprises par ceux qui s'en servent."
 	},
 	"Nav": {
 		"home": {
 			"label": "Accueil",
-			"dek": "Ingénieur pédagogique et développeur full-stack : {careerYears, plural, one {# an} other {# ans}} d'expérience, dont plus de 10 à concevoir des formations, des simulations et des serious games, et {devYears} dans le développement."
+			"dek": "Ingénieur pédagogique et développeur full-stack : {careerYears, plural, one {# an} other {# ans}} d'expérience, dont {pedagoYears} à concevoir des formations, des simulations et des serious games, et {devYears} dans le développement."
 		},
 		"about": {
 			"label": "À propos",
@@ -42,8 +42,8 @@
 		},
 		"featured": {
 			"kicker": "Projets choisis",
-			"title": "De la simulation pédagogique à l'ERP",
-			"body": "D'une simulation où je n'avais qu'un doigt dans la programmation à des modules Odoo où j'y suis jusqu'au cou.",
+			"title": "De la simulation pédagogique à la plateforme en production",
+			"body": "D'une simulation où je n'avais qu'un doigt dans la programmation à une plateforme e-commerce où j'y suis jusqu'au cou.",
 			"all": "Voir les {count} projets"
 		},
 		"pedagogy": {
@@ -127,7 +127,9 @@
 			"link": "Lien",
 			"repository": "Dépôt",
 			"stack": "Stack",
-			"newTab": "(s'ouvre dans un nouvel onglet)"
+			"newTab": "(s'ouvre dans un nouvel onglet)",
+			"demo": "Démo",
+			"tryApp": "essayer l'application"
 		},
 		"categories": {
 			"web": "Web",
@@ -151,18 +153,20 @@
 		}
 	},
 	"Media": {
-		"demo": "Démo",
 		"gallery": "Galerie",
-		"demoTitle": "{project} <dot></dot> Démo",
 		"galleryTitle": "{project} <dot></dot> Galerie",
-		"fullTitle": "{project} <dot></dot> Image {current} / {total} <dot></dot> Plein écran",
+		"fullTitle": "{project} <dot></dot> Média {current} / {total} <dot></dot> Plein écran",
 		"close": "Fermer",
-		"previous": "Image précédente",
-		"next": "Image suivante",
+		"previous": "Média précédent",
+		"next": "Média suivant",
 		"counter": "{current} / {total}",
-		"counterLabel": "Image {current} sur {total}",
+		"counterLabel": "Média {current} sur {total}",
 		"expand": "Agrandir l'image",
-		"expandedClose": "Fermer la vue agrandie"
+		"expandedClose": "Fermer la vue agrandie",
+		"open": "Ouvrir la galerie ({total} médias)",
+		"openItem": "Ouvrir : {caption}",
+		"more": "et {count} médias de plus",
+		"video": "Vidéo"
 	},
 	"Difficulty": {
 		"axis": "Critère",
@@ -250,87 +254,97 @@
 			"stages": {
 				"education": {
 					"name": "Langues et lettres",
+					"role": "Études universitaires",
 					"description": "Des études de lettres ; le code, déjà, en autodidacte depuis mes 15 ans."
 				},
 				"editorial": {
 					"name": "UNamur et édition",
-					"description": "Conseiller pédagogique à l'UNamur, puis assistant d'édition, en littérature et en droit."
+					"role": "Assistant et collaborateur didactique, puis assistant d'édition",
+					"description": "Assistant et collaborateur didactique en linguistique à l'UNamur, puis assistant d'édition, en littérature et en droit."
 				},
 				"van-in": {
 					"name": "Van In/De Boeck",
-					"description": "Assistant d'édition ICT : des manuels papier au numérique (plateformes et livres interactifs)."
+					"role": "Assistant d'édition ICT",
+					"description": "Assistant d'édition ICT : plateformes et livres interactifs."
+				},
+				"mediasset": {
+					"name": "Mediasset",
+					"role": "Fondateur, édition numérique et digital learning",
+					"description": "Fondateur : exercices numériques et remédiation pour l'édition scolaire."
 				},
 				"red-cross": {
 					"name": "Croix-Rouge",
+					"role": "Digital Learning Manager",
 					"description": "Digital Learning Manager : dispositifs de formation, transition numérique, premiers outils codés en interne."
 				},
 				"ulb-cpfb": {
 					"name": "ULB et CPFB",
+					"role": "Conseiller techno-pédagogique",
 					"description": "Ingénierie pédagogique : dispositifs de formation, simulations et plateformes."
 				},
 				"freelance": {
 					"name": "Freelance",
+					"role": "Développeur web",
 					"description": "Des sites sur mesure pour des clients, de l'identité visuelle à la mise en ligne."
 				},
 				"42-belgium": {
 					"name": "42 Belgium",
+					"role": "Étudiant",
 					"description": "École internationale de programmation."
 				},
 				"elausys": {
 					"name": "Elausys",
+					"role": "Développeur full-stack",
 					"description": "Refonte de l'architecture numérique d'une PME de domotique."
 				},
 				"technobel": {
 					"name": "Technobel",
+					"role": "Formation intensive Développeur Odoo",
 					"description": "Développeur Odoo : Python, PostgreSQL, modules métier."
 				}
 			},
 			"turns": {
-				"heading": "Trois périodes",
+				"heading": "Trois périodes professionnelles",
 				"code": {
-					"title": "Le code entre dans le métier",
-					"body": "Manuels numériques, plateformes d'apprentissage, premiers projets codés en autodidacte."
+					"title": "Le code s'invite dans le métier",
+					"story": "En 2013, chez Van In/De Boeck, les manuels passent du papier au numérique, et le développement entre dans mes fonctions. En 2017, à la Croix-Rouge, je conçois des formations numériques pour des publics variés (salariés, volontaires, grand public) : l'e-learning de Premiers secours en route, conçu avec les référents métier puis implémenté, a formé environ 90 000 candidats au permis de 2018 à 2026. Quand un outil manque, je le crée (comme une application pour gérer les inscriptions aux formations) ; quand il me dépasse, je le pilote du cahier des charges au déploiement : à son lancement en 2019, l'application Premiers Secours a passé les 25 000 utilisateurs. En 2020, je deviens ingénieur pédagogique indépendant, et j'obtiens un certificat interuniversitaire en ingénierie de formation."
 				},
 				"both": {
 					"title": "Deux voies en parallèle",
-					"body": "Je réalise des sites en freelance à côté de mon expertise en techno-pédagogie."
+					"story": "Conseiller techno-pédagogique au CPFB dès 2020, puis à l'ULB en 2021, je conçois l'officine pédagogique virtuelle de la faculté de pharmacie, j'administre Moodle et Azure, et j'accompagne les formateurs dans leur passage au numérique. En 2021 aussi, en freelance, je livre mes premiers développements sur mesure. Dans les deux cas, je pars des utilisateurs : des étudiants en pharmacie, un menuisier, un organisme de formation."
 				},
 				"fulltime": {
 					"title": "La programmation à temps plein",
-					"body": "Deux formations et des projets livrés : la pratique s'approfondit."
+					"story": "En 2023, je fais du code mon métier : las d'externaliser des développements complexes, coûteux et toujours un peu à côté du besoin, je me forme à 42 Belgium pour les fondations, je passe à la production chez Elausys en 2025, puis à Odoo chez Technobel en 2026. L'IA écrit désormais une part du code ; il reste à décider quoi construire, et à en répondre une fois en ligne. C'est à cela que la pédagogie m'a préparé : comprendre l'usage avant de concevoir."
 				}
 			},
 			"hints": {
-				"turns": {
+				"figure": {
 					"mouse": {
-						"preview": "survoler : aperçu",
-						"pin": "cliquer : épingler"
+						"read": "Survolez un point pour lire le projet, cliquez pour l'ouvrir.",
+						"choose": "Survolez ① ② ③ pour voir une période, cliquez pour lire son récit."
 					},
 					"touch": {
-						"pin": "toucher : épingler"
+						"open": "Touchez un point pour ouvrir le projet.",
+						"choose": "Touchez ① ② ③ pour lire le récit d'une période."
 					},
-					"keyboard": {
-						"browse": "<kbd>Tab</kbd> : parcourir",
-						"pin": "<kbd>Entrée</kbd> : épingler"
-					}
-				},
-				"points": {
-					"mouse": {
-						"preview": "survoler un point : aperçu",
-						"open": "cliquer : ouvrir le projet"
-					},
-					"touch": {
-						"open": "toucher un point : ouvrir le projet"
-					}
+					"keyboard": "<kbd>←</kbd> <kbd>→</kbd> pour changer de période."
 				}
 			},
 			"list": {
 				"heading": "Mon parcours, étape par étape",
-				"today": "Aujourd'hui",
-				"ask": "Un besoin ? Une mission ?",
-				"contact": "Me contacter"
+				"today": "Aujourd'hui"
 			},
 			"point": "{year} <dot></dot> difficulté {score} / {max}"
+		},
+		"card": {
+			"role": "Ingénierie pédagogique et logicielle",
+			"body": "Hors écran, je suis le fier papa de deux enfants, un éternel apprenant, un cuisinier enthousiaste et un sportif par nécessité. J'écris aussi à mes heures perdues (des études de lettres ne se quittent pas tout à fait).",
+			"shift": "À l'écran, le techno-pédagogue rédige les spécifications, le développeur écrit (de moins en moins) le code, et mon CV raconte le reste.",
+			"ask": "Un besoin ? Une mission ? Je réponds sous deux jours ouvrables, avec une première piste.",
+			"contact": "Me contacter",
+			"alt": "Gillian Delvigne sourit, bras croisés, en pull bleu marine, dans un jardin au pied des montagnes.",
+			"cv": "Télécharger mon CV (PDF)"
 		}
 	}
 }

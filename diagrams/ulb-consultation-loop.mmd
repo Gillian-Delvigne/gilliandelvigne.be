@@ -1,0 +1,24 @@
+flowchart TB
+    accTitle: A consultation in the virtual pharmacy
+    accDescr: The patient arrives at the counter and states the request. From then on the student is free. They can answer the patient, choosing among several replies each time; pick up the phone to call a colleague, the GP or a specialist; or open the pharmacy software, with the patient file, the knowledge base of sources sorted by theme, and a real web search. A relevant action earns points on a competence; an irrelevant one costs points and triggers the mentor's feedback. Either way the student comes back to the counter, until the case is handled and the care ends with a final debriefing.
+
+    ARR["The patient arrives<br/>and states the request"]
+    TURN{{"The student's turn<br/>free to choose"}}
+    TALK["Answer the patient<br/>several replies<br/>each time"]
+    LOOK["Pick up the phone<br/>a colleague, the GP,<br/>a specialist"]
+    SOFT["Open the software<br/>patient file, knowledge base,<br/>web search"]
+    SCORE{"Relevant?"}
+    PLUS["+ points<br/>on a competence"]
+    MINUS["− points<br/>mentor's feedback"]
+    END["Care complete<br/>final debriefing"]
+
+    ARR --> TURN
+    TURN --> TALK & LOOK & SOFT
+    TALK & LOOK & SOFT --> SCORE
+    SCORE -->|yes| PLUS
+    SCORE -->|no| MINUS
+    MINUS -.->|back to the counter| TURN
+    PLUS -.-> TURN
+    PLUS -->|case handled| END
+
+    class TURN accent

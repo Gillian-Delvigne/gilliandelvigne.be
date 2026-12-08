@@ -2,11 +2,12 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { getProjects, isLocale } from "@/content";
 import { NAV } from "./site";
 import type { NavKeys, NavItem } from "@/types/navigation";
-import { CAREER_START, DEV_START } from "@/data/timeline";
+import { CAREER_START, DEV_START, PEDAGO_END } from "@/data/timeline";
 import { yearsSince } from "@/lib/yearsSince";
 
 interface Years {
     careerYears: number;
+    pedagoYears: number;
     devYears: number;
 }
 
@@ -37,6 +38,7 @@ function countYears(): Years {
     const devYears = yearsSince(DEV_START, now);
     return {
         careerYears: careerYears,
+        pedagoYears: yearsSince(CAREER_START, PEDAGO_END),
         devYears: devYears,
     };
 }
@@ -46,9 +48,10 @@ async function getDek(t: MessagesFunction, key: NavKeys): Promise<string> {
         case "portfolio":
             return t("portfolio.dek", { count: await countProjects() });
         case "home":
-            const { careerYears, devYears } = countYears();
+            const { careerYears, pedagoYears, devYears } = countYears();
             return t("home.dek", {
                 careerYears: careerYears,
+                pedagoYears: pedagoYears,
                 devYears: devYears,
             });
         default:

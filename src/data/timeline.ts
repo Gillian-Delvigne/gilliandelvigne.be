@@ -1,13 +1,14 @@
 import type { Field } from "@/content/fields";
 
-export const CAREER_START = new Date("2011-06-30");
+export const CAREER_START = new Date("2011-09-01");
 export const DEV_START = new Date("2021-05-30");
-export const PEDAGO_END = new Date("2023-07-01");
+export const PEDAGO_END = new Date("2023-09-01");
 
 export type Step =
     | "education"
     | "editorial"
     | "van-in"
+    | "mediasset"
     | "red-cross"
     | "ulb-cpfb"
     | "freelance"
@@ -46,21 +47,26 @@ export const STAGES: Record<Step, Stage> = {
     editorial: {
         field: "pedagogy",
         start: CAREER_START,
-        end: new Date("2014-01-01"),
+        end: new Date("2013-07-01"),
     },
     "van-in": {
         field: "pedagogy",
-        start: new Date("2014-01-01"),
-        end: new Date("2017-01-01"),
+        start: new Date("2013-07-01"),
+        end: new Date("2016-01-31"),
+    },
+    mediasset: {
+        field: "pedagogy",
+        start: new Date("2016-02-01"),
+        end: new Date("2017-09-01"),
     },
     "red-cross": {
         field: "pedagogy",
-        start: new Date("2017-01-01"),
-        end: new Date("2021-01-01"),
+        start: new Date("2017-09-01"),
+        end: new Date("2020-05-31"),
     },
     "ulb-cpfb": {
         field: "pedagogy",
-        start: new Date("2021-01-01"),
+        start: new Date("2020-07-01"),
         end: PEDAGO_END,
     },
     freelance: {
@@ -70,18 +76,18 @@ export const STAGES: Record<Step, Stage> = {
     },
     "42-belgium": {
         field: "development",
-        start: new Date("2023-09-01"),
+        start: new Date("2023-10-09"),
         end: null,
         training: true,
     },
     elausys: {
         field: "development",
-        start: new Date("2025-07-01"),
-        end: new Date("2026-02-01"),
+        start: new Date("2025-10-01"),
+        end: new Date("2026-03-31"),
     },
     technobel: {
         field: "development",
-        start: new Date("2026-01-01"),
+        start: new Date("2026-05-01"),
         end: new Date("2026-10-31"),
         training: true,
     },
@@ -94,8 +100,8 @@ export const TURNS: Turn[] = [
         name: "code",
         fields: ["pedagogy"],
         start: STAGES["van-in"].start,
-        end: STAGES["red-cross"].end,
-        stages: ["van-in", "red-cross"],
+        end: DEV_START,
+        stages: ["van-in", "mediasset", "red-cross"],
     },
     {
         name: "both",
