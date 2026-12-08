@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { redirect } from "@/i18n/navigation";
+import { permanentRedirect } from "@/i18n/navigation";
 import {
     LOCALES,
     isLocale,
@@ -32,7 +32,7 @@ export default async function Page({
     if (!project) {
         const targetSlug = findSlugInLocale(slug, lang);
         if (!targetSlug) return notFound();
-        return redirect({
+        return permanentRedirect({
             href: {
                 pathname: "/portfolio/[slug]",
                 params: { slug: targetSlug },
