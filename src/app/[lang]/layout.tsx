@@ -4,8 +4,7 @@ import { lang } from "next/root-params";
 import { Inter, IBM_Plex_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import "../globals.css";
-import { LOCALES } from "@/content";
-import { DEFAULT_LOCALE, isLocale, ogLocale } from "@/content/locales";
+import { LOCALES, DEFAULT_LOCALE, isLocale, ogLocales } from "@/content";
 import { getNavItems } from "@/data/nav";
 import { SITE } from "@/data/site";
 import SiteNav from "@/components/layout/SiteNav";
@@ -46,7 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
         description: t("description"),
         openGraph: {
             siteName: SITE.name,
-            locale: ogLocale[locale],
+            locale: ogLocales[locale],
         },
     };
 }
