@@ -15,7 +15,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import PageHeading from "@/components/layout/PageHeading";
 import { Dot } from "@/components/ui/Dot";
-import { redirect } from "@/i18n/navigation";
+import { permanentRedirect } from "@/i18n/navigation";
 import Mdx from "@/components/ui/Mdx";
 import Prose from "@/components/ui/Prose";
 
@@ -76,7 +76,7 @@ export default async function BlogPost({
         const result = findCatAndSlugByLocale(slug, category, lang);
         if (!result) return notFound();
         const { twinSlug, twinCat } = result;
-        return redirect({
+        return permanentRedirect({
             href: {
                 pathname: "/blog/[category]/[slug]",
                 params: { slug: twinSlug, category: twinCat },
