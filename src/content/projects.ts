@@ -46,7 +46,7 @@ export const getProjectTranslation = (
     target: Locale,
 ): Project | undefined => {
     return findTranslation(
-        projects.filter((project) => project.draft === false),
+        projects.filter((p) => p.draft === false),
         project,
         target,
     );

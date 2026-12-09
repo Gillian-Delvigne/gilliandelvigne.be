@@ -72,7 +72,7 @@ export const getPostTranslation = (
     target: Locale,
 ): Post | undefined => {
     return findTranslation(
-        posts.filter((post) => post.draft === false),
+        posts.filter((p) => p.draft === false),
         post,
         target,
     );
