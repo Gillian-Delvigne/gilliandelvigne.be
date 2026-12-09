@@ -71,7 +71,11 @@ export const getPostTranslation = (
     post: Post,
     target: Locale,
 ): Post | undefined => {
-    return findTranslation(posts, post, target);
+    return findTranslation(
+        posts.filter((post) => post.draft === false),
+        post,
+        target,
+    );
 };
 
 export const findCatAndSlugByLocale = (
