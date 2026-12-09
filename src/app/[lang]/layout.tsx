@@ -1,10 +1,10 @@
 import type { Viewport, Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { lang } from "next/root-params";
 import { Inter, IBM_Plex_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import "../globals.css";
-import { LOCALES, DEFAULT_LOCALE, isLocale, ogLocales } from "@/content";
+import { getPageLocale } from "@/lib/getPageLocale";
+import { LOCALES, ogLocales } from "@/content";
 import { getNavItems } from "@/data/nav";
 import { SITE } from "@/data/site";
 import SiteNav from "@/components/layout/SiteNav";
@@ -33,8 +33,7 @@ export const generateStaticParams = () => {
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("Meta");
-    const language = await lang();
-    const locale = isLocale(language) ? language : DEFAULT_LOCALE;
+    const locale = await getPageLocale();
 
     return {
         metadataBase: SITE.url,
@@ -54,11 +53,11 @@ export const dynamicParams = false;
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     const navItems = await getNavItems();
-    const language = await lang();
+    const locale = await getPageLocale();
 
     return (
         <html
-            lang={language}
+            lang={locale}
             className={`${inter.variable} ${ibmPlexMono.variable} min-h-screen antialiased scrollbar-gutter-stable`}
         >
             <body className="flex flex-col min-h-screen">

@@ -2,7 +2,7 @@ import { DEFAULT_LOCALE, isLocale, type Locale } from "@/content/";
 import { getPathname } from "@/i18n/navigation";
 
 type Languages = Partial<Record<Locale | "x-default", string>>;
-type Href = Parameters<typeof getPathname>[0]["href"];
+export type Href = Parameters<typeof getPathname>[0]["href"];
 type Hrefs = Partial<Record<Locale, Href>>;
 interface Alternates {
     canonical: string;

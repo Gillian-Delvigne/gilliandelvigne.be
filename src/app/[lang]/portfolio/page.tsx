@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
+import { alternatesOf } from "@/lib/alternatesOf";
+import { getPageLocale } from "@/lib/getPageLocale";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { getProjects, isLocale } from "@/content";
-import { getNavItem } from "@/data/nav";
+import { getNavItem, countProjects } from "@/data/nav";
 import getCrumbs from "@/data/crumbs";
 import PageFrame from "@/components/layout/PageFrame";
 import ProjectCard from "@/components/ui/ProjectCard";
@@ -13,6 +16,20 @@ import { FIELD_OF } from "@/content/fields";
 import ProjectFilter from "@/components/ui/ProjectFilter";
 import ProjectFilterView from "@/components/ui/ProjectFilterView";
 import type { FieldCard } from "@/types/portfolio";
+
+export async function generateMetadata(): Promise<Metadata> {
+    const locale = await getPageLocale();
+    const t = await getTranslations("Nav");
+
+    return {
+        title: t("portfolio.label"),
+        description: t("portfolio.dek", { count: await countProjects() }),
+        alternates: alternatesOf(
+            { fr: "/portfolio", en: "/portfolio" },
+            locale,
+        ),
+    };
+}
 
 export default async function Portfolio({
     params,
