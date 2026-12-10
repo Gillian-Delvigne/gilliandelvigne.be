@@ -49,40 +49,6 @@
 			"body": "D'une simulation où je n'avais qu'un doigt dans la programmation à une plateforme e-commerce où j'y suis jusqu'au cou.",
 			"all": "Voir les {count} projets"
 		},
-		"pedagogy": {
-			"title": "La pédagogie",
-			"items": [
-				{
-					"title": "UNamur, l'édition et Van In/De Boeck",
-					"body": "Dès 2011, conseiller pédagogique et assistant à l'UNamur, puis assistant d'édition (Murmure des soirs, Anthémis en édition juridique). De 2014 à 2017, assistant d'édition ICT chez Van In/De Boeck, entre projets papier et numériques : c'est là que le développement est entré dans mes fonctions, avec des manuels numériques et des plateformes d'apprentissage (LMS) dédiées. En parallèle, en freelance, des contenus numériques pour les Éditions Érasme."
-				},
-				{
-					"title": "Croix-Rouge de Belgique",
-					"body": "Digital Learning Manager jusqu'en 2021 : des dispositifs de formation, dont Premiers secours en route (13 modules, suivis par tout candidat au permis à Bruxelles) et le jeu Save Lives, et une application de premiers secours, pilotée du cahier des charges au déploiement, qui a dépassé 25 000 utilisateurs. J'y ai aussi codé une application Angular de gestion des inscriptions aux formations et contribué au portail d'inscription de Premiers secours en route."
-				},
-				{
-					"title": "ULB et CPFB",
-					"body": "Techno-pédagogue jusqu'en 2023 : à l'ULB, membre du Centre d'appui pédagogique et concepteur de l'officine pédagogique virtuelle de la faculté de pharmacie ; au CPFB, administrateur Moodle et Microsoft Azure, la refonte du site et l'accompagnement des formateurs dans leur transition numérique."
-				}
-			]
-		},
-		"development": {
-			"title": "Le développement",
-			"items": [
-				{
-					"title": "Développeur freelance",
-					"body": "Depuis 2021, des sites web pour des artisans locaux, de la maquette à la mise en ligne."
-				},
-				{
-					"title": "Elausys",
-					"body": "Développeur full-stack en 2025 : refonte complète de l'architecture digitale d'une PME de domotique, avec une API Express en TypeScript, une instance Supabase auto-hébergée et quatre applications React."
-				},
-				{
-					"title": "42 Belgium, Technobel et AWS",
-					"body": "Depuis 2023 à 42 Belgium, C et C++ (un cursus qui équivaut à un bachelier en informatique) : mémoire, processus, rendu 3D, et des projets full-stack. À Technobel, la filière intensive Développeur Odoo, terminée en octobre 2026 (environ 400 heures, 15 places sur tests d'admission) : Python, PostgreSQL, ORM, sécurité applicative. Certification AWS Certified Cloud Practitioner."
-				}
-			]
-		},
 		"offers": {
 			"kicker": "Savoir-faire",
 			"title": "Partir du besoin des utilisateurs",

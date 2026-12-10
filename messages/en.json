@@ -49,40 +49,6 @@
 			"body": "From a simulation where I barely had a finger in the code to an e-commerce platform where I'm in up to my neck.",
 			"all": "See all {count} projects"
 		},
-		"pedagogy": {
-			"title": "Learning design",
-			"items": [
-				{
-					"title": "UNamur, publishing and Van In/De Boeck",
-					"body": "From 2011, teaching advisor and assistant at UNamur, then editorial assistant (Murmure des soirs, Anthémis, a legal publisher). From 2014 to 2017, ICT editorial assistant at Van In/De Boeck, working on both print and digital projects: that is where development became part of my job, with digital textbooks and dedicated learning platforms (LMS). Alongside, digital content for Éditions Érasme as a freelancer."
-				},
-				{
-					"title": "Belgian Red Cross",
-					"body": "Digital Learning Manager until 2021: learning programmes including First aid on the road (13 modules, taken by every driving-licence candidate in Brussels) and the Save Lives game, and a first-aid app, managed from specifications to rollout, that passed 25,000 users. I also coded an Angular application for managing course registrations, and contributed to the First aid on the road registration portal."
-				},
-				{
-					"title": "ULB and CPFB",
-					"body": "Learning technologist until 2023: at ULB, member of the teaching support centre and designer of the Faculty of Pharmacy's virtual teaching pharmacy; at CPFB, Moodle and Microsoft Azure administrator, the website redesign, and helping trainers through their digital transition."
-				}
-			]
-		},
-		"development": {
-			"title": "Development",
-			"items": [
-				{
-					"title": "Freelance developer",
-					"body": "Since 2021, websites for local craftspeople, from wireframe to launch."
-				},
-				{
-					"title": "Elausys",
-					"body": "Full-stack developer in 2025: a complete rebuild of a home-automation SME's digital architecture, with an Express API in TypeScript, a self-hosted Supabase instance and four React applications."
-				},
-				{
-					"title": "42 Belgium, Technobel and AWS",
-					"body": "Since 2023 at 42 Belgium, C and C++ (a curriculum equivalent to a bachelor's in computer science): memory, processes, 3D rendering, and full-stack projects. At Technobel, the intensive Odoo Developer track, completed in October 2026 (about 400 hours, 15 places, by admission test): Python, PostgreSQL, ORM, application security. AWS Certified Cloud Practitioner certification."
-				}
-			]
-		},
 		"offers": {
 			"kicker": "Know-how",
 			"title": "Starting from what users need",
