@@ -6,3 +6,4 @@ export const isLocale = (value: string): value is Locale => {
     return (LOCALES as readonly string[]).includes(value);
 };
 
+export const ogLocales: Record<Locale, string> = { fr: "fr_BE", en: "en_GB" };

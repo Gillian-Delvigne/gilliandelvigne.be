@@ -1,7 +1,7 @@
 {
 	"Meta": {
-		"title": "Gillian Delvigne · Learning engineer and full-stack developer",
-		"description": "Learning engineer and full-stack developer in Belgium. React, TypeScript, Node, PostgreSQL. Applications built to be understood by the people who use them."
+		"title": "Gillian Delvigne · Full-stack developer and learning engineer",
+		"description": "Looking for a developer who understands the business context as well as the code? JavaScript, React, Node.js, TypeScript, PostgreSQL, Python, Odoo · Belgium"
 	},
 	"Nav": {
 		"home": {
@@ -10,7 +10,8 @@
 		},
 		"about": {
 			"label": "About",
-			"dek": "From teaching to development: understanding how tools are used, then designing them."
+			"dek": "From teaching to development: understanding how tools are used, then designing them.",
+			"meta": "From literature to code: the Red Cross, the ULB, then 42 Belgium and Elausys. The path of a learning engineer turned full-stack developer, and his CV."
 		},
 		"portfolio": {
 			"label": "Projects",
@@ -18,11 +19,13 @@
 		},
 		"blog": {
 			"label": "Blog",
-			"dek": "Notions I had to understand to move on, written cleanly enough to serve again."
+			"dek": "Notions I had to understand to move on, written cleanly enough to serve again.",
+			"meta": "Notes from a developer training at 42 Belgium: C, pointers and memory, explained step by step, with the code that works and the code that breaks."
 		},
 		"contact": {
 			"label": "Contact",
-			"dek": "An offer, a question, or simply the wish to talk it over."
+			"dek": "An offer, a question, or simply the wish to talk it over.",
+			"meta": "A project, a job offer, a question? Write to me: I reply within two working days, with a first lead. Full-stack developer based in Belgium."
 		}
 	},
 	"Breadcrumb": {

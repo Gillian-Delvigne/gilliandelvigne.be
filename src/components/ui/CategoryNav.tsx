@@ -24,8 +24,7 @@ export const CategoryNav = async ({ locale, current }: CategoryNavProps) => {
         .map((category) => ({
             category,
             count: getPostsInCategory(locale, category.slug).length,
-        }))
-        .filter(({ count }) => count > 0);
+        }));
     const total = getPosts(locale).length;
 
     return (

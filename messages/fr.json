@@ -1,7 +1,7 @@
 {
 	"Meta": {
-		"title": "Gillian Delvigne · Ingénieur pédagogique et développeur full-stack",
-		"description": "Ingénieur pédagogique et développeur full-stack en Belgique. React, TypeScript, Node, PostgreSQL. Des applications comprises par ceux qui s'en servent."
+		"title": "Gillian Delvigne · Développeur full-stack et ingénieur pédagogique",
+		"description": "En quête d'un développeur qui comprend autant le code que le contexte métier ? JavaScript, React, Node.js, TypeScript, PostgreSQL, Python, Odoo · Belgique"
 	},
 	"Nav": {
 		"home": {
@@ -10,7 +10,8 @@
 		},
 		"about": {
 			"label": "À propos",
-			"dek": "De la pédagogie au développement : comprendre les usages, puis concevoir les outils."
+			"dek": "De la pédagogie au développement : comprendre les usages, puis concevoir les outils.",
+			"meta": "Des lettres au code : la Croix-Rouge, l'ULB, puis 42 Belgium et Elausys. Le parcours d'un ingénieur pédagogique devenu développeur full-stack, et son CV."
 		},
 		"portfolio": {
 			"label": "Projets",
@@ -18,11 +19,13 @@
 		},
 		"blog": {
 			"label": "Blog",
-			"dek": "Des notions comprises pour avancer, écrites assez proprement pour resservir."
+			"dek": "Des notions comprises pour avancer, écrites assez proprement pour resservir.",
+			"meta": "Notes d'un développeur en formation à 42 Belgium : le C, l'algorithmique et les outils, expliqués pas à pas, avec le code qui marche et celui qui casse."
 		},
 		"contact": {
 			"label": "Contact",
-			"dek": "Une proposition, une question, ou simplement l'envie d'en discuter."
+			"dek": "Une proposition, une question, ou simplement l'envie d'en discuter.",
+			"meta": "Une mission, un poste, une question ? Écrivez-moi : je réponds sous deux jours ouvrables, avec une première piste. Développeur full-stack en Belgique."
 		}
 	},
 	"Breadcrumb": {

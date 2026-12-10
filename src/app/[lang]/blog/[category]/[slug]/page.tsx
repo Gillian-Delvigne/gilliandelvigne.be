@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
+import { getPageLocale } from "@/lib/getPageLocale";
 import getCrumbs from "@/data/crumbs";
+import { postHrefs } from "@/data/hrefs";
 import {
     findCatAndSlugByLocale,
     getCategory,
@@ -7,11 +10,12 @@ import {
     getPosts,
 } from "@/content";
 import { isLocale, LOCALES } from "@/content";
+import { alternatesOf } from "@/lib/alternatesOf";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import PageHeading from "@/components/layout/PageHeading";
 import { Dot } from "@/components/ui/Dot";
-import { redirect } from "@/i18n/navigation";
+import { permanentRedirect } from "@/i18n/navigation";
 import Mdx from "@/components/ui/Mdx";
 import Prose from "@/components/ui/Prose";
 
@@ -21,6 +25,24 @@ export const generateStaticParams = () => {
     );
     return LOCALES.flatMap((lang) => posts.map((post) => ({ lang, ...post })));
 };
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ category: string; slug: string }>;
+}): Promise<Metadata> {
+    const locale = await getPageLocale();
+    const { category, slug } = await params;
+    const cat = getCategory(locale, category);
+    const post = cat && getPost(locale, cat.slug, slug);
+    if (!post) return {};
+
+    return {
+        title: post.title,
+        description: post.dek,
+        alternates: alternatesOf(postHrefs(post), locale),
+    };
+}
 
 export default async function BlogPost({
     params,
@@ -34,7 +56,7 @@ export default async function BlogPost({
         const result = findCatAndSlugByLocale(slug, category, lang);
         if (!result) return notFound();
         const { twinSlug, twinCat } = result;
-        return redirect({
+        return permanentRedirect({
             href: {
                 pathname: "/blog/[category]/[slug]",
                 params: { slug: twinSlug, category: twinCat },

@@ -45,7 +45,11 @@ export const getProjectTranslation = (
     project: Project,
     target: Locale,
 ): Project | undefined => {
-    return findTranslation(projects, project, target);
+    return findTranslation(
+        projects.filter((p) => p.draft === false),
+        project,
+        target,
+    );
 };
 
 export const findSlugInLocale = (

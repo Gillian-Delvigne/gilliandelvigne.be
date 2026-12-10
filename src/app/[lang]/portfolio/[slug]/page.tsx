@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
+import { getPageLocale } from "@/lib/getPageLocale";
+import { alternatesOf } from "@/lib/alternatesOf";
 import { notFound } from "next/navigation";
-import { redirect } from "@/i18n/navigation";
+import { permanentRedirect } from "@/i18n/navigation";
 import {
     LOCALES,
     isLocale,
@@ -15,11 +18,29 @@ import Prose from "@/components/ui/Prose";
 import ProjectNext from "@/components/layout/ProjectNext";
 import { ProjectRail } from "@/components/ui/ProjectRail";
 import { ProjectGallery } from "@/components/ui/ProjectGallery";
+import { projectHrefs } from "@/data/hrefs";
 
 export async function generateStaticParams() {
     return LOCALES.flatMap((lang) =>
         getAllProjectSlugs().map((slug) => ({ lang, slug })),
     );
+}
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+    const locale = await getPageLocale();
+    const { slug } = await params;
+    const project = getProject(locale, slug);
+    if (!project) return {};
+
+    return {
+        title: project.title,
+        description: project.dek,
+        alternates: alternatesOf(projectHrefs(project), locale),
+    };
 }
 
 export default async function Page({
@@ -32,7 +53,7 @@ export default async function Page({
     if (!project) {
         const targetSlug = findSlugInLocale(slug, lang);
         if (!targetSlug) return notFound();
-        return redirect({
+        return permanentRedirect({
             href: {
                 pathname: "/portfolio/[slug]",
                 params: { slug: targetSlug },

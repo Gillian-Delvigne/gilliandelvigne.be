@@ -27,7 +27,7 @@ export async function getNavItem(key: NavKeys): Promise<NavItem> {
     };
 }
 
-async function countProjects(): Promise<number> {
+export async function countProjects(): Promise<number> {
     const locale = await getLocale();
     if (!isLocale(locale)) throw new Error(`Unknown locale : ${locale}`);
     return getProjects(locale).length;
