@@ -273,7 +273,7 @@
 				"mediasset": {
 					"name": "Mediasset",
 					"role": "Fondateur, édition numérique et digital learning",
-					"description": "Fondateur : exercices numériques et remédiation pour l'édition scolaire."
+					"description": "Agence de digital learning : création de supports numériques."
 				},
 				"red-cross": {
 					"name": "Croix-Rouge",
@@ -314,7 +314,7 @@
 				},
 				"both": {
 					"title": "Deux voies en parallèle",
-					"story": "Conseiller techno-pédagogique au CPFB dès 2020, puis à l'ULB en 2021, je conçois l'officine pédagogique virtuelle de la faculté de pharmacie, j'administre Moodle et Azure, et j'accompagne les formateurs dans leur passage au numérique. En 2021 aussi, en freelance, je livre mes premiers développements sur mesure. Dans les deux cas, je pars des utilisateurs : des étudiants en pharmacie, un menuisier, un organisme de formation."
+					"story": "Conseiller techno-pédagogique au CPFB dès 2020, puis à l'ULB en 2021, je conçois l'officine pédagogique virtuelle de la faculté de pharmacie, j'administre Moodle et Azure, et j'accompagne formateurs et professeurs dans leur passage au numérique. En 2021 aussi, en freelance, je livre mes premiers développements sur mesure. Dans les deux cas, je pars des utilisateurs : des étudiants en pharmacie, un menuisier, un organisme de formation."
 				},
 				"fulltime": {
 					"title": "La programmation à temps plein",
