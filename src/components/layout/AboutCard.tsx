@@ -12,6 +12,7 @@ const PORTRAIT_QUALITY = 90;
 
 export const AboutCard = async ({ lang }: { lang: Locale }) => {
     const t = await getTranslations("About.card");
+    const tCta = await getTranslations("Cta");
 
     return (
         <section aria-labelledby="card-heading" className="about-card">
@@ -40,7 +41,7 @@ export const AboutCard = async ({ lang }: { lang: Locale }) => {
                     {t("shift")}
                 </p>
                 <p className="mt-5 text-sm leading-body text-dim">
-                    {t("ask")}
+                    {tCta("ask")}
                 </p>
             </div>
             <div className="about-card-action flex flex-wrap gap-3">
@@ -49,7 +50,7 @@ export const AboutCard = async ({ lang }: { lang: Locale }) => {
                     variant="primary"
                     className="max-sm:w-full max-sm:justify-center"
                 >
-                    {t("contact")}
+                    {tCta("contact")}
                     <IconArrowRight className="size-icon-xs" />
                 </Button>
                 <Button

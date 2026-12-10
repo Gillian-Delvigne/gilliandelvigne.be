@@ -82,6 +82,29 @@
 					"body": "Since 2023 at 42 Belgium, C and C++ (a curriculum equivalent to a bachelor's in computer science): memory, processes, 3D rendering, and full-stack projects. At Technobel, the intensive Odoo Developer track, completed in October 2026 (about 400 hours, 15 places, by admission test): Python, PostgreSQL, ORM, application security. AWS Certified Cloud Practitioner certification."
 				}
 			]
+		},
+		"offers": {
+			"kicker": "Know-how",
+			"title": "Four ways to meet a need",
+			"dek": "{pedagoYears} years of designing training programmes taught me to start from the people who will use them. I develop the same way.",
+			"items": {
+				"site": {
+					"title": "A website",
+					"body": "For a craftsman, a small business or an institution: from visual identity to launch."
+				},
+				"app": {
+					"title": "A custom application",
+					"body": "When off-the-shelf tools don't fit the trade: database, server, interfaces and launch."
+				},
+				"training": {
+					"title": "A training programme",
+					"body": "To train real audiences: online courses, an app, branching simulations or serious games."
+				},
+				"odoo": {
+					"title": "Odoo modules",
+					"body": "To fit Odoo (the company's management software) to the way it really works."
+				}
+			}
 		}
 	},
 	"Footer": {
@@ -344,10 +367,12 @@
 			"role": "Learning and software engineering",
 			"body": "Off screen, I'm the proud dad of two children, a lifelong learner, an enthusiastic cook and an athlete out of necessity. I also write in my spare time (you never quite leave literature studies behind).",
 			"shift": "On screen, the learning technologist drafts the specifications, the developer writes (less and less of) the code, and my CV tells the rest.",
-			"ask": "A need? A project? I reply within two working days, with first ideas.",
-			"contact": "Get in touch",
 			"alt": "Gillian Delvigne smiling, arms crossed, in a navy jumper, in a garden below the mountains.",
 			"cv": "Download my CV (PDF)"
 		}
+	},
+	"Cta": {
+		"ask": "A need? A project? I reply within two working days, with first ideas.",
+		"contact": "Get in touch"
 	}
 }

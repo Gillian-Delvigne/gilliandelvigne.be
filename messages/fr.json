@@ -82,6 +82,29 @@
 					"body": "Depuis 2023 à 42 Belgium, C et C++ (un cursus qui équivaut à un bachelier en informatique) : mémoire, processus, rendu 3D, et des projets full-stack. À Technobel, la filière intensive Développeur Odoo, terminée en octobre 2026 (environ 400 heures, 15 places sur tests d'admission) : Python, PostgreSQL, ORM, sécurité applicative. Certification AWS Certified Cloud Practitioner."
 				}
 			]
+		},
+		"offers": {
+			"kicker": "Savoir-faire",
+			"title": "Quatre façons de répondre à un besoin",
+			"dek": "{pedagoYears} ans à concevoir des dispositifs de formation m'ont appris à partir de ceux qui s'en serviront. Je développe de la même façon.",
+			"items": {
+				"site": {
+					"title": "Un site",
+					"body": "Pour un artisan, une PME ou une institution : de l'identité visuelle à la mise en ligne."
+				},
+				"app": {
+					"title": "Une application sur mesure",
+					"body": "Quand les outils du marché ne collent pas au métier : base de données, serveur, interfaces et mise en ligne."
+				},
+				"training": {
+					"title": "Un dispositif de formation",
+					"body": "Pour former des publics réels : parcours en ligne, application, simulation à embranchements ou jeu sérieux."
+				},
+				"odoo": {
+					"title": "Des modules Odoo",
+					"body": "Pour adapter Odoo (le logiciel de gestion de l'entreprise) à la façon dont elle travaille vraiment."
+				}
+			}
 		}
 	},
 	"Footer": {
@@ -344,10 +367,12 @@
 			"role": "Ingénierie pédagogique et logicielle",
 			"body": "Hors écran, je suis le fier papa de deux enfants, un éternel apprenant, un cuisinier enthousiaste et un sportif par nécessité. J'écris aussi à mes heures perdues (des études de lettres ne se quittent pas tout à fait).",
 			"shift": "À l'écran, le techno-pédagogue rédige les spécifications, le développeur écrit (de moins en moins) le code, et mon CV raconte le reste.",
-			"ask": "Un besoin ? Une mission ? Je réponds sous deux jours ouvrables, avec une première piste.",
-			"contact": "Me contacter",
 			"alt": "Gillian Delvigne sourit, bras croisés, en pull bleu marine, dans un jardin au pied des montagnes.",
 			"cv": "Télécharger mon CV (PDF)"
 		}
+	},
+	"Cta": {
+		"ask": "Un besoin ? Une mission ? Je réponds sous deux jours ouvrables, avec une première piste.",
+		"contact": "Me contacter"
 	}
 }
