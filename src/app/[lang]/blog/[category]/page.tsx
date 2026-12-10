@@ -6,13 +6,12 @@ import {
     LOCALES,
     getCategories,
     getCategory,
-    getCategoryTranslation,
     getPostsInCategory,
     isLocale,
-    type Locale,
 } from "@/content";
-import { alternatesOf, type Href } from "@/lib/alternatesOf";
+import { alternatesOf } from "@/lib/alternatesOf";
 import getCrumbs from "@/data/crumbs";
+import { categoryHrefs } from "@/data/hrefs";
 import PageFrame from "@/components/layout/PageFrame";
 import Mdx from "@/components/ui/Mdx";
 import Prose from "@/components/ui/Prose";
@@ -34,29 +33,10 @@ export async function generateMetadata({
     const cat = getCategory(locale, category);
     if (!cat) return {};
 
-    const hrefs = Object.fromEntries(
-        LOCALES.flatMap((loc): [Locale, Href][] => {
-            const item = getCategoryTranslation(cat, loc);
-            return item
-                ? [
-                      [
-                          loc,
-                          {
-                              pathname: "/blog/[category]",
-                              params: {
-                                  category: item.slug,
-                              },
-                          },
-                      ],
-                  ]
-                : [];
-        }),
-    );
-
     return {
         title: cat.title,
         description: cat.dek,
-        alternates: alternatesOf(hrefs, locale),
+        alternates: alternatesOf(categoryHrefs(cat), locale),
     };
 }
 

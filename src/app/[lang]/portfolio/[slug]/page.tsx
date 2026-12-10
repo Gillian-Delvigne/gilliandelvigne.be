@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getPageLocale } from "@/lib/getPageLocale";
-import { alternatesOf, type Href} from "@/lib/alternatesOf";
+import { alternatesOf } from "@/lib/alternatesOf";
 import { notFound } from "next/navigation";
 import { permanentRedirect } from "@/i18n/navigation";
 import {
@@ -9,8 +9,6 @@ import {
     getProject,
     findSlugInLocale,
     getAllProjectSlugs,
-    getProjectTranslation,
-	type Locale
 } from "@/content";
 import getCrumbs from "@/data/crumbs";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
@@ -20,6 +18,7 @@ import Prose from "@/components/ui/Prose";
 import ProjectNext from "@/components/layout/ProjectNext";
 import { ProjectRail } from "@/components/ui/ProjectRail";
 import { ProjectGallery } from "@/components/ui/ProjectGallery";
+import { projectHrefs } from "@/data/hrefs";
 
 export async function generateStaticParams() {
     return LOCALES.flatMap((lang) =>
@@ -37,29 +36,10 @@ export async function generateMetadata({
     const project = getProject(locale, slug);
     if (!project) return {};
 
-    const hrefs = Object.fromEntries(
-        LOCALES.flatMap((loc): [Locale, Href][] => {
-            const other = getProjectTranslation(project, loc);
-            return other
-                ? [
-                      [
-                          loc,
-                          {
-                              pathname: "/portfolio/[slug]",
-                              params: {
-                                  slug: other.slug,
-                              },
-                          },
-                      ],
-                  ]
-                : [];
-        }),
-    );
-
     return {
         title: project.title,
         description: project.dek,
-        alternates: alternatesOf(hrefs, locale),
+        alternates: alternatesOf(projectHrefs(project), locale),
     };
 }
 

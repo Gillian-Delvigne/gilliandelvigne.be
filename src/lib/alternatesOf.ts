@@ -1,9 +1,8 @@
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/content/";
 import { getPathname } from "@/i18n/navigation";
+import type { Hrefs } from "@/types/navigation";
 
 type Languages = Partial<Record<Locale | "x-default", string>>;
-export type Href = Parameters<typeof getPathname>[0]["href"];
-type Hrefs = Partial<Record<Locale, Href>>;
 interface Alternates {
     canonical: string;
     languages: Languages;
