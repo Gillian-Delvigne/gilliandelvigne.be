@@ -88,5 +88,3 @@ export const PERIOD_CN = {
 };
 export const CHIP_CN =
     "inline-flex min-h-9 items-center gap-1.5 rounded-md border border-(--line) px-3 py-1.5 font-medium text-sm text-ink transition-colors duration-(--dur-micro) hover:border-(--brand-border) focus-visible:outline-2 focus-visible:outline-brand pointer-coarse:min-h-(--size-target)";
-export const CONTACT_CN =
-    "inline-flex items-center gap-1.5 text-brand underline decoration-(--brand-border) underline-offset-3 focus-visible:outline-2 focus-visible:outline-brand pointer-coarse:min-h-(--size-target)";
