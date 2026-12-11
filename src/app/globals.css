@@ -632,7 +632,7 @@ body {
     transition: color var(--dur-micro) var(--ease-out);
 }
 
-.message-status [data-kind="sealing"] {
+.message-status [data-kind="pending"] {
     color: var(--color-ink-muted);
 }
 

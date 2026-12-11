@@ -86,7 +86,7 @@ export default function ContactForm({
             </form>
 
             <p role="status" className="message-status">
-                {isPending && <span data-kind="sealing">{t("sealing")}</span>}
+                {isPending && <span data-kind="pending">{t("pending")}</span>}
                 {state.status === "success" && (
                     <span data-kind="sent">{t("success-msg")}</span>
                 )}

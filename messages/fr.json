@@ -88,12 +88,10 @@
 				"label": "Email"
 			},
 			"f-message": {
-				"label": "Votre message"
+				"label": "Votre message",
+				"hint": "Pour un projet, quelques mots sur le contexte et l'échéance m'aident à vous répondre précisément."
 			},
-			"header-title": "Message",
-			"header-line": "gilliandelvigne.be",
 			"btn-action": "Envoyer",
-			"btn-action-pending": "Envoi…",
 			"errors": {
 				"name-required": "Il me manque votre nom.",
 				"name-too-long": "Ce nom est trop long : {max} caractères au maximum.",
@@ -102,9 +100,9 @@
 				"message-required": "Écrivez-moi quelques mots.",
 				"message-too-long": "Ce message dépasse {max} caractères. Allez à l'essentiel, on en reparlera."
 			},
-			"sealing": "Envoi en cours…",
+			"pending": "Envoi en cours…",
 			"success-msg": "Message envoyé, merci. Je vous réponds personnellement.",
-			"error-msg": "L'envoi a échoué, et ce n'est pas votre faute. Réessayez dans un instant."
+			"error-msg": "L'envoi a échoué, et ce n'est pas votre faute. Réessayez dans un instant, ou écrivez-moi directement à {email}."
 		}
 	},
 	"Empty": {

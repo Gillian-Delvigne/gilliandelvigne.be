@@ -9,7 +9,6 @@ import type { NavEntry } from "@/types/navigation";
 export const SITE = {
     name: "Gillian Delvigne",
     author: "Gillian Delvigne",
-    email: "gillian.delvigne@gmail.com",
     github: "https://github.com/Gillian-Delvigne",
     linkedin: "https://linkedin.com/in/gilliandelvigne",
     url: process.env.NEXT_PUBLIC_WEBSITE_URL ?? "http://localhost:3000",
