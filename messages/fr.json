@@ -25,7 +25,7 @@
 		"contact": {
 			"label": "Contact",
 			"dek": "Une proposition, une question, ou simplement l'envie d'en discuter.",
-			"meta": "Une mission, un poste, une question ? Écrivez-moi : je réponds sous deux jours ouvrables, avec une première piste. Développeur full-stack en Belgique."
+			"meta": "Un projet à démarrer, un poste à pourvoir, une question ? Écrivez-moi. Développeur full-stack en Belgique."
 		}
 	},
 	"Breadcrumb": {
@@ -103,7 +103,7 @@
 				"message-too-long": "Ce message dépasse {max} caractères. Allez à l'essentiel, on en reparlera."
 			},
 			"sealing": "Envoi en cours…",
-			"success-msg": "Message envoyé. Je réponds sous deux jours ouvrables.",
+			"success-msg": "Message envoyé, merci. Je vous réponds personnellement.",
 			"error-msg": "L'envoi a échoué, et ce n'est pas votre faute. Réessayez dans un instant."
 		}
 	},
@@ -338,7 +338,7 @@
 		}
 	},
 	"Cta": {
-		"ask": "Un besoin ? Une mission ? Je réponds sous deux jours ouvrables, avec une première piste.",
+		"ask": "Un projet à démarrer, ou un poste à pourvoir ? Parlons-en.",
 		"contact": "Me contacter"
 	}
 }

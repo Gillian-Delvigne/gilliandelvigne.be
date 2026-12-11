@@ -25,7 +25,7 @@
 		"contact": {
 			"label": "Contact",
 			"dek": "An offer, a question, or simply the wish to talk it over.",
-			"meta": "A project, a job offer, a question? Write to me: I reply within two working days, with a first lead. Full-stack developer based in Belgium."
+			"meta": "A project to start, a position to fill, a question? Write to me. Full-stack developer based in Belgium."
 		}
 	},
 	"Breadcrumb": {
@@ -103,7 +103,7 @@
 				"message-too-long": "This message is over {max} characters. Keep it short; we'll talk about the rest later."
 			},
 			"sealing": "Sending…",
-			"success-msg": "Message sent. I reply within two working days.",
+			"success-msg": "Message sent, thank you. I'll reply to you personally.",
 			"error-msg": "Sending failed, and it's not your fault. Please try again in a moment."
 		}
 	},
@@ -338,7 +338,7 @@
 		}
 	},
 	"Cta": {
-		"ask": "A need? A project? I reply within two working days, with first ideas.",
+		"ask": "A project to start, or a position to fill? Let's talk.",
 		"contact": "Get in touch"
 	}
 }
