@@ -37,7 +37,7 @@ export default function ContactForm({
     }, [state]);
 
     return (
-        <>
+        <div className="rounded-(--radius-card) border border-(--line) bg-surface p-5 shadow-(--shadow-card) sm:p-7">
             <form
                 noValidate
                 className="flex flex-col gap-5"
@@ -71,29 +71,32 @@ export default function ContactForm({
                     defaultValue={inputs?.message}
                     error={errors?.message}
                 />
-                <Button
-                    type="submit"
-                    variant="primary"
-                    onClick={(e) => {
-                        if (isPending) e.preventDefault();
-                    }}
-                    aria-disabled={isPending}
-                    data-busy={isPending ? "" : undefined}
-                    className="m-auto text-center"
-                >
-                    {t("btn-action")}
-                </Button>
+                {/* The state sits beside the button, and wraps in its own column. */}
+                <div className="mt-1 grid items-center gap-x-5 gap-y-3 sm:grid-cols-[auto_minmax(0,1fr)]">
+                    <Button
+                        type="submit"
+                        variant="primary"
+                        onClick={(e) => {
+                            if (isPending) e.preventDefault();
+                        }}
+                        aria-disabled={isPending}
+                        className="max-sm:w-full max-sm:justify-center"
+                    >
+                        {t("btn-action")}
+                    </Button>
+                    <p role="status" className="message-status">
+                        {isPending && (
+                            <span data-kind="pending">{t("pending")}</span>
+                        )}
+                        {state.status === "success" && (
+                            <span data-kind="sent">{t("success-msg")}</span>
+                        )}
+                        {state.status === "sendingError" && (
+                            <span data-kind="failed">{state.sendingError}</span>
+                        )}
+                    </p>
+                </div>
             </form>
-
-            <p role="status" className="message-status">
-                {isPending && <span data-kind="pending">{t("pending")}</span>}
-                {state.status === "success" && (
-                    <span data-kind="sent">{t("success-msg")}</span>
-                )}
-                {state.status === "sendingError" && (
-                    <span data-kind="failed">{state.sendingError}</span>
-                )}
-            </p>
-        </>
+        </div>
     );
 }
