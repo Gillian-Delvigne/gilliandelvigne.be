@@ -67,7 +67,7 @@ export default function ContactForm({
                     label={t("f-message.label")}
                     name="message"
                     required={true}
-                    className="resize-y min-h-40"
+                    hint={t("f-message.hint")}
                     defaultValue={inputs?.message}
                     error={errors?.message}
                 />

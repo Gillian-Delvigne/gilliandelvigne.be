@@ -575,74 +575,77 @@ body {
 }
 
 .field-control {
-    --puits: inset 0px 3px 5px -3px
-        color-mix(in srgb, var(--color-ink) 30%, transparent);
     width: 100%;
-    background: var(--color-parchment-sunken);
+    background: var(--sunk);
     color: var(--color-ink);
     font-size: var(--text-base);
     line-height: var(--leading-ui);
     padding: 0.625rem 0.75rem;
     border: 0;
-    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-    box-shadow:
-        var(--puits),
-        inset 0 -1px 0
-            color-mix(in srgb, var(--color-ink-muted) 25%, transparent);
+    border-radius: var(--radius-sm);
+    box-shadow: inset 0 0 0 1px var(--line);
     transition: box-shadow var(--dur-micro) var(--ease-out);
-    -webkit-transition: box-shadow var(--dur-micro) var(--ease-out);
-    -moz-transition: box-shadow var(--dur-micro) var(--ease-out);
-    -ms-transition: box-shadow var(--dur-micro) var(--ease-out);
-    -o-transition: box-shadow var(--dur-micro) var(--ease-out);
 }
 
+/* The halo replaces the outline; a transparent outline stays for forced colours. */
 .field-control:focus {
+    outline: 2px solid transparent;
     box-shadow:
-        var(--puits),
-        inset 0 -2px 0 var(--color-accent);
+        inset 0 0 0 1px var(--color-brand),
+        0 0 0 3px var(--brand-border);
 }
 
 .field-control[aria-invalid="true"] {
-    box-shadow:
-        var(--puits),
-        inset 0 -2px 0 var(--err-solid);
+    box-shadow: inset 0 0 0 1px var(--err-solid);
+}
+
+/* The message box grows with the text (field-sizing: Chrome 123, Safari 26.2);
+   elsewhere it keeps a fixed height and its grip. */
+textarea.field-control {
+    min-height: 10rem;
+    max-height: 28rem;
+    field-sizing: content;
+    resize: vertical;
+}
+
+@supports (field-sizing: content) {
+    textarea.field-control {
+        resize: none;
+    }
+}
+
+/* Hints, errors and states are sentences: Inter, not the mono of labels. */
+.field-hint,
+.field-error {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-body);
 }
 
 .field-hint {
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    color: var(--color-ink-muted);
+    color: var(--color-dim);
 }
 
 .field-error {
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
     color: var(--color-err);
 }
 
 .message-status {
-    min-height: 3.2rem;
-    margin-top: 1.1rem;
-    font-family: var(--font-mono);
+    margin: 0;
     font-size: var(--text-sm);
     line-height: var(--leading-ui);
-    text-align: center;
-    text-wrap: balance;
-    color: var(--color-ink-muted);
-    transition: color var(--dur-micro) var(--ease-out);
-}
-
-.message-status [data-kind="pending"] {
-    color: var(--color-ink-muted);
+    text-wrap: pretty;
+    color: var(--color-dim);
 }
 
 .message-status [data-kind="sent"] {
-    color: var(--color-verdigris);
+    color: var(--color-ok);
 }
 
 .message-status [data-kind="failed"] {
     color: var(--color-err);
 }
+
 .message-status span {
     animation: fade-in var(--dur-micro) var(--ease-out) both;
     -webkit-animation: fade-in var(--dur-micro) var(--ease-out) both;
