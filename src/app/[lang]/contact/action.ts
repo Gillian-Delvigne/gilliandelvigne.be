@@ -39,7 +39,11 @@ export default async function handleSubmit(
             logger("ERROR", "Error: ", err);
             return {
                 status: "sendingError",
-                sendingError: t("error-msg"),
+                // The address only travels in the reply to a failed send:
+                // it never sits in the static page, the bundle or the messages.
+                sendingError: t("error-msg", {
+                    email: process.env.TO_EMAIL ?? "",
+                }),
             };
         }
     }

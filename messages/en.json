@@ -88,12 +88,10 @@
 				"label": "Email"
 			},
 			"f-message": {
-				"label": "Your message"
+				"label": "Your message",
+				"hint": "For a project, a few words about the context and the deadline help me give you a precise answer."
 			},
-			"header-title": "Message",
-			"header-line": "gilliandelvigne.be",
 			"btn-action": "Send",
-			"btn-action-pending": "Sending…",
 			"errors": {
 				"name-required": "I'm missing your name.",
 				"name-too-long": "That name is too long: {max} characters maximum.",
@@ -102,9 +100,9 @@
 				"message-required": "Write me a few words.",
 				"message-too-long": "This message is over {max} characters. Keep it short; we'll talk about the rest later."
 			},
-			"sealing": "Sending…",
+			"pending": "Sending…",
 			"success-msg": "Message sent, thank you. I'll reply to you personally.",
-			"error-msg": "Sending failed, and it's not your fault. Please try again in a moment."
+			"error-msg": "Sending failed, and it's not your fault. Try again in a moment, or write to me directly at {email}."
 		}
 	},
 	"Empty": {

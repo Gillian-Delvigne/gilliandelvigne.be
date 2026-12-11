@@ -5,7 +5,8 @@ import { isLocale } from "@/content";
 import { getTranslations } from "next-intl/server";
 import { getNavItem } from "@/data/nav";
 import getCrumbs from "@/data/crumbs";
-import PageFrame from "@/components/layout/PageFrame";
+import { Breadcrumb } from "@/components/layout/Breadcrumb";
+import PageHeading from "@/components/layout/PageHeading";
 import ContactForm from "@/components/forms/ContactForm";
 import handleSubmit from "@/app/[lang]/contact/action";
 
@@ -27,13 +28,15 @@ export default async function Contact({
     const { lang } = await params;
     if (!isLocale(lang)) return;
 
+    // The only page whose title sits beside its content, not above it:
+    // the left column holds the heading itself (T-113, journal 0a).
     return (
-        <PageFrame
-            title={pageInfo.label}
-            dek={pageInfo.dek}
-            breadcrumb={await getCrumbs("contact")}
-        >
+        <div className="shell grid gap-8 pt-10 pb-24 md:pb-32 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-16">
+            <header>
+                <Breadcrumb crumbs={await getCrumbs("contact")} />
+                <PageHeading title={pageInfo.label} dek={pageInfo.dek} />
+            </header>
             <ContactForm submitAction={handleSubmit.bind(null, lang)} />
-        </PageFrame>
+        </div>
     );
 }

@@ -74,18 +74,18 @@ export default function Field(props: FieldProps) {
                 {props.required && (
                     <span
                         aria-hidden="true"
-                        className="text-accent-deep text-2xs ml-1 relative -top-1"
+                        className="text-dim text-2xs ml-1 relative -top-1"
                     >
                         *
                     </span>
                 )}
             </label>
-            {inputField}
             {hint && (
                 <p id={hintId} className="field-hint">
                     {hint}
                 </p>
             )}
+            {inputField}
             {error && (
                 <p id={errorId} role="alert" className="field-error">
                     {error}

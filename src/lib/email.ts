@@ -1,6 +1,7 @@
 import type { ContactInfo } from "@/types/contact";
 import nodemailer from "nodemailer";
 import type { Mail, SMTPSentMessageInfo } from "nodemailer";
+import { SITE } from "@/data/site";
 import { logger } from "./logger";
 
 let transporter: Mail<SMTPSentMessageInfo> | null = null;
@@ -24,7 +25,7 @@ export default async function sendEmail(data: ContactInfo) {
 
     // Send message
     const info = await transporter.sendMail({
-        from: `"Atlas Portfolio" <${process.env.FROM_EMAIL}>`,
+        from: `"${SITE.name}" <${process.env.FROM_EMAIL}>`,
         to: process.env.TO_EMAIL,
         subject: `Nouveau message de <${data.email}>`,
         text: `
