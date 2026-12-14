@@ -91,7 +91,18 @@ export const Footer = async () => {
                                 download
                                 className={BAR_LINK_CN}
                             >
-                                {t("cv", { size: cvSize })}
+                                {/* One flex item for the label, or the gap of the link splits "760 ko" from ")". */}
+                                <span>
+                                    {t.rich("cv", {
+                                        size: cvSize,
+                                        // The bar is in caps; the unit keeps its case: « ko », not « KO ».
+                                        weight: (chunks) => (
+                                            <span className="normal-case">
+                                                {chunks}
+                                            </span>
+                                        ),
+                                    })}
+                                </span>
                                 <IconOpen className="size-icon-xs rotate-90 text-brand" />
                             </a>
                         </li>
