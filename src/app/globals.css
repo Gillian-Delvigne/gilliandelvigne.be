@@ -35,28 +35,6 @@
        interaction nor a state. 9.88:1 on bg, 7.98:1 on its own pill, AAA. */
     --color-gold: #f0b45c; /* 36° */
 
-    /* ============================================================
-     TEMPORARY ALIASES: the previous theme's token names.
-     They keep components rendering while each one is migrated
-     (192 occurrences on 2026-10-09). Remove them once the last
-     component has migrated; as long as one alias remains, the
-     migration is not finished.
-     ============================================================ */
-    --color-parchment: #0c1527; /* → bg */
-    --color-parchment-raised: #181e33; /* → surface */
-    --color-parchment-sunken: #121829; /* → creux */
-    --color-ink-panel: #242a3c; /* → raised */
-    --color-ink-secondary: #c2c7cf;
-    --color-ink-muted: #aaaaaa; /* → dim */
-    --color-rule: #2a3147; /* → border, opaque equivalent of rgba(255,255,255,.14) */
-    --color-accent: #52a8ff; /* → brand */
-    --color-accent-deep: #145cd0; /* → brand-deep */
-    --color-accent-on-dark: #52a8ff; /* the background is dark everywhere now */
-    --color-verdigris: #50f0d8; /* → ok */
-    --color-verdigris-bright: #50f0d8;
-    --color-gilt: #ededed; /* gilt becomes ink: the signature turns pure white */
-    --color-gilt-leaf: #2a3147;
-
     /* Type scale: geometric, ratio 1.25, base 16px */
     --text-2xs: 0.64rem;
     --text-xs: 0.8rem;
@@ -118,7 +96,6 @@
     --height-tall: 50rem;
 
     --shadow-card: var(--lit), var(--shadow);
-    --radius-seal: 9999px;
 
     /* Easing curves */
     --ease-out: cubic-bezier(0.2, 0, 0, 1);
@@ -453,7 +430,7 @@
 }
 
 body {
-    background: var(--color-parchment);
+    background: var(--color-bg);
     color: var(--color-ink);
     font-size: var(--text-body);
     line-height: var(--leading-body);
@@ -477,7 +454,7 @@ body {
 
 /* Scrollbars: visible, discreet (anti-pattern, spec 02) */
 * {
-    scrollbar-color: var(--color-rule) transparent;
+    scrollbar-color: var(--line) transparent;
     scrollbar-width: thin;
 }
 ::-webkit-scrollbar {
@@ -485,9 +462,9 @@ body {
     height: 10px;
 }
 ::-webkit-scrollbar-thumb {
-    background: var(--color-rule);
+    background: var(--line);
     border-radius: 9999px;
-    border: 3px solid var(--color-parchment);
+    border: 3px solid var(--color-bg);
 }
 [popover] {
     scrollbar-color: var(--line) transparent;
@@ -499,7 +476,7 @@ body {
 
 /* Selection */
 ::selection {
-    background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+    background: color-mix(in srgb, var(--color-brand) 22%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -529,8 +506,8 @@ body {
 }
 
 .tag-button[aria-pressed="true"] {
-    color: var(--color-accent);
-    border-bottom-color: var(--color-accent);
+    color: var(--color-brand);
+    border-bottom-color: var(--color-brand);
 }
 
 .field {
@@ -726,11 +703,11 @@ textarea.field-control {
 
 /* ── Links, charte §9.5 ─────────────────────────────────────────────────── */
 :where(.prose) a {
-    color: var(--color-accent);
+    color: var(--color-brand);
     text-decoration: underline;
     text-decoration-color: color-mix(
         in srgb,
-        var(--color-accent) 50%,
+        var(--color-brand) 50%,
         transparent
     );
     text-underline-offset: 3px;
@@ -743,11 +720,11 @@ textarea.field-control {
 
 :where(.prose) blockquote {
     margin: 0;
-    background: var(--color-parchment-sunken);
-    border-left: 2px solid var(--color-accent);
+    background: var(--sunk);
+    border-left: 2px solid var(--color-brand);
     border-radius: 0 var(--radius-card) var(--radius-card) 0;
     padding: 1em 1.25em;
-    color: var(--color-ink-secondary);
+    color: var(--color-dim);
     font-style: italic;
 }
 
@@ -764,7 +741,7 @@ textarea.field-control {
     list-style: decimal;
 }
 :where(.prose) li::marker {
-    color: var(--color-ink-muted);
+    color: var(--color-dim);
 }
 :where(.prose) li + li {
     margin-top: 0.5em;
@@ -858,8 +835,7 @@ textarea.field-control {
     font-variant-numeric: tabular-nums;
     -webkit-hyphens: none;
     hyphens: none;
-    /* scrollbar on the dark plate, not the parchment one */
-    scrollbar-color: var(--line), transparent;
+    scrollbar-color: var(--line) transparent;
 }
 
 /* shiki lays each line out as a grid row; padding goes on the line so the
@@ -896,7 +872,7 @@ textarea.field-control {
 /* Figures (images), charte §9.5: 1px rule frame, mono small-caps caption */
 :where(.prose) > figure:not([data-rehype-pretty-code-figure]) {
     margin: 0;
-    border: 1px solid var(--color-rule);
+    border: 1px solid var(--line);
     border-radius: var(--radius-card);
     padding: 0.75em;
 }
@@ -905,7 +881,7 @@ textarea.field-control {
     max-width: var(--measure-prose);
     font-size: var(--text-xs);
     line-height: var(--leading-ui);
-    color: var(--color-ink-muted);
+    color: var(--color-dim);
     text-wrap: pretty;
 }
 
