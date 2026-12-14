@@ -1,3 +1,7 @@
 /** The inline link to the contact page, in running text. */
 export const CONTACT_CN =
-    "inline-flex items-center gap-1.5 text-brand underline decoration-(--brand-border) underline-offset-3 focus-visible:outline-2 focus-visible:outline-brand pointer-coarse:min-h-(--size-target)";
+    "inline-flex items-center gap-1.5 text-brand underline decoration-brand/50 underline-offset-3 hover:decoration-brand focus-visible:outline-2 focus-visible:outline-brand pointer-coarse:min-h-(--size-target)";
+
+/** Rule 1 of the links (charter §9): a link inside a sentence, blue, underlined at 50 %. Inline, so the sentence still wraps. */
+export const TEXT_LINK_CN =
+    "text-brand underline decoration-brand/50 underline-offset-3 transition-colors duration-(--dur-micro) hover:decoration-brand focus-visible:outline-2 focus-visible:outline-brand";
