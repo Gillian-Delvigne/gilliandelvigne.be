@@ -12,8 +12,8 @@
 		"dev:content": "velite --watch",
 		"build:content": "velite --clean --strict",
 		"content": "velite --clean --strict",
-		"diagrams": "node scripts/diagrams.ts",
-		"prebuild": "node scripts/diagrams.ts --check"
+		"diagrams": "node scripts/diagrams.mts",
+		"prebuild": "node scripts/diagrams.mts --check"
 	},
 	"dependencies": {
 		"@hookform/resolvers": "^5.9.1",
