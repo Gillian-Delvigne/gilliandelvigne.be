@@ -1,17 +1,25 @@
-import type { Metadata } from "next";
+import "./globals.css";
+import type { Metadata, Viewport } from "next";
 import { getTranslations } from "next-intl/server";
-import Button from "@/components/ui/Button";
+import { SITE } from "@/data/site";
+import { SiteDocument } from "@/components/layout/SiteDocument";
 import PageHeading from "@/components/layout/PageHeading";
+import Button from "@/components/ui/Button";
+
+export const viewport: Viewport = { viewportFit: "cover" };
 
 export const generateMetadata = async (): Promise<Metadata> => {
     const t = await getTranslations("NotFound");
-    return { title: t("meta") };
+    return {
+        title: `${t("meta")} · ${SITE.name}`,
+        description: t("dek"),
+    };
 };
 
-const NotFound = async () => {
+const GlobalNotFound = async () => {
     const t = await getTranslations("NotFound");
     return (
-        <div>
+        <SiteDocument>
             <header className="shell pt-10 pb-7">
                 <p className="mb-6 font-mono text-2xs font-medium tracking-label text-dim uppercase">
                     {t("kicker")}
@@ -26,8 +34,8 @@ const NotFound = async () => {
                     <Button href="/portfolio">{t("projects")}</Button>
                 </div>
             </section>
-        </div>
+        </SiteDocument>
     );
 };
 
-export default NotFound;
+export default GlobalNotFound;
