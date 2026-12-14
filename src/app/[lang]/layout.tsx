@@ -8,7 +8,7 @@ import { LOCALES, ogLocales } from "@/content";
 import { getNavItems } from "@/data/nav";
 import { SITE } from "@/data/site";
 import SiteNav from "@/components/layout/SiteNav";
-import Footer from "@/components/layout/Footer";
+import { Footer } from "@/components/layout/Footer";
 import Halo from "@/components/layout/Halo";
 
 export const viewport: Viewport = { viewportFit: "cover" };

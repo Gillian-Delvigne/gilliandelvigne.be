@@ -1,66 +1,125 @@
-import { getTranslations } from "next-intl/server";
+import { statSync } from "node:fs";
+import path from "node:path";
+import { getFormatter, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { SITE } from "@/data/site";
-import { TailPiece } from "./TailPiece";
-import { HandSignature } from "./HandSignature";
+import { getPageLocale } from "@/lib/getPageLocale";
+import { stackOf } from "@/lib/stackOf";
+import { sizeOf } from "@/lib/sizeOf";
+import { TEXT_LINK_CN, BAR_LINK_CN } from "../ui/links";
+import pkg from "../../../package.json";
+import BrandMark from "./BrandMark";
+import { RevealOnView } from "../ui/RevealOnView";
+import { Tag } from "../ui/Tag";
+import { Dot } from "../ui/Dot";
+import { IconOpen } from "../icons/icons";
 
-const ANNEE = "MMXXVI";
-const LIEN =
-    "text-parchment border-b pb-0.5 no-underline " +
-    "border-[color-mix(in_srgb,var(--color-parchment)_35%,transparent)] " +
-    "hover:text-accent-on-dark hover:border-gilt " +
-    "transition-colors duration-(--dur-micro)";
-
-export default async function Footer() {
+export const Footer = async () => {
+    const locale = await getPageLocale();
     const t = await getTranslations("Footer");
+    const format = await getFormatter();
+    const stack = stackOf(SITE.stack, pkg);
+    const year = new Date().getFullYear();
+    const cvName = `cv-delvigne-${locale}.pdf`;
+    const cvBytes = statSync(
+        path.join(process.cwd(), "public", "cv", locale, cvName),
+    ).size;
+    const { size, unit } = sizeOf(cvBytes);
+    const cvSize = format.number(size, {
+        style: "unit",
+        unit,
+        maximumSignificantDigits: 2,
+    });
 
     return (
-        <>
-            <TailPiece sentence={t("colophon")} />
-            <footer data-surface="dark" className="footer-material text-2xs font-semibold">
-                <div className="mx-auto flex max-w-208 flex-col items-center gap-5.5 text-center">
-                    <HandSignature name={SITE.author} />
-
-
-                    <ul className="font-mono tracking-label flex gap-7 uppercase mb-3">
+        <footer className="border-t border-(--line-soft) pt-12 pb-8 [--brand-dot:var(--brand-solid)]">
+            <div className="shell grid gap-x-16 gap-y-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-start">
+                <RevealOnView>
+                    <Link
+                        href="/"
+                        aria-label={SITE.name}
+                        className="inline-flex rounded-xs text-ink"
+                    >
+                        <BrandMark className="h-brand w-auto" />
+                    </Link>
+                </RevealOnView>
+                <p className="max-w-136 text-sm leading-body text-dim md:col-start-1">
+                    {t.rich("process", {
+                        link: (chunks) => (
+                            <a
+                                href={SITE.repo}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={TEXT_LINK_CN}
+                            >
+                                {chunks}
+                            </a>
+                        ),
+                    })}
+                </p>
+                {stack.length > 0 && (
+                    <div className="md:justify-self-end md:text-right">
+                        <p
+                            id="site-stack"
+                            className="mb-2.5 font-mono text-2xs font-medium tracking-label text-dim uppercase"
+                        >
+                            {t("stack")}
+                        </p>
+                        <ul
+                            aria-labelledby="site-stack"
+                            className="flex flex-wrap gap-1.5 md:justify-end"
+                        >
+                            {stack.map((tech) => (
+                                <li key={tech}>
+                                    <Tag>{tech}</Tag>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-(--line-soft) pt-5 font-mono text-2xs font-medium tracking-label text-dim uppercase md:col-span-2">
+                    <p className="inline-flex items-center gap-2.5">
+                        © {year} {SITE.author} <Dot /> {t("country")}
+                    </p>
+                    <ul
+                        aria-label={t("links")}
+                        className="grid w-full grid-cols-2 gap-x-6 gap-y-1 sm:flex sm:w-auto sm:flex-wrap"
+                    >
                         <li>
                             <a
-                                className={LIEN}
+                                href={`/cv/${locale}/${cvName}`}
+                                download
+                                className={BAR_LINK_CN}
+                            >
+                                {t("cv", { size: cvSize })}
+                                <IconOpen className="size-icon-xs rotate-90 text-brand" />
+                            </a>
+                        </li>
+                        <li>
+                            <a
                                 href={SITE.github}
                                 target="_blank"
-								rel="noopener noreferrer"
+                                rel="noopener noreferrer"
+                                className={BAR_LINK_CN}
                             >
                                 GitHub
+                                <IconOpen className="size-icon-xs text-brand" />
                             </a>
                         </li>
                         <li>
                             <a
-                                className={LIEN}
                                 href={SITE.linkedin}
                                 target="_blank"
-								rel="noopener noreferrer"
+                                rel="noopener noreferrer"
+                                className={BAR_LINK_CN}
                             >
                                 LinkedIn
+                                <IconOpen className="size-icon-xs text-brand" />
                             </a>
                         </li>
-                        <li>
-                            <Link className={LIEN} href="/contact">
-                                {t("contact")}
-                            </Link>
-                        </li>
                     </ul>
-                    <p
-                        className="font-mono tracking-label text-2xs text-parchment
-                                  leading-body uppercase opacity-72"
-                    >
-                        {t("tagline")}
-                        <br />
-                        Next 16 · React 19 · Tailwind v4 · Velite
-                        <br />
-                        {t("location")}, {ANNEE}
-                    </p>
                 </div>
-            </footer>
-        </>
+            </div>
+        </footer>
     );
-}
+};
