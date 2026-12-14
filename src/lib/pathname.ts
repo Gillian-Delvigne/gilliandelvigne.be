@@ -19,3 +19,13 @@ export const getRoutingPathname = (path: string): Pathname | undefined => {
             return template;
     }
 };
+
+export const isFilledBy = (
+    template: string,
+    params: Record<string, unknown>,
+): boolean => {
+    return template
+        .split("/")
+        .filter(isDynamic)
+        .every((segment) => segment.slice(1, -1) in params);
+};

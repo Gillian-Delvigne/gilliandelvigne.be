@@ -4,7 +4,7 @@ import { useLocale } from "next-intl";
 import { useParams } from "next/navigation";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LOCALES, type Locale } from "@/content";
-import { getRoutingPathname } from "@/lib/pathname";
+import { getRoutingPathname, isFilledBy } from "@/lib/pathname";
 import { cn } from "@/lib/cn";
 
 const labels: Record<Locale, string> = {
@@ -24,7 +24,8 @@ export const LocaleSwitch = ({ className }: { className?: string }) => {
 
     // During the static build `usePathname` returns the filled internal path
     // ("/portfolio/elausys"), not the template: find the template it matches.
-    const path = getRoutingPathname(usePathname()) ?? "/";
+    const template = getRoutingPathname(usePathname());
+    const path = template && isFilledBy(template, params) ? template : "/";
 
     return (
         <ul

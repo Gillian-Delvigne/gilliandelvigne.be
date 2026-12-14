@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { getRoutingPathname } from "./pathname";
+import { getRoutingPathname, isFilledBy } from "./pathname";
 
 test("base path", () => {
     expect(getRoutingPathname("/about")).toBe("/about");
@@ -28,4 +28,25 @@ test("Blog slug", () => {
 
 test("Blog category without a slug", () => {
     expect(getRoutingPathname("/blog/c-series")).toBe("/blog/[category]");
+});
+
+test("A static template needs no params", () => {
+    expect(isFilledBy("/about", { lang: "fr" })).toBe(true);
+});
+
+test("A dynamic template with its params", () => {
+    expect(
+        isFilledBy("/blog/[category]/[slug]", {
+            lang: "fr",
+            category: "c-series",
+            slug: "les-pointeurs-en-c",
+        }),
+    ).toBe(true);
+});
+
+// An unknown category falls to the catch-all route: its params are `rest`, not `category`
+test("A dynamic template without its params", () => {
+    expect(
+        isFilledBy("/blog/[category]", { lang: "fr", rest: ["blog", "fale"] }),
+    ).toBe(false);
 });
