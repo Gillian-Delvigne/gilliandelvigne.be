@@ -22,6 +22,13 @@ const AsyncConfigWithVelite = async (phase: string): Promise<NextConfig> => {
         images: {
             qualities: [75, 90],
         },
+        redirects: async () => [
+            {
+                source: "/blog/pointers-in-C",
+                destination: "/en/blog/c-series/pointers-in-c",
+                permanent: true,
+            },
+        ],
     };
     return withNextIntl(nextConfig);
 };
