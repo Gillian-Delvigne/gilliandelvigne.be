@@ -339,5 +339,13 @@
 	"Cta": {
 		"ask": "Un projet à démarrer, ou un poste à pourvoir ? Parlons-en.",
 		"contact": "Me contacter"
+	},
+	"NotFound": {
+		"meta": "Page introuvable",
+		"kicker": "Erreur 404",
+		"title": "Cette page n'existe pas",
+		"dek": "L'adresse est peut-être mal saisie, ou la page a changé de place.",
+		"home": "Retour à l'accueil",
+		"projects": "Voir les projets"
 	}
 }

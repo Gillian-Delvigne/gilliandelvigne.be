@@ -339,5 +339,13 @@
 	"Cta": {
 		"ask": "A project to start, or a position to fill? Let's talk.",
 		"contact": "Get in touch"
+	},
+	"NotFound": {
+		"meta": "Page not found",
+		"kicker": "Error 404",
+		"title": "This page doesn't exist",
+		"dek": "The address may be mistyped, or the page has moved.",
+		"home": "Back to the home page",
+		"projects": "See the projects"
 	}
 }
