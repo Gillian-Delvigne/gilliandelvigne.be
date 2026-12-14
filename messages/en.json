@@ -154,9 +154,9 @@
 		"counterLabel": "Media {current} of {total}",
 		"expand": "Expand the image",
 		"expandedClose": "Close the expanded view",
-		"open": "Open the gallery ({total} media)",
+		"open": "Gallery, {total, plural, one {# media item} other {# media}}",
 		"openItem": "Open: {caption}",
-		"more": "and {count} more media",
+		"more": "Open: {caption}, and {count} more media",
 		"video": "Video"
 	},
 	"Difficulty": {

@@ -173,9 +173,16 @@ export const ProjectMedia = ({
                                 <button
                                     type="button"
                                     onClick={() => openAt(at)}
-                                    aria-label={t("openItem", {
-                                        caption: item.caption,
-                                    })}
+                                    aria-label={
+                                        moreWide || moreNarrow
+                                            ? t("more", {
+                                                  caption: item.caption,
+                                                  count: rest - 1,
+                                              })
+                                            : t("openItem", {
+                                                  caption: item.caption,
+                                              })
+                                    }
                                     className={cn(
                                         FRAME,
                                         "group rounded-md border-(--line-soft)",
