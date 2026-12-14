@@ -835,8 +835,7 @@ textarea.field-control {
     font-variant-numeric: tabular-nums;
     -webkit-hyphens: none;
     hyphens: none;
-    /* scrollbar on the dark plate, not the parchment one */
-    scrollbar-color: var(--line), transparent;
+    scrollbar-color: var(--line) transparent;
 }
 
 /* shiki lays each line out as a grid row; padding goes on the line so the
