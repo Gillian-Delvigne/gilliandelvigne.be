@@ -74,14 +74,10 @@
 		}
 	},
 	"Footer": {
-		"colophon": "Next 16 · code public",
-		"tagline": "Écrit avec",
-		"location": "Grez-Doiceau",
-		"contact": "Me contacter",
 		"process": "Les spécifications et les maquettes de ce site ont été produites par Claude, à partir de mon besoin. J'ai écrit l'essentiel du code à la main : pour le plaisir de coder, pour conserver mes acquis et pour continuer d'apprendre. <link>Le code est public</link>.",
 		"stack": "Stack",
 		"country": "Belgique",
-		"cv": "CV (PDF, {size} Ko)",
+		"cv": "CV (PDF, {size})",
 		"links": "Profils et CV"
 	},
 	"Contact": {

@@ -16,6 +16,7 @@ export const SITE = {
     author: "Gillian Delvigne",
     github: "https://github.com/Gillian-Delvigne",
     linkedin: "https://linkedin.com/in/gilliandelvigne",
+    repo: "https://github.com/Gillian-Delvigne/gilliandelvigne.be",
     url: process.env.NEXT_PUBLIC_WEBSITE_URL ?? "http://localhost:3000",
     stack: {
         Next: "next",

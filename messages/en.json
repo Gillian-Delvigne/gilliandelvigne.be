@@ -74,14 +74,10 @@
 		}
 	},
 	"Footer": {
-		"colophon": "Next 16 · public code",
-		"tagline": "Written with",
-		"location": "Grez-Doiceau",
-		"contact": "Get in touch",
 		"process": "The specifications and mockups of this site were produced by Claude, from my brief. I wrote most of the code by hand: for the pleasure of coding, to keep my skills sharp and to keep learning. <link>The code is public</link>.",
 		"stack": "Stack",
 		"country": "Belgium",
-		"cv": "CV (PDF, {size} KB)",
+		"cv": "CV (PDF, {size})",
 		"links": "Profiles and CV"
 	},
 	"Contact": {
