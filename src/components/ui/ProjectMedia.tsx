@@ -15,13 +15,22 @@ import {
 } from "../icons/icons";
 import { Dialog, TARGET } from "./Dialog";
 import { Dot } from "./Dot";
+import { DiagramArt, type DiagramPlace } from "./Diagram";
+import type { DiagramName } from "@/diagrams/types";
 
 const DemoPlayer = dynamic(
     () => import("./DemoPlayer").then((m) => m.DemoPlayer),
     { ssr: false },
 );
 
-type Item = NonNullable<NonNullable<Project["media"]>["gallery"]>[number];
+type Gallery = NonNullable<NonNullable<Project["media"]>["gallery"]>;
+type Item = Gallery[number];
+
+/* Velite has checked every diagram name of the gallery. */
+const diagram = (item: Item, place: DiagramPlace): ReactNode =>
+    item.kind === "diagram" ? (
+        <DiagramArt name={item.src as DiagramName} place={place} />
+    ) : null;
 
 /* The strip keeps five places on wide screens, three on narrow ones, whatever
    the number of media (decision of 2026-12-04): thumbnails keep one size on
@@ -56,17 +65,11 @@ const More = ({ count, className }: { count: number; className: string }) => (
 );
 
 export const ProjectMedia = ({
-    project,
-    lead,
-    thumbs,
-    diagrams,
-    fullscreenDiagrams,
+    title,
+    gallery,
 }: {
-    project: Project;
-    lead: ReactNode;
-    thumbs: ReactNode[];
-    diagrams: ReactNode[];
-    fullscreenDiagrams: ReactNode[];
+    title: string;
+    gallery: Gallery;
 }) => {
     const galleryRef = useRef<HTMLDialogElement>(null);
     const fullRef = useRef<HTMLDialogElement>(null);
@@ -74,8 +77,7 @@ export const ProjectMedia = ({
     const [open, setOpen] = useState(false);
     const t = useTranslations("Media");
     const locale = useLocale();
-    const gallery = project.media?.gallery;
-    if (!gallery || gallery.length === 0) return null;
+    if (gallery.length === 0) return null;
 
     const total = gallery.length;
     const current = gallery[index];
@@ -133,7 +135,7 @@ export const ProjectMedia = ({
                 className={cn(FRAME, "group rounded-card border-(--line)")}
             >
                 {gallery[0].kind === "diagram"
-                    ? lead
+                    ? diagram(gallery[0], "lead")
                     : picture(
                           gallery[0],
                           "(min-width: 64rem) 58vw, 100vw",
@@ -189,7 +191,7 @@ export const ProjectMedia = ({
                                     )}
                                 >
                                     {item.kind === "diagram"
-                                        ? thumbs[at]
+                                        ? diagram(item, "thumb")
                                         : picture(
                                               item,
                                               "(min-width: 64rem) 11vw, 31vw",
@@ -227,7 +229,7 @@ export const ProjectMedia = ({
                 ref={galleryRef}
                 dialogLabel={t.rich("galleryTitle", {
                     dot: () => <Dot />,
-                    project: project.title,
+                    project: title,
                 })}
                 closeLabel={t("close")}
                 onKeyDown={handleArrowKeys}
@@ -261,7 +263,7 @@ export const ProjectMedia = ({
                                     sizes="(min-width: 67.5rem) 59.75rem, (min-width: 48rem) calc(100vw - 7.75rem), calc(100vw - 4rem)"
                                 ></Image>
                             ) : (
-                                diagrams[index]
+                                diagram(current, "scene")
                             )}
                         </button>
                     )}
@@ -336,7 +338,7 @@ export const ProjectMedia = ({
                 ref={fullRef}
                 dialogLabel={t.rich("fullTitle", {
                     dot: () => <Dot />,
-                    project: project.title,
+                    project: title,
                     current: index + 1,
                     total,
                 })}
@@ -351,9 +353,9 @@ export const ProjectMedia = ({
                             className="h-full w-auto max-w-none mx-auto"
                             sizes="(min-width: 75rem) calc(100vw - 10.75rem), 300vw"
                         ></Image>
-                    ) : current.kind === "diagram" ? (
-                        fullscreenDiagrams[index]
-                    ) : null}
+                    ) : (
+                        diagram(current, "fullscreen")
+                    )}
                 </div>
             </Dialog>
         </section>

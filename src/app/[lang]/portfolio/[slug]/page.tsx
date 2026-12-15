@@ -17,7 +17,10 @@ import Mdx from "@/components/ui/Mdx";
 import Prose from "@/components/ui/Prose";
 import ProjectNext from "@/components/layout/ProjectNext";
 import { ProjectRail } from "@/components/ui/ProjectRail";
-import { ProjectGallery } from "@/components/ui/ProjectGallery";
+import { ProjectMedia } from "@/components/ui/ProjectMedia";
+import { DiagramProvider } from "@/components/ui/DiagramProvider";
+import { pickDiagrams } from "@/diagrams/server";
+import type { DiagramName } from "@/diagrams/types";
 import { projectHrefs } from "@/data/hrefs";
 
 export async function generateStaticParams() {
@@ -70,30 +73,39 @@ export default async function Page({
         },
     });
 
+    /* Velite has listed and checked the diagrams of the gallery and the
+       body: the page sends each of them once. */
+    const diagrams = pickDiagrams(project.diagrams as DiagramName[]);
+
     return (
         <div className="shell pt-10 pb-24 md:pb-32">
             <Breadcrumb crumbs={crumbs} />
 
-            <div className="grid gap-y-16 lg:grid-cols-12 lg:gap-x-8">
-                <div className="lg:col-span-7 lg:row-start-1">
-                    <PageHeading title={project.title} dek={project.dek} />
-                    <ProjectGallery project={project} />
-                </div>
-                <ProjectRail project={project} />
+            <DiagramProvider diagrams={diagrams}>
+                <div className="grid gap-y-16 lg:grid-cols-12 lg:gap-x-8">
+                    <div className="lg:col-span-7 lg:row-start-1">
+                        <PageHeading title={project.title} dek={project.dek} />
+                        <ProjectMedia
+                            title={project.title}
+                            gallery={project.media?.gallery ?? []}
+                        />
+                    </div>
+                    <ProjectRail project={project} />
 
-                <div className="lg:col-span-7 lg:row-start-2">
-                    <Prose>
-                        <Mdx code={project.description} />
-                    </Prose>
+                    <div className="lg:col-span-7 lg:row-start-2">
+                        <Prose>
+                            <Mdx code={project.description} />
+                        </Prose>
+                    </div>
+                    <div className="lg:col-span-12 py-16">
+                        <ProjectNext
+                            locale={lang}
+                            slug={project.slug}
+                            title={project.title}
+                        />
+                    </div>
                 </div>
-                <div className="lg:col-span-12 py-16">
-                    <ProjectNext
-                        locale={lang}
-                        slug={project.slug}
-                        title={project.title}
-                    />
-                </div>
-            </div>
+            </DiagramProvider>
         </div>
     );
 }

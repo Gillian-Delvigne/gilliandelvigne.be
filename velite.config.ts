@@ -10,6 +10,7 @@ import * as fs from "fs";
 import * as path from "path";
 import messages from "./messages/fr.json";
 import { diagrams } from "./src/diagrams/generated";
+import { diagramNamesIn } from "./src/content/diagramNames";
 import { codeTheme } from "@/lib/code-theme";
 import { STAGES, type Step } from "@/data/timeline";
 
@@ -76,7 +77,28 @@ const withLocaleCategorySlug = <T extends { path: string }>(
     return { ...data, locale, category, slug };
 };
 
-const checkCategoryValidity = (item: Post, categoryKeys: string[]) => {
+type GalleryItem = { kind: "diagram"; src: string } | { kind: "capture" | "video" };
+
+/* Every diagram a project shows, from its gallery and its body, so that its
+   page sends each of them once. */
+const withDiagrams = <T extends { media?: { gallery?: GalleryItem[] } }>(
+    data: T,
+    ctx: z.RefinementCtx,
+) => {
+    const gallery = (data.media?.gallery ?? []).flatMap((item) =>
+        item.kind === "diagram" ? [item.src] : [],
+    );
+    const { names, errors } = diagramNamesIn(
+        ctx.meta.mdast,
+        gallery,
+        DIAGRAM_NAMES,
+    );
+    for (const message of errors)
+        ctx.addIssue({ code: s.ZodIssueCode.custom, message });
+    return { ...data, diagrams: names };
+};
+
+const checkCategoryValidity =(item: Post, categoryKeys: string[]) => {
     const errors = [];
 
     const itemKey = `${item.locale}/${item.category}`;
@@ -306,7 +328,11 @@ export default defineConfig({
                     description: s.mdx(),
                 })
                 .transform((data, ctx) =>
-                    withLocaleSlug(data, ctx, DEFAULT_SEGMENTS),
+                    withLocaleSlug(
+                        withDiagrams(data, ctx),
+                        ctx,
+                        DEFAULT_SEGMENTS,
+                    ),
                 ),
         },
         categories: {
