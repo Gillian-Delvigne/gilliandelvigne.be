@@ -1,7 +1,7 @@
 ---
 type: post
-title: A comprehensive guide to pointers in C
-dek: An address is not a value, everything follows from that.
+title: Taming pointers in C
+dek: "The C concept that gave me the most trouble, worked through from the byte to function pointers, with Kernighan and Ritchie as guides."
 translationKey: pointers-in-c
 date: 2025-03-06
 tags: [pointers, memory]
@@ -9,50 +9,48 @@ snippet:
   file: pointers.c
   lang: c
   code: |
-    // an address is not a value: everything starts there
+    // ptr holds the address of c
     char  c   = 'a';
     char *ptr = &c;
     *ptr = 'b';
 ---
 
-When I began learning C programming, I quickly ran into a core concept of the language that was among the hardest for me to grasp. As you’ve probably guessed from this article’s title, that concept is the pointer.
+When I began learning C, I quickly ran into a core concept of the language that was among the hardest for me to grasp. As you've probably guessed from the title, that concept is the _pointer_.
 
-This initial difficulty (one I’ve seen many beginner developers share) likely stems from the fact that pointers cut straight to how a computer works under the hood (they manipulate memory directly), which in turn makes software development more complex. The existence of pointers also places a burden on the developer to write code with greater rigor and reliability.
+This initial difficulty (one I've seen many beginner developers share) probably stems from the fact that pointers cut straight to how a computer works under the hood (they manipulate its memory directly), which in turn makes programs more complex to write. Pointers also put a responsibility on the developer: the reliability and rigour of the code they produce.
 
-My understanding of pointers took shape gradually: by using them in increasingly complex projects, and by distilling, in a more theoretical way, their purpose, value, and scope in computer programming.
+My understanding of pointers took shape gradually: by using them in increasingly complex projects, and by working out, in a more theoretical way, their purpose, their value and their reach in programming.
 
-This article grew out of that synthesis, with the aim of helping beginners who, like me, feel the need to build their knowledge on a solid foundation.
+This article grew out of that effort, with the aim of helping beginners who, like me, need to build their knowledge on solid ground.
 
 ## What is a pointer?
 
-In concrete terms, the most basic definition you’ll find is this: a pointer is a variable that stores the memory address of another variable. It points to where that variable lives in memory.
+In concrete terms, the most basic definition you'll find is this: a pointer is a variable that **stores the memory address** of another variable. It _points_ **to where that variable lives in memory**.
 
-That definition sounds simple, but is it really meaningful to someone who only vaguely understands how a computer works internally? To truly get pointers, it helps to take a short detour into that inner workings so we can better see the role and organization of memory.
+The definition sounds simple, but does it mean much to someone with only a vague idea of how a computer works inside? To understand pointers properly, it helps to take a short detour through those inner workings, so we can see the role and the organisation of memory.
 
-## The von Neumann Architecture
+## The von Neumann architecture
 
-In 1945, John von Neumann laid the foundations of modern computing by describing an architecture inspired by Alan Turing’s work. This model, still relevant today, breaks a computer into four essential components:
+In 1945, in his *First Draft of a Report on the EDVAC*, John von Neumann described a machine that keeps its instructions and its data in the same memory. This model, still relevant today, breaks a computer down into four components:
 
-1. Arithmetic Logic Unit (ALU) – Handles arithmetic and logical operations. It works with registers and is part of the processor (CPU), which also includes the control unit.
-2. Control Unit (CU) – Orchestrates instruction execution: it fetches data from memory, sends values destined for computation to the ALU, and manages the instruction flow.
-3. Main Memory (RAM) – Temporarily stores program instructions and the data manipulated by the processor. Each location has a unique address.
-4. Input/Output (I/O) – The interface to the outside world: keyboard, mouse, display, hard drive, network, etc. These exchanges often pass through I/O controllers.
-
-
+1. Arithmetic Logic Unit (ALU): handles arithmetic and logical operations. It works with registers and is part of the processor (CPU), which also includes the control unit.
+2. Control Unit (CU): orchestrates the execution of instructions; it fetches data from memory, sends the values meant for computation to the ALU and manages the flow of instructions.
+3. Main memory (RAM): temporarily stores the program's instructions and the data the processor works on. Each location has **a unique address**.
+4. Input/Output (I/O): the interface with the outside world (keyboard, mouse, screen, hard drive, network, etc.). These exchanges often go through I/O controllers.
 
 ## Memory structure (RAM)
 
-Naturally, the part we care about here is memory (RAM). As noted, a computer’s memory is organized as a sequence of cells (slots), each identified by a unique, sequential address. These cells can be accessed one by one or in adjacent blocks. Each slot has the capacity of one byte. A byte is itself composed of eight sub-slots called bits (binary digits); each bit can hold only a binary value (0 or 1). A bit is therefore the smallest unit of digital information, with 0 and 1 mirroring the underlying electronics (absence or presence of current in a transistor).
+Naturally, the part we care about here is memory (RAM). As noted, a computer's memory is organised as a sequence of cells (slots), each identified by a unique, sequential address. These cells can be accessed one by one or in adjacent blocks. Each slot holds one byte. A byte is itself made of eight sub-slots called bits (short for _binary digits_), since each bit can only hold a binary value (0 or 1). A bit is therefore the smallest unit of digital information, its 0 and 1 mirroring the electronics underneath (the absence or presence of current in a transistor).
 
 ### Why does a byte contain eight bits?
 
-A byte is made up of 8 bits because 8 is a convenient multiple for representing values in binary (a power of two: 2^3 = 8). With eight positions, you can produce 256 different combinations of 0s and 1s. Early on, that was enough to store 256 distinct values (0 to 255), i.e., the entire ASCII character set: letters of the Latin alphabet, digits, punctuation, and a few other symbols. Click [here](https://www.ascii-code.com/) for more on ASCII.
+Nothing made **8 bits** inevitable: many machines of the 1950s and 1960s encoded their characters on 6 bits, and the word _byte_ first meant groups of variable size; it was the IBM System/360, in 1964, that made 8 bits the norm. The number has the advantage of being a power of 2 (2^3 = 8), and eight binary positions give 256 combinations, so **256 distinct values (0 to 255)**. That is more than **ASCII** needs: it only uses 7 bits (128 characters: the letters of the Latin alphabet, the digits, punctuation and a few control characters); the eighth bit long served as a parity check, then for the extended tables of accented letters. The full table is [here](https://www.ascii-code.com/). Note, by the way, that the C standard does not promise 8 bits: it only guarantees that a `char` has at least 8 (the constant `CHAR_BIT`, in `limits.h`). Every machine you will come across has 8, but the nuance explains some of the precautions libraries take.
 
-Historically, a byte became the smallest addressable unit of memory. This means that every memory address in a computer refers to a full byte, not to an individual bit.
+Historically, then, a **byte** is the smallest addressable unit of memory. This means that every **memory address** in a computer refers to **a whole byte**, not to an individual bit.
 
 ### Numbering memory cells
 
-We’ve seen that memory slots are numbered sequentially (from 0 up to the size of RAM). They’re numbered in pure binary, but we typically display them in hexadecimal for readability:
+We've seen that memory slots are numbered sequentially (from 0 up to the size of the RAM). They are numbered in pure binary, but we usually display them in hexadecimal for readability:
 
 | Binary | Hex |
 | --- | --- |
@@ -63,7 +61,7 @@ We’ve seen that memory slots are numbered sequentially (from 0 up to the size 
 | … | … |
 | 0110110101100101101001110011 | 0x6D65A73 |
 
-Below are three contiguous memory locations (bytes) identified by their hexadecimal addresses, each holding an ASCII value ('0', '1', '2'). This would correspond to three values assigned to three variables declared in code. For us humans, these memory locations are accessed through the names given to the variables when they are declared: here, x, y, and z.
+Below are three contiguous memory locations (bytes), each holding an ASCII value (`'0'`, `'1'`, `'2'`). They would correspond to three values assigned to three variables declared in the code. For us humans, these locations are reached through the names given to the variables when they are declared: here, `x`, `y` and `z`.
 
 ```c showLineNumbers title="example.c"
 char x = '0';
@@ -71,68 +69,67 @@ char y = '1';
 char z = '2';
 ```
 
-By analogy, you can think of each byte as a set of 8 lights that turn on and off to represent a value. In the ASCII table, the _character_ '0' occupies position 48 (in decimal), which corresponds to 00110000 in binary. In C, _char_ is a one-byte integer type capable of holding this ASCII code.
+By analogy, you can think of each byte as a set of 8 lights that switch on and off to represent a value. In the ASCII table, the character `'0'` sits at position 48 (in decimal), which is 00110000 in binary. In C, `char` is a one-byte integer type that can hold this ASCII code.
 
-
-If characters are stored in a single byte, other data types require more space. In a single byte, for instance, you can only store numbers from 0 to 255. _Integers_, therefore, are typically stored in 4 bytes (32 bits) on most modern systems. For a full list of other C data types and their sizes on your platform, see the [documentation](https://www.gnu.org/software/gnu-c-manual/gnu-c-manual.html#Data-Types).
+If characters fit in a single byte, other data types need more room. A single byte, for instance, can only store the numbers from 0 to 255. Integers, of type `int`, are therefore stored in 4 bytes (32 bits) on most current systems. The other C types and their sizes are listed in the [documentation](https://www.gnu.org/software/gnu-c-manual/gnu-c-manual.html#Data-Types).
 
 ## How a pointer works
 
-With all that in mind, let’s get back to our main topic. Technically speaking, a pointer is a variable like any other:
+With all that in place, back to our subject. Technically speaking, **a pointer is a variable like any other**:
 
-- It occupies space in memory,
-- It has its own address (the address of the slot where it’s stored),
-- It stores a value, specifically the address of another memory slot, rather than an application-level value you directly assigned as with a regular variable.
+- it takes up space in memory;
+- it has its own address (the address of the slot where it is stored);
+- it stores a value, with one particularity: that value is the address of another memory slot, not a value the developer assigned as with an ordinary variable.
 
-As we said, the space a pointer occupies in memory depends on the system and its architecture, but it spans several bytes: 4 bytes on 32-bit systems and 8 bytes on 64-bit systems.
+The space a pointer takes up depends on the system and its architecture, but it spans several bytes (several cells): 4 bytes on a 32-bit system and 8 bytes on a 64-bit system.
 
-Below, the diagram illustrates how a pointer works on a 32-bit, little-endian system. The address of the character 'a' (0x1000) is stored in the pointer _ptr_ across 4 bytes.
+The diagram below shows how a pointer works on a 32-bit, little-endian system. The address of the character `'a'` (0x1000) is stored in the pointer `ptr` across 4 bytes. Little-endian means the least significant byte comes first, at the lowest address: the four slots of `ptr` therefore hold 00, 10, 00, 00, which you read back from the last to the first to get 0x00001000.
 
+<Diagram name="pointer-in-memory" caption="The pointer ptr takes up four bytes, from 0x2000 to 0x2003; it holds the address of c, 0x1000, stored back to front because the system is little-endian." />
 
+## How do you declare a pointer and access the value it points to?
 
-## How to declare a pointer and access the pointed value?
+To use pointers in C, keep three ideas in mind:
 
-To work with pointers in C, remember three key ideas:
+1. Declare (and, if possible, initialise)
 
-1. Declare (and, if possible, initialize)
+    You declare a pointer with the type followed by an asterisk (`*`) in front of the variable name. A good habit: always initialise a pointer. If you don't have a valid address yet, use `NULL`.
 
-    Declare a pointer with the type followed by an asterisk (\*) placed before the variable name. Good practice: always initialize a pointer. If you don’t yet have a valid address, use NULL.
+2. Get an address: the `&` (address-of) operator
 
-2. Obtain an address: the & (address-of) operator
+    Put `&` in front of a variable name to get its memory address.
 
-    Place & before a variable name to obtain its memory address.
+3. Reach the pointed object: the `*` (dereference) operator
 
-3. Access the pointed object: the \* (dereference) operator
+    The asterisk used in the declaration **is also a unary indirection, or dereference, operator**. Applied to the pointer later on, it gives access to the object the pointer points to (the value of the pointed variable), and lets you modify it.
 
-    The same asterisk used in the declaration is a unary indirection (dereference) operator. When you apply this operator to the pointer later, you can access the object it points to (that is, the value of the pointed variable) and modify it.
-
-### Complete example
+### A complete example
 
 ```c showLineNumbers title="main.c"
 #include <stdio.h>
 
 int main(void)
 {
-  char *ptr = NULL; // initializes a pointer to the null pointer value
+  char *ptr = NULL; // initialises the pointer to the null pointer value
   char c = 'a';
-  ptr = &c;        // stores the address of c in ptr
+  ptr = &c;         // stores the address of c in ptr
 
-  printf("my char is: %c\n", c);
-  // possible output -> my char is: a
+  printf("my char: %c\n", c);
+  // prints -> my char: a
 
-  printf("the address stored in the pointer is: %p\n", (void*)ptr);
-  // example output -> the address stored in the pointer is: 0x16ddbf2b8
-  // (the exact address will vary)
+  printf("the address stored in the pointer: %p\n", (void *)ptr);
+  // prints, for example -> the address stored in the pointer: 0x16ddbf2b8
+  // (the exact address varies from one run to the next)
 
-  printf("the value pointed to by the pointer is: %c\n", *ptr);
-  // possible output -> the value pointed to by the pointer is: a
+  printf("the pointed value: %c\n", *ptr);
+  // prints -> the pointed value: a
 
-  *ptr = 'b';      // writing through the pointer changes both *ptr and c
+  *ptr = 'b';       // writing through the pointer changes *ptr, and so c
 
-  printf("the value pointed to by the pointer is: %c\n", *ptr);
-  // possible output -> b
-  printf("my char is: %c\n", c);
-  // possible output -> my char is: b
+  printf("the pointed value: %c\n", *ptr);
+  // prints -> the pointed value: b
+  printf("my char: %c\n", c);
+  // prints -> my char: b
 
   return 0;
 }
@@ -140,7 +137,7 @@ int main(void)
 
 ### Dereferencing and modifying a value
 
-Since a pointer can access the value of the variable it points to, it can, as already sketched above, modify it. Indeed, the unary address-of (&) and dereference (\*) operators have higher precedence than arithmetic operators.
+Since a pointer can reach the value of the variable it points to, it can, as sketched above, modify it. The unary address-of (`&`) and dereference (`*`) operators have a higher precedence than the arithmetic operators.
 
 ```c showLineNumbers title="example.c"
 int nb = 42;
@@ -153,22 +150,22 @@ int *ptr = &nb;
 
 ### Notes
 
-- NULL denotes a null pointer (remember to include stddef.h or stdio.h, etc., as appropriate).
-- Type compatibility matters: the pointer type must match the type of the pointed object. That way, you tell the compiler how to interpret the value stored at that address.
-- Never dereference an uninitialized or NULL pointer: this leads to undefined behavior.
-- When working with pointers, it’s sometimes necessary to add parentheses to avoid modifying the pointer itself due to operator precedence and associativity. Example: (\*ptr)++ dereferences first, then increments the pointed value; without parentheses, \*ptr++ would increment the pointer.
+- `NULL` denotes a null pointer (include `stddef.h` or `stdio.h`, etc., depending on the context).
+- Type compatibility matters: the type of the pointer must match the type of the pointed object. That is how you tell the compiler how to interpret the value stored at that address.
+- Never dereference an uninitialised or `NULL` pointer: the behaviour is undefined.
+- With pointers, you sometimes need parentheses so as not to modify the pointer itself, because of operator precedence and associativity. For example, `(*ptr)++` dereferences first, then increments the pointed value; without the parentheses, `*ptr++` would increment the pointer.
 
 ## What are pointers useful for?
 
-So far we’ve described the fairly low-level behavior of a computer to illustrate how pointers work, and we’ve covered their syntax. However, we haven’t yet explained their purpose and the problems they solve. It’s high time we remedied that.
+So far, we have described the rather low-level behaviour of a computer to show how a pointer works, and we have covered its syntax. We have not yet explained why pointers exist and which problems they solve. It is high time we did.
 
-### Pass-by-reference vs pass-by-value
+### Pass-by-reference _vs_ pass-by-value
 
-In C, all parameters are passed by value, but you can simulate pass-by-reference with pointers.
+In C, every parameter is passed by value, but pointers let you simulate pass-by-reference.
 
 #### 1. Pass-by-value
 
-When a function takes a parameter, it receives a copy of its value. Changes inside the function have no effect on the original, because variables are local to the function.
+When a function takes a parameter, it receives a **copy** of its value. Changes made inside the function have no effect on the original, because the variables are local to the function.
 
 ```c showLineNumbers title="example.c"
 void func(int x) {
@@ -184,7 +181,7 @@ int main(void) {
 
 #### 2. “Pass-by-reference” (with a pointer)
 
-When you pass a pointer as a function parameter, you pass the address of the variable (still by value). The function receives a copy of the address, but that address provides access to the original value via dereferencing.
+When you pass a pointer to a function, you pass the address of the variable (by value as well). The function receives a copy of the address, but that copy gives access to the original value through dereferencing.
 
 ```c showLineNumbers title="example.c"
 void func(int *x) {
@@ -193,43 +190,44 @@ void func(int *x) {
 
 int main(void) {
     int a = 5;
-    func(&a);  // pass the address of a
+    func(&a);  // passes the address of a
     // a is now 100!
 }
 ```
-When you pass an object (structure) by value in C, the compiler has to copy all of its bytes. With a pointer, you pass only an address (often 8 bytes on x86_64), which avoids the copy and allows direct access to the original data.
-Main performance reasons :
 
-- No copying of potentially large blocks (structs, embedded arrays, aligned fields).
-- Less pressure on memory bandwidth and the CPU cache (fewer bytes to move).
-- Lighter function calls (you pass an address instead of a large object).
-- In-place access: the function reads/writes directly to the original object.
+When you pass an object (a structure) **by value** in C, the compiler has to copy every one of its bytes. With a **pointer**, you pass only an address (usually 8 bytes on x86_64), which avoids the copy and gives direct access to the original data. The main performance gains:
 
-### Allow storing a value instead of returning it
+- no copying of potentially large blocks (structures, embedded arrays, aligned fields);
+- less pressure on memory bandwidth and the processor cache (fewer bytes to move);
+- lighter function calls (an address instead of a large object);
+- in-place access: the function reads and writes the original object directly.
 
-When a function needs to both produce a “primary result” and signal a status (success, error, end of stream, number of elements read, etc.), you store the result via an address (pointer) parameter. This leaves the return value available to encode the status or metadata.
+### Storing a value instead of returning it
+
+When a function has to produce a “main result” and also report a status (success, error, end of stream, number of items read, etc.), the result is stored through a parameter passed by address (a pointer). The return value then stays free for the status or other metadata.
 
 ```c showLineNumbers title="example.c"
 #include <stdbool.h>
 #include <limits.h>
 
-// Returns true/false for status; writes the result via a pointer.
+// Returns true or false for the status; writes the result through a pointer.
 bool compute_sum(int a, int b, int *out_sum) {
-    if (!out_sum) return false;      // misuse error
-    long tmp = (long)a + (long)b;    // e.g., possible overflow check
+    if (!out_sum) return false;      // misuse
+    long long tmp = (long long)a + b; // long long: at least 64 bits everywhere
     if (tmp < INT_MIN || tmp > INT_MAX) return false;
-    *out_sum = (int)tmp;             // result "stored" via the pointer
+    *out_sum = (int)tmp;             // result "stored" through the pointer
     return true;                     // success status
 }
 ```
 
-In this function, the return value carries the status; the expected result is written to the address provided as a parameter.
+In this function, the return value carries the status; the expected result is written to the address passed as a parameter.
 
-A number of functions in the C standard library use this pattern, such as scanf, read, etc.
+Several functions of the C standard library work this way, such as `scanf`, `read`, etc.
 
 ### Pointer arithmetic
 
-Another advantage of pointers is their ability to perform arithmetic on memory addresses in order to iterate over data structures (such as arrays, for example) and access their values.
+Pointers also let you compute with memory addresses, to walk through data structures (arrays, for instance) and reach their values.
+
 Below, the two methods are equivalent.
 
 ```c showLineNumbers title="main.c"
@@ -250,7 +248,257 @@ int main(void)
 }
 ```
 
-Both forms are strictly equivalent: in C, a[i] is defined as \*(a + i), and the compiler produces the same code for each.
+The two forms are strictly equivalent: in C, `a[i]` is defined as `*(a + i)`, and the compiler produces the same code for both.
 
-This arithmetic is why it is essential to maintain type consistency between the pointer and the value it points to. The pointer’s type determines the size of the “step” in the arithmetic and how the bytes are interpreted. A type mismatch can lead to incorrect reads and undefined behavior.
-It is also crucial to respect the bounds of the data structures being manipulated during this kind of operation in order to avoid overflows and segmentation faults.
+This arithmetic is why the type of the pointer must match the type of the value it points to. The pointer's type sets the size of the “step” in the arithmetic, and how the bytes are interpreted. A mismatch can lead to wrong reads and undefined behaviour.
+
+You also have to stay within the bounds of the data structures you walk through this way, to avoid overflows and segmentation faults.
+
+## An array is not a pointer
+
+The equivalence between `a[i]` and `*(a + i)` leads many beginners (and a few tutorials) to conclude that an array is just a constant pointer. The freeCodeCamp course I list at the end of this article takes the time to dismantle that idea; Kernighan and Ritchie settle it in two sentences: a pointer is a variable, so `pa = a` and `pa++` are legal; an array name is not, and `a = pa` or `a++` do not compile (§5.3).
+
+You can measure the difference, literally, with the `sizeof` operator:
+
+```c showLineNumbers title="main.c"
+#include <stdio.h>
+
+int main(void)
+{
+    int  a[10];
+    int *pa = a;
+
+    printf("%zu\n", sizeof a);   // prints 40: ten 4-byte ints
+    printf("%zu\n", sizeof pa);  // prints 8: the size of an address on a 64-bit system
+    return 0;
+}
+```
+
+The array is 40 bytes reserved in one piece; the pointer, 8 bytes holding an address. In most expressions, however, the array name is converted into the address of its first element: that is what makes `a + i` possible, and it is also what happens when you pass the array to a function.
+
+### What a function receives
+
+```c showLineNumbers title="example.c"
+#include <stdio.h>
+
+void print_size(int t[10])
+{
+    printf("%zu\n", sizeof t);   // prints 8, not 40
+}
+```
+
+Despite the `[10]` in the declaration, `t` is a pointer: the function receives a copy of the address of the first element (pass-by-value, once again) and loses on the way everything it knew about the size. The compiler says so, provided you ask for its warnings (`-Wsizeof-array-argument`). Hence a convention you will find all over C: pass the size along with the array.
+
+```c showLineNumbers title="example.c"
+#include <stdio.h>
+
+void print_all(const int *t, size_t n)
+{
+    for (size_t i = 0; i < n; ++i)
+        printf("%d ", t[i]);
+}
+```
+
+The other way is to reserve a value, called a sentinel, to mark the end of the data. That is the one strings chose.
+
+## Strings
+
+In C, a string is nothing more than an array of `char` ending with the null character `'\0'`, the byte whose value is 0. The string `"abc"` therefore takes four bytes, not three. Every function in `string.h` relies on this sentinel: `strlen` counts characters up to it, `strcpy` copies up to and including it.
+
+Two declarations look very much alike and do not do the same thing at all:
+
+```c showLineNumbers title="example.c"
+char  tab[] = "abc";  // an array of 4 bytes, initialised with a copy of "abc"
+char *ptr   = "abc";  // a pointer to a string literal, which is read-only
+
+tab[0] = 'A';         // fine: the array is ours
+ptr[0] = 'A';         // undefined behaviour: most often, a segmentation fault
+```
+
+The string literal lives in an area the system protects against writing; the array is a copy that belongs to us.
+
+### The case of `strcpy`
+
+Kernighan and Ritchie spend a few pages on `strcpy` (§5.5), and to my mind it is the best exercise there is for getting used to pointer syntax. They start from a version with indices, then rewrite it, step by step, down to this one (the `ft_` prefix is 42's convention for standard library functions you rewrite yourself):
+
+```c showLineNumbers title="ft_strcpy.c"
+char *ft_strcpy(char *s, const char *t)
+{
+    char *start = s;
+
+    while ((*s++ = *t++))
+        ;
+    return start;
+}
+```
+
+Everything happens in the loop condition. `*t++` reads the character `t` points to, then moves `t` forward one slot: the postfix `++` only acts after the read. The character is written to the address `s` held before `s` moves on in turn. Finally, the value of the assignment is the copied character: the loop stops when it is `'\0'`, after copying it. Three operations per iteration, in one line. The authors admit that the form “may seem cryptic at first sight”, but hold that the idiom should be mastered, because you will see it constantly in C programs. (The double parentheses are not in the book; today's compilers ask for them, to make sure you meant an assignment and not a comparison.)
+
+Their version returns `void`; the standard library's returns the address of the destination, hence the `start` pointer set aside. One flaw remains, and the loop cannot fix it: `strcpy` ignores the size of the destination. If the source is longer, the copy spills over into the neighbouring memory, a classic source of security holes. That is why `strlcpy` exists: it takes that size, and 42's libft asks you to rewrite it.
+
+## `void *`: the generic pointer
+
+Until now, every pointer had a type: `char *`, `int *`. That type does two jobs: it tells how many bytes to read when dereferencing, and how far to move in the arithmetic. Some functions, though, have no reason to know what they handle: copying _n_ bytes from one place to another does not depend on what those bytes represent. That is the job of `void *`, the pointer to `void`, which ANSI C introduced to replace `char *` as the generic pointer (K&R, introduction to chapter 5). The freeCodeCamp course suggests reading _void_ as _generic_: a role that has not been assigned yet.
+
+A `void *` accepts the address of any object, and converts implicitly to any other pointer type. On the other hand, you can neither dereference it nor do arithmetic with it: without a type, the compiler knows neither how many bytes to read nor how far to move. (GCC allows arithmetic on `void *` as an extension, counting one byte; the standard does not.)
+
+My `ft_memcpy`, written for the libft in October 2023 (the first project of 42's common core), shows it at work:
+
+```c showLineNumbers title="ft_memcpy.c"
+void	*ft_memcpy(void *dst, const void *src, size_t n)
+{
+	size_t		i;
+
+	if (!dst && !src)
+		return (NULL);
+	i = 0;
+	while (i < n)
+	{
+		((unsigned char *)dst)[i] = ((unsigned char *)src)[i];
+		i++;
+	}
+	return (dst);
+}
+```
+
+The signature follows the standard library's: two `void *`, since the function copies bytes without caring what they mean. To read them one by one, though, they need a type again; hence the conversion to `unsigned char *`, the type through which the standard lets you read every byte of any object.
+
+## `const`: a promise to the compiler
+
+In the signature of `ft_memcpy`, `const void *src` means the function will not modify what lies at that address. If it tries, the compilation fails. Depending on where it sits, however, `const` does not protect the same thing:
+
+```c showLineNumbers title="example.c"
+char buf[] = "abc";
+
+const char *p = buf;        // the characters are protected; p can change
+char *const q = buf;        // q is fixed; the characters can change
+const char *const r = buf;  // neither can change
+```
+
+The declaration reads from right to left: `q` is a constant pointer to `char`, `p` is a pointer to constant `char`s. For that matter, `const` costs little and documents a lot: whoever reads `print_all(const int *t, size_t n)` knows, without opening the function, that their array will come out untouched.
+
+## Dynamic allocation
+
+So far, all our variables had a size known at compile time and a lifetime tied to the block that declares them: when the function returns, they disappear (they are said to live on the stack). Two needs fall outside that frame: a size you only learn at run time (a line typed at the keyboard, the contents of a file), and data that must outlive the function that created it. For both, you ask the system for memory, in an area called the heap, with `malloc`.
+
+`malloc(n)` returns a `void *` to _n_ uninitialised bytes, or `NULL` if the request cannot be met (§7.8.5). That pointer is the only way to reach this memory: lose it, and you lose the memory with it.
+
+```c showLineNumbers title="ft_strdup.c"
+#include <stdlib.h>
+#include <string.h>
+
+char *ft_strdup(const char *s)
+{
+    size_t  len = strlen(s) + 1;    // + 1 for the '\0'
+    char   *copy = malloc(len);
+
+    if (copy == NULL)
+        return NULL;                // always check
+    memcpy(copy, s, len);
+    return copy;                    // the copy outlives the function
+}
+```
+
+Whatever the function returns, the caller will have to release with `free` once it no longer needs it. That contract is written nowhere in the code: it is up to the developer to keep it, and the compiler will not help.
+
+A word on the conversion. The book writes `ip = (int *) calloc(n, sizeof(int));` and states that the returned pointer “must” be converted. The errata published by the authors take that advice back: in ANSI C, the conversion from `void *` is automatic, and the cast can even hide a forgotten `#include <stdlib.h>`. You still come across it often, because it is mandatory in C++, and because the CERT C security standard still recommends it, on the grounds that it helps the compiler catch an unintended conversion. Both camps have their arguments, and my own code does not settle the matter: in the 42 projects I did on my own (libft, get_next_line, pipex, push_swap, fdf), 54 calls to `malloc` out of 102 carry the cast.
+
+### The three classic mistakes
+
+The first is the leak: losing the last pointer to a block without having freed it. The program does not crash; it simply uses more and more memory, which hardly shows in a ten-line exercise, but ends up showing in a program that runs for a long time, such as a shell.
+
+The second is use after free (the so-called dangling pointer): the pointer still holds the address, but the memory is no longer ours. Kernighan and Ritchie give an example, a loop that frees the items of a linked list:
+
+```c showLineNumbers title="example.c"
+for (p = head; p != NULL; p = p->next)  /* WRONG */
+    free(p);
+```
+
+The `p->next` in the third part of the loop is read from a block that `free` has just given back. The right version sets aside what it needs before freeing:
+
+```c showLineNumbers title="example.c"
+for (p = head; p != NULL; p = q) {
+    q = p->next;
+    free(p);
+}
+```
+
+The third is freeing twice, or freeing something that did not come from `malloc`: “a ghastly error”, in the authors' words. One habit limits the damage: set the pointer to `NULL` right after `free`, since `free(NULL)` does nothing.
+
+## Pointers to pointers
+
+A pointer is a variable; so it has an address, which can be stored in another pointer. This is not a syntax curiosity: it is the earlier pass-by-reference, applied to a pointer. For a function to modify an `int`, you pass it an `int *`; for it to modify a `char *`, you pass it a `char **`.
+
+The textbook case is adding an item at the head of a list: the function has to change the head of the list itself, not only the item it points to. My libft version:
+
+```c showLineNumbers title="ft_lstadd_front_bonus.c"
+void	ft_lstadd_front(t_list **lst, t_list *new)
+{
+	if (!*lst)
+		new->next = NULL;
+	else
+		new->next = *lst;
+	*lst = new;
+}
+```
+
+`*lst = new` modifies the caller's pointer; with a plain `t_list *lst`, the function would only have modified its local copy, and the caller's list would not have moved.
+
+You have had the second use in front of you since your very first program: `argv`, the array of command-line arguments, is a `char **`.
+
+```c showLineNumbers title="main.c"
+#include <stdio.h>
+
+int main(int argc, char **argv)
+{
+    for (int i = 0; i < argc; ++i)
+        printf("argv[%d] = %s\n", i, argv[i]);
+    return 0;
+}
+```
+
+`./prog one two` prints three lines, since `argv[0]` holds the name of the program; and `argv[argc]` is `NULL`: one more sentinel.
+
+## Pointers to functions
+
+“In C, a function itself is not a variable, but it is possible to define pointers to functions, which can be assigned, placed in arrays, passed to functions, returned by functions, and so on” (§5.11). The freeCodeCamp course reckons a beginner will rarely use them, and it is probably right; yet you meet one very early, as soon as you want to sort an array with the standard library's `qsort`.
+
+```c showLineNumbers title="main.c"
+#include <stdio.h>
+#include <stdlib.h>
+
+static int compare_ints(const void *a, const void *b)
+{
+    int x = *(const int *)a;
+    int y = *(const int *)b;
+
+    return (x > y) - (x < y);  // -1, 0 or 1
+}
+
+int main(void)
+{
+    int    t[] = { 42, 7, 19, 3 };
+    size_t n = sizeof t / sizeof t[0];
+
+    qsort(t, n, sizeof t[0], compare_ints);
+    for (size_t i = 0; i < n; ++i)
+        printf("%d ", t[i]);   // prints 3 7 19 42
+    printf("\n");
+    return 0;
+}
+```
+
+`qsort` does not know how to sort `int`s: it knows how to sort _n_ items of _size_ bytes, provided you tell it how to compare two of them. The name `compare_ints`, without parentheses, stands for the address of the function, which `qsort` will call as many times as it needs. Almost everything above meets in this call: the array passed with its size, the generic `void *`, the `const` that promises not to modify anything, the dereference after a conversion. (The subtraction `x - y` would be shorter, but it overflows when the two values are far apart; hence the two comparisons.)
+
+## Discipline
+
+I have left aside multi-dimensional arrays, `restrict`, and the complicated declarations to which Kernighan and Ritchie devote a whole section (§5.12); they deserve an article of their own, and this one is long enough. But the groundwork is laid: an address, a variable that holds it, and the responsibility of knowing, at every moment, what it points to.
+
+Chapter 5 of the book opens with an admission I find reassuring: “Pointers have been lumped with the `goto` statement as a marvelous way to create impossible-to-understand programs. This is certainly true when they are used carelessly […]. With discipline, however, pointers can also be used to achieve clarity and simplicity.” The authors themselves began by proving the sceptics right.
+
+## Sources
+
+- Brian W. Kernighan and Dennis M. Ritchie, _The C Programming Language_, 2nd edition, Prentice Hall, 1988: chapter 5 (“Pointers and Arrays”) and section 7.8.5 (“Storage Management”).
+- The corrections to the 2nd edition, published by the authors: [_Errata for The C Programming Language, Second Edition_](https://www.bell-labs.com/usr/dmr/www/cbook/2ediffs.html).
+- freeCodeCamp, [_Pointers in C for Absolute Beginners_](https://www.youtube.com/watch?v=MIL2BK02X8A), full video course.
+- SEI CERT C Coding Standard, [MEM02-C](https://wiki.sei.cmu.edu/confluence/spaces/c/pages/87152375/MEM02-C.+Immediately+cast+the+result+of+a+memory+allocation+function+call+into+a+pointer+to+the+allocated+type).

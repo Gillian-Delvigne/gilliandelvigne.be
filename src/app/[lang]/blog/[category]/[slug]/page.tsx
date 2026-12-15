@@ -18,6 +18,9 @@ import { Dot } from "@/components/ui/Dot";
 import { permanentRedirect } from "@/i18n/navigation";
 import Mdx from "@/components/ui/Mdx";
 import Prose from "@/components/ui/Prose";
+import { DiagramProvider } from "@/components/ui/DiagramProvider";
+import { pickDiagrams } from "@/diagrams/server";
+import type { DiagramName } from "@/diagrams/types";
 
 export const generateStaticParams = () => {
     const posts = LOCALES.flatMap((locale) =>
@@ -83,6 +86,10 @@ export default async function BlogPost({
         },
     );
 
+    /* Velite has listed and checked the diagrams of the body: the page
+       sends each of them once. */
+    const diagrams = pickDiagrams(post.diagrams as DiagramName[]);
+
     const format = await getFormatter({ locale: lang });
     const t = await getTranslations("Post");
     const date = format.dateTime(new Date(post.date), {
@@ -101,9 +108,11 @@ export default async function BlogPost({
                 {t("readingTime", { minutes: post.metadata.readingTime })}
             </p>
             <div className="mt-12">
-                <Prose>
-                    <Mdx code={post.content} />
-                </Prose>
+                <DiagramProvider diagrams={diagrams}>
+                    <Prose>
+                        <Mdx code={post.content} />
+                    </Prose>
+                </DiagramProvider>
             </div>
         </div>
     );
