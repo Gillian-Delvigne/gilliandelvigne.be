@@ -1,7 +1,8 @@
 {
 	"Meta": {
 		"title": "Gillian Delvigne · Full-stack developer and learning engineer",
-		"description": "Looking for a developer who understands the business context as well as the code? JavaScript, React, Node.js, TypeScript, PostgreSQL, Python, Odoo · Belgium"
+		"description": "Looking for a developer who understands the business context as well as the code? JavaScript, React, Node.js, TypeScript, PostgreSQL, Python, Odoo · Belgium",
+		"imageAlt": "Gillian Delvigne's business card: his portrait, name, field (learning and software engineering) and website address."
 	},
 	"Nav": {
 		"home": {
