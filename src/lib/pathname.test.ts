@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { getRoutingPathname, isFilledBy } from "./pathname";
+import { getRoutingPathname, isDecodable, isFilledBy } from "./pathname";
 
 test("base path", () => {
     expect(getRoutingPathname("/about")).toBe("/about");
@@ -44,9 +44,20 @@ test("A dynamic template with its params", () => {
     ).toBe(true);
 });
 
-// An unknown category falls to the catch-all route: its params are `rest`, not `category`
+// On the global 404 (/fr/blog/fale) the address looks like a template, but no route gave params
 test("A dynamic template without its params", () => {
-    expect(
-        isFilledBy("/blog/[category]", { lang: "fr", rest: ["blog", "fale"] }),
-    ).toBe(false);
+    expect(isFilledBy("/blog/[category]", {})).toBe(false);
+});
+
+test("A plain address is decodable", () => {
+    expect(isDecodable("/fr/projets/elausys")).toBe(true);
+});
+
+test("A well-formed escape is decodable", () => {
+    expect(isDecodable("/fr/caf%C3%A9")).toBe(true);
+});
+
+// %E0 opens a three-byte UTF-8 sequence that never comes: decodeURI throws
+test("A broken escape is not decodable", () => {
+    expect(isDecodable("/fr/bad%E0")).toBe(false);
 });

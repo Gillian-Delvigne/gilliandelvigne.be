@@ -29,3 +29,14 @@ export const isFilledBy = (
         .filter(isDynamic)
         .every((segment) => segment.slice(1, -1) in params);
 };
+
+/* An address whose escapes are not valid UTF-8 (`/fr/bad%E0`): decodeURI
+   throws on it, and next-intl's usePathname calls decodeURI unguarded. */
+export const isDecodable = (path: string): boolean => {
+    try {
+        decodeURI(path);
+        return true;
+    } catch {
+        return false;
+    }
+};
