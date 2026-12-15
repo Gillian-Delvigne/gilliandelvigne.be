@@ -99,6 +99,28 @@ const swapPlaceholders = (svg: string, pairs: [string, string][]): string => {
     return svg;
 };
 
+/* Mermaid writes coordinates with up to 16 decimals (13.507812499999998):
+   two are a hundredth of a pixel, and the save-lives mission graph drops
+   from 160 to 76 KB. Only geometry attributes are touched, never the
+   style, the ids or the text. */
+const GEOMETRY_ATTRIBUTE =
+    / (d|points|transform|viewBox|x|y|x1|y1|x2|y2|width|height|rx|ry|cx|cy|r)="([^"]*)"/g;
+const LONG_DECIMAL = /-?\d+\.\d{3,}/g;
+
+const roundCoordinates = (svg: string): string =>
+    svg.replace(
+        GEOMETRY_ATTRIBUTE,
+        (_, attribute: string, value: string) =>
+            ` ${attribute}="${value.replace(LONG_DECIMAL, (n) =>
+                String(Number(Number(n).toFixed(2))),
+            )}"`,
+    );
+
+/* data-points holds each edge's points for Mermaid's own script, which the
+   site never loads. */
+const dropEdgePoints = (svg: string): string =>
+    svg.replace(/ data-points="[^"]*"/g, "");
+
 // assert there is no remaining raw hexadecimal, rgb(…), rgba(…), hsl(…) and named (white, black) color in svg
 const assertNoRawColor = (
     name: string,
@@ -162,6 +184,7 @@ const renderOneDiagram = async (
     let svg = new TextDecoder().decode(data);
 
     svg = swapPlaceholders(svg, replacements);
+    svg = dropEdgePoints(roundCoordinates(svg));
     assertNoRawColor(name, svg, ignored);
     const { title, desc } = requireAccessibleText(name, rawTitle, rawDesc);
     return { title, desc, svg, width: readWidth(name, svg), hash };
