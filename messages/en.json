@@ -342,9 +342,9 @@
 	},
 	"NotFound": {
 		"meta": "Page not found",
-		"kicker": "Error 404",
-		"title": "This page doesn't exist",
-		"dek": "The address may be mistyped, or the page has moved.",
+		"code": "Error",
+		"title": "Page not found",
+		"dek": "Check the address above: it may be mistyped, or the page has moved.",
 		"home": "Back to the home page",
 		"projects": "See the projects"
 	}

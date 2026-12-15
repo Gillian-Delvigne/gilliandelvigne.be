@@ -3,11 +3,20 @@ import { NextIntlClientProvider } from "next-intl";
 import { inter, ibmPlexMono } from "@/app/fonts";
 import { getPageLocale } from "@/lib/getPageLocale";
 import { getNavItems } from "@/data/nav";
+import { cn } from "@/lib/cn";
 import SiteNav from "./SiteNav";
 import { Footer } from "./Footer";
 import Halo from "./Halo";
 
-export const SiteDocument = async ({ children }: { children: ReactNode }) => {
+/* `mainClassName` lets one page change how <main> lays out its content
+   (the 404 centres itself in the space between menu and footer). */
+export const SiteDocument = async ({
+    children,
+    mainClassName,
+}: {
+    children: ReactNode;
+    mainClassName?: string;
+}) => {
     const navItems = await getNavItems();
     const locale = await getPageLocale();
 
@@ -20,7 +29,9 @@ export const SiteDocument = async ({ children }: { children: ReactNode }) => {
                 <Halo />
                 <NextIntlClientProvider>
                     <SiteNav items={navItems} />
-                    <main className="grow">{children}</main>
+                    <main className={cn("grow", mainClassName)}>
+                        {children}
+                    </main>
                     <Footer />
                 </NextIntlClientProvider>
             </body>
