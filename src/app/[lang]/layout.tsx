@@ -15,6 +15,14 @@ export const generateStaticParams = () => {
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("Meta");
     const locale = await getPageLocale();
+    /* The About page's business card, one per language, exported from the
+       validated mockup (specs/mockups/og-image). */
+    const image = {
+        url: `/og/${locale}.jpg`,
+        width: 1200,
+        height: 630,
+        alt: t("imageAlt"),
+    };
 
     return {
         metadataBase: SITE.url,
@@ -26,6 +34,11 @@ export async function generateMetadata(): Promise<Metadata> {
         openGraph: {
             siteName: SITE.name,
             locale: ogLocales[locale],
+            images: [image],
+        },
+        twitter: {
+            card: "summary_large_image",
+            images: [image],
         },
     };
 }

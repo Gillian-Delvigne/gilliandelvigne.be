@@ -1,7 +1,8 @@
 {
 	"Meta": {
 		"title": "Gillian Delvigne · Développeur full-stack et ingénieur pédagogique",
-		"description": "En quête d'un développeur qui comprend autant le code que le contexte métier\u202f? JavaScript, React, Node.js, TypeScript, PostgreSQL, Python, Odoo · Belgique"
+		"description": "En quête d'un développeur qui comprend autant le code que le contexte métier\u202f? JavaScript, React, Node.js, TypeScript, PostgreSQL, Python, Odoo · Belgique",
+		"imageAlt": "Carte de visite de Gillian Delvigne : son portrait, son nom, son métier (ingénierie pédagogique et logicielle) et l'adresse de son site."
 	},
 	"Nav": {
 		"home": {
