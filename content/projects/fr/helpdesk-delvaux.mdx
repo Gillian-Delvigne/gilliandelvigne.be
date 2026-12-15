@@ -1,7 +1,7 @@
 ---
 type: project
 title: Helpdesk Delvaux & Fils
-dek: "Une application de tickets en Flask, écrite à quatre sur un framework maison inspiré d'Odoo : j'y ai porté les comptes, l'authentification et les équipes, de la base de données à l'écran."
+dek: "Une application de tickets en Flask, écrite à quatre sur un framework maison inspiré d'Odoo : j'y ai porté les comptes, l'authentification et les équipes, de la base de données à l'écran."
 translationKey: helpdesk-flask
 date: 2026-06-01
 status: live
@@ -13,9 +13,9 @@ ref: PRJ-05
 order: 3
 featured: true
 evidence:
-  scope: "Quatorze tables, et pour chacune sept couches : modèle, formulaire, DTO, mapper, service, contrôleur, vue."
+  scope: "Quatorze tables, et pour chacune sept couches : modèle, formulaire, DTO, mapper, service, contrôleur, vue."
   coupling: "Quatre développeurs sur un même dépôt, une branche par fonctionnalité, et un squelette de framework imposé."
-  stakes: "Une faille de droits exposerait les tickets d'un client à un autre : c'est pourquoi chaque route passe par le même décorateur."
+  stakes: "Une faille de droits exposerait les tickets d'un client à un autre : c'est pourquoi chaque route passe par le même décorateur."
   conformance: "Le sujet des formateurs et un squelette de framework imposé, avec son découpage en couches."
   rules: "Trois profils cloisonnés (client, technicien, administrateur), et un cycle de vie du ticket qui autorise la réouverture."
   disciplines: "Modélisation, logique serveur, sécurité et interfaces Jinja."
@@ -25,19 +25,19 @@ media:
   gallery:
     - kind: capture
       src: ../assets/helpdesk-flask/01-tickets.webp
-      caption: "La file des tickets vue par un technicien ; la mise en page, reprise sur tous les écrans de l'application, et les tickets de démonstration sont de moi."
+      caption: "La file des tickets vue par un technicien ; la mise en page, reprise sur tous les écrans de l'application, et les tickets de démonstration sont de moi."
     - kind: capture
       src: ../assets/helpdesk-flask/02-ticket.webp
-      caption: "Un ticket résolu, avec son statut, sa catégorie et sa priorité ; la règle qui décide qui peut l'ouvrir est la mienne."
+      caption: "Un ticket résolu, avec son statut, sa catégorie et sa priorité ; la règle qui décide qui peut l'ouvrir est la mienne."
     - kind: capture
       src: ../assets/helpdesk-flask/03-connexion.webp
-      caption: "La connexion : un jeton signé déposé dans un cookie, puis chacun arrive sur son tableau de bord, le personnel d'un côté, les clients de l'autre."
+      caption: "La connexion : un jeton signé déposé dans un cookie, puis chacun arrive sur son tableau de bord, le personnel d'un côté, les clients de l'autre."
     - kind: capture
       src: ../assets/helpdesk-flask/04-utilisateurs.webp
       caption: "Les comptes et leurs rôles, vus par l'administration. Un même compte peut être client et administrateur."
     - kind: capture
       src: ../assets/helpdesk-flask/05-equipes.webp
-      caption: "Les équipes du support, la partie que j'ai développée : liste, création, modification, suppression."
+      caption: "Les équipes du support, la partie que j'ai développée : liste, création, modification, suppression."
     - kind: capture
       src: ../assets/helpdesk-flask/06-equipe-modifier.webp
       caption: "Modifier une équipe et choisir ses membres parmi les techniciens."
@@ -48,19 +48,19 @@ media:
 
 ## Le besoin
 
-Delvaux & Fils est une PME logistique fictive de 200 personnes, imaginée par nos formateurs de Technobel. Son support informatique gère les demandes par e-mail et dans un fichier Excel partagé : des demandes perdues, aucune traçabilité, aucune statistique. Il fallait l'application qui remplace le fichier, à quatre, sur un squelette de framework maison inspiré de l'architecture d'Odoo.
+Delvaux & Fils est une PME logistique fictive de 200 personnes, imaginée par nos formateurs de Technobel. Son support informatique gère les demandes par e-mail et dans un fichier Excel partagé : des demandes perdues, aucune traçabilité, aucune statistique. Il fallait l'application qui remplace le fichier, à quatre, sur un squelette de framework maison inspiré de l'architecture d'Odoo.
 
 ## La difficulté
 
-Les quatorze modèles s'écrivaient ensemble le premier jour ; ensuite, chacun possédait les couches supérieures de ses entités. Le risque était connu : quatre personnes qui touchent au même domaine finissent par se marcher dessus. L'architecture en couches (le modèle, le DTO qui transporte les données, le mapper qui les convertit, le service qui porte la règle, le contrôleur qui répond à la route) coûte cher le premier jour ; elle se rembourse quand chacun peut avancer dans sa couche sans attendre les autres.
+Les quatorze modèles s'écrivaient ensemble le premier jour ; ensuite, chacun possédait les couches supérieures de ses entités. Le risque était connu : quatre personnes qui touchent au même domaine finissent par se marcher dessus. L'architecture en couches (le modèle, le DTO qui transporte les données, le mapper qui les convertit, le service qui porte la règle, le contrôleur qui répond à la route) coûte cher le premier jour ; elle se rembourse quand chacun peut avancer dans sa couche sans attendre les autres.
 
-<Diagram name="helpdesk-layers" caption="Une requête traverse les couches dans un seul sens : la route, le décorateur, le contrôleur, le service, puis la base." />
+<Diagram name="helpdesk-layers" caption="Une requête traverse les couches dans un seul sens : la route, le décorateur, le contrôleur, le service, puis la base." />
 
 ## La réalisation
 
 Dans l'équipe, j'ai porté le domaine des comptes, des rôles et des équipes, et la sécurité de toute l'application. J'ai écrit les modèles, les DTO et les mappers de mon domaine, toute l'inscription des utilisateurs, l'authentification par JWT (avec un mot de passe haché en argon2), la gestion des équipes (créer, modifier, supprimer, ajouter et retirer des membres) et leurs interfaces en Flask et Jinja, avec des macros partagées par toute l'équipe pour les formulaires, les fenêtres de confirmation et les notifications.
 
-Le morceau que je montrerais en premier est un décorateur. Une ligne au-dessus d'une route suffit à la protéger : l'administrateur passe toujours, un rôle peut être exigé, ou bien seul le propriétaire de la ressource est admis.
+Le morceau que je montrerais en premier est un décorateur. Une ligne au-dessus d'une route suffit à la protéger : l'administrateur passe toujours, un rôle peut être exigé, ou bien seul le propriétaire de la ressource est admis.
 
 ```python
 def auth_required(role_name=None, is_current_user=False):
@@ -90,4 +90,4 @@ def auth_required(role_name=None, is_current_user=False):
 
 ## Le bilan
 
-L'application tourne, avec ses trois profils cloisonnés et le cycle de vie complet du ticket. Le sens des dépendances, qu'on apprend comme une règle d'école, est en fait ce qui permet de travailler en parallèle : à quatre, c'est la différence entre un dépôt qui avance et un dépôt qui se bloque.
+L'application tourne, avec ses trois profils cloisonnés et le cycle de vie complet du ticket. Le sens des dépendances, qu'on apprend comme une règle d'école, est en fait ce qui permet de travailler en parallèle : à quatre, c'est la différence entre un dépôt qui avance et un dépôt qui se bloque.
