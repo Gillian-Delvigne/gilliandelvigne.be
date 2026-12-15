@@ -77,6 +77,19 @@ test("no gallery leads with a diagram", () => {
     expect(leadingWithDiagram).toEqual([]);
 });
 
+test("every diagram of a gallery is in its project's list", () => {
+    // The page sends the listed diagrams once; one missing would leave its
+    // place empty.
+    const missing = projects.flatMap((p) =>
+        (p.media?.gallery ?? [])
+            .filter((item) => item.kind === "diagram")
+            .filter((item) => !p.diagrams.includes(item.src))
+            .map((item) => `${p.locale}/${p.slug}: ${item.src}`),
+    );
+    expect(missing).toEqual([]);
+    expect(projects.some((p) => p.diagrams.length)).toBe(true);
+});
+
 describe("getNextProject", () => {
     test("elausys leads to helpdesk-delvaux, second of eleven", () => {
         const next = getNextProject("fr", "elausys");
