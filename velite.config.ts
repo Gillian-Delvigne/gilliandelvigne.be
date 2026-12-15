@@ -11,6 +11,11 @@ import * as path from "path";
 import messages from "./messages/fr.json";
 import { diagrams } from "./src/diagrams/generated";
 import { diagramNamesIn } from "./src/content/diagramNames";
+import {
+    plainSpacesIn,
+    proseOf,
+    stringsOf,
+} from "./src/content/frenchSpacing";
 import { codeTheme } from "@/lib/code-theme";
 import { STAGES, type Step } from "@/data/timeline";
 
@@ -98,7 +103,27 @@ const withDiagrams = <T extends { media?: { gallery?: GalleryItem[] } }>(
     return { ...data, diagrams: names };
 };
 
-const checkCategoryValidity =(item: Post, categoryKeys: string[]) => {
+/* A French file with a plain space before : ; ! ? or inside « » is reported,
+   never rewritten: the production build stops on it (strict), the dev server
+   warns. Diagram captions in the body are an MDX tag, left to the review. */
+const checkFrenchSpacing = <T extends { path: string }>(
+    data: T,
+    ctx: z.RefinementCtx,
+): T => {
+    if (data.path.split("/")[1] !== "fr") return data;
+    const prose = [
+        ...stringsOf(ctx.meta.records),
+        ...(ctx.meta.mdast ? proseOf(ctx.meta.mdast) : []),
+    ];
+    for (const excerpt of prose.flatMap(plainSpacesIn))
+        ctx.addIssue({
+            code: s.ZodIssueCode.custom,
+            message: `Plain space before French punctuation: "${excerpt}"`,
+        });
+    return data;
+};
+
+const checkCategoryValidity = (item: Post, categoryKeys: string[]) => {
     const errors = [];
 
     const itemKey = `${item.locale}/${item.category}`;
@@ -225,7 +250,11 @@ export default defineConfig({
                     content: s.mdx(),
                 })
                 .transform((data, ctx) =>
-                    withLocaleCategorySlug(data, ctx, BLOG_SEGMENTS),
+                    withLocaleCategorySlug(
+                        checkFrenchSpacing(data, ctx),
+                        ctx,
+                        BLOG_SEGMENTS,
+                    ),
                 ),
         },
         projects: {
@@ -329,7 +358,7 @@ export default defineConfig({
                 })
                 .transform((data, ctx) =>
                     withLocaleSlug(
-                        withDiagrams(data, ctx),
+                        withDiagrams(checkFrenchSpacing(data, ctx), ctx),
                         ctx,
                         DEFAULT_SEGMENTS,
                     ),
@@ -349,7 +378,11 @@ export default defineConfig({
                     description: s.mdx(),
                 })
                 .transform((data, ctx) =>
-                    withLocaleSlug(data, ctx, DEFAULT_SEGMENTS),
+                    withLocaleSlug(
+                        checkFrenchSpacing(data, ctx),
+                        ctx,
+                        DEFAULT_SEGMENTS,
+                    ),
                 ),
         },
     },

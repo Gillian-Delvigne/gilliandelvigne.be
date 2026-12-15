@@ -1,7 +1,7 @@
 {
 	"Meta": {
 		"title": "Gillian Delvigne · Développeur full-stack et ingénieur pédagogique",
-		"description": "En quête d'un développeur qui comprend autant le code que le contexte métier ? JavaScript, React, Node.js, TypeScript, PostgreSQL, Python, Odoo · Belgique"
+		"description": "En quête d'un développeur qui comprend autant le code que le contexte métier\u202f? JavaScript, React, Node.js, TypeScript, PostgreSQL, Python, Odoo · Belgique"
 	},
 	"Nav": {
 		"home": {
@@ -10,12 +10,12 @@
 		},
 		"about": {
 			"label": "À propos",
-			"dek": "De la pédagogie au développement : comprendre les usages, puis concevoir les outils.",
+			"dek": "De la pédagogie au développement\u00a0: comprendre les usages, puis concevoir les outils.",
 			"meta": "Des lettres au code : la Croix-Rouge, l'ULB, puis 42 Belgium et Elausys. Le parcours d'un ingénieur pédagogique et développeur full-stack, et son CV."
 		},
 		"portfolio": {
 			"label": "Projets",
-			"dek": "{count} projets, du web au système, de la pédagogie au code, chacun mesuré sur six critères : chaque branche de son graphe dit ce qu'il a exigé, de 0 à 4."
+			"dek": "{count} projets, du web au système, de la pédagogie au code, chacun mesuré sur six critères\u00a0: chaque branche de son graphe dit ce qu'il a exigé, de 0 à 4."
 		},
 		"blog": {
 			"label": "Blog",
@@ -25,7 +25,7 @@
 		"contact": {
 			"label": "Contact",
 			"dek": "Une proposition, une question, ou simplement l'envie d'en discuter.",
-			"meta": "Un projet à démarrer, un poste à pourvoir, une question ? Écrivez-moi. Développeur full-stack en Belgique."
+			"meta": "Un projet à démarrer, un poste à pourvoir, une question\u202f? Écrivez-moi. Développeur full-stack en Belgique."
 		}
 	},
 	"Breadcrumb": {
@@ -52,19 +52,19 @@
 		"offers": {
 			"kicker": "Savoir-faire",
 			"title": "Partir du besoin des utilisateurs",
-			"dek": "Chaque projet part d'un problème observé ; à moi de proposer la solution qui convient, puis de la réaliser.",
+			"dek": "Chaque projet part d'un problème observé\u202f; à moi de proposer la solution qui convient, puis de la réaliser.",
 			"items": {
 				"site": {
 					"title": "Un site",
-					"body": "Pour un artisan, une PME ou une institution : de l'identité visuelle à la mise en ligne."
+					"body": "Pour un artisan, une PME ou une institution\u00a0: de l'identité visuelle à la mise en ligne."
 				},
 				"app": {
 					"title": "Une application sur mesure",
-					"body": "Quand les outils du marché ne collent pas au métier : base de données, serveur, interfaces et mise en ligne."
+					"body": "Quand les outils du marché ne collent pas au métier\u00a0: base de données, serveur, interfaces et mise en ligne."
 				},
 				"training": {
 					"title": "Un dispositif de formation",
-					"body": "Pour former des publics réels : parcours en ligne, application, simulation à embranchements ou jeu sérieux."
+					"body": "Pour former des publics réels\u00a0: parcours en ligne, application, simulation à embranchements ou jeu sérieux."
 				},
 				"odoo": {
 					"title": "Des modules Odoo",
@@ -74,7 +74,7 @@
 		}
 	},
 	"Footer": {
-		"process": "Les spécifications et les maquettes de ce site ont été produites par Claude, à partir de mon besoin. J'ai écrit l'essentiel du code à la main : pour le plaisir de coder, pour conserver mes acquis et pour continuer d'apprendre. <link>Le code est public</link>.",
+		"process": "Les spécifications et les maquettes de ce site ont été produites par Claude, à partir de mon besoin. J'ai écrit l'essentiel du code à la main\u00a0: pour le plaisir de coder, pour conserver mes acquis et pour continuer d'apprendre. <link>Le code est public</link>.",
 		"stack": "Stack",
 		"country": "Belgique",
 		"cv": "CV (PDF, <weight>{size}</weight>)",
@@ -95,7 +95,7 @@
 			"btn-action": "Envoyer",
 			"errors": {
 				"name-required": "Il me manque votre nom.",
-				"name-too-long": "Ce nom est trop long : {max} caractères au maximum.",
+				"name-too-long": "Ce nom est trop long\u00a0: {max} caractères au maximum.",
 				"email-required": "Sans adresse, impossible de vous répondre.",
 				"email-invalid": "Cette adresse ne semble pas valide. Vérifiez le @ et le domaine.",
 				"message-required": "Écrivez-moi quelques mots.",
@@ -155,8 +155,8 @@
 		"expand": "Agrandir l'image",
 		"expandedClose": "Fermer la vue agrandie",
 		"open": "Galerie {total, plural, one {# média} other {# médias}}",
-		"openItem": "Ouvrir : {caption}",
-		"more": "Ouvrir : {caption}, et {count} médias de plus",
+		"openItem": "Ouvrir\u00a0: {caption}",
+		"more": "Ouvrir\u00a0: {caption}, et {count} médias de plus",
 		"video": "Vidéo"
 	},
 	"Difficulty": {
@@ -166,7 +166,7 @@
 		"evidence": "Concrètement",
 		"value": "Valeur",
 		"outOf": "sur",
-		"peak": "Le plus exigeant : <b>{axes}</b>.",
+		"peak": "Le plus exigeant\u00a0: <b>{axes}</b>.",
 		"axes": {
 			"scope": "Taille du système",
 			"coupling": "Dépendances",
@@ -176,12 +176,12 @@
 			"disciplines": "Polyvalence"
 		},
 		"definitions": {
-			"scope": "Combien de pièces différentes faut-il faire fonctionner ensemble ? (un site, un serveur, une base de données, des services extérieurs)",
-			"coupling": "Combien d'interlocuteurs, humains ou techniques, le projet doit-il tenir d'accord ? Quand l'un change, les autres doivent suivre (côté code : API, services connectés ; côté organisation : départements, partenaires, client)",
-			"stakes": "Que se passe-t-il quand ça casse ? (une gêne, de l'argent perdu, des données exposées)",
-			"conformance": "Faut-il reproduire exactement un modèle imposé ? (un cahier des charges, une norme, un programme existant)",
-			"rules": "Combien de règles propres au métier le projet doit-il appliquer ? (exceptions, cas particuliers, spécificités, embranchements)",
-			"disciplines": "Combien de casquettes différentes le projet a-t-il demandées ? (développement frontend, développement backend, design, rédaction, pédagogie)"
+			"scope": "Combien de pièces différentes faut-il faire fonctionner ensemble\u202f? (un site, un serveur, une base de données, des services extérieurs)",
+			"coupling": "Combien d'interlocuteurs, humains ou techniques, le projet doit-il tenir d'accord\u202f? Quand l'un change, les autres doivent suivre (côté code\u00a0: API, services connectés\u202f; côté organisation\u00a0: départements, partenaires, client)",
+			"stakes": "Que se passe-t-il quand ça casse\u202f? (une gêne, de l'argent perdu, des données exposées)",
+			"conformance": "Faut-il reproduire exactement un modèle imposé\u202f? (un cahier des charges, une norme, un programme existant)",
+			"rules": "Combien de règles propres au métier le projet doit-il appliquer\u202f? (exceptions, cas particuliers, spécificités, embranchements)",
+			"disciplines": "Combien de casquettes différentes le projet a-t-il demandées\u202f? (développement frontend, développement backend, design, rédaction, pédagogie)"
 		},
 		"levels": {
 			"0": {
@@ -246,7 +246,7 @@
 				"education": {
 					"name": "Langues et lettres",
 					"role": "Études universitaires",
-					"description": "Des études de lettres ; le code, déjà, en autodidacte depuis mes 15 ans."
+					"description": "Des études de lettres\u202f; le code, déjà, en autodidacte depuis mes 15 ans."
 				},
 				"editorial": {
 					"name": "UNamur et édition",
@@ -256,22 +256,22 @@
 				"van-in": {
 					"name": "Van In/De Boeck",
 					"role": "Assistant d'édition ICT",
-					"description": "Assistant d'édition ICT : plateformes et livres interactifs."
+					"description": "Assistant d'édition ICT\u00a0: plateformes et livres interactifs."
 				},
 				"mediasset": {
 					"name": "Mediasset",
 					"role": "Fondateur, édition numérique et digital learning",
-					"description": "Agence de digital learning : création de supports numériques."
+					"description": "Agence de digital learning\u00a0: création de supports numériques."
 				},
 				"red-cross": {
 					"name": "Croix-Rouge",
 					"role": "Digital Learning Manager",
-					"description": "Digital Learning Manager : dispositifs de formation, transition numérique, premiers outils codés en interne."
+					"description": "Digital Learning Manager\u00a0: dispositifs de formation, transition numérique, premiers outils codés en interne."
 				},
 				"ulb-cpfb": {
 					"name": "ULB et CPFB",
 					"role": "Conseiller techno-pédagogique",
-					"description": "Ingénierie pédagogique : dispositifs de formation, simulations et plateformes."
+					"description": "Ingénierie pédagogique\u00a0: dispositifs de formation, simulations et plateformes."
 				},
 				"freelance": {
 					"name": "Freelance",
@@ -291,22 +291,22 @@
 				"technobel": {
 					"name": "Technobel",
 					"role": "Formation intensive Développeur Odoo",
-					"description": "Développeur Odoo : Python, PostgreSQL, modules métier."
+					"description": "Développeur Odoo\u00a0: Python, PostgreSQL, modules métier."
 				}
 			},
 			"turns": {
 				"heading": "Trois périodes professionnelles",
 				"code": {
 					"title": "Le code s'invite dans le métier",
-					"story": "En 2013, chez Van In/De Boeck, les manuels passent du papier au numérique, et le développement entre dans mes fonctions. En 2017, à la Croix-Rouge, je conçois des formations numériques pour des publics variés (salariés, volontaires, grand public) : l'e-learning de Premiers secours en route, conçu avec les référents métier puis implémenté, a formé environ 90 000 candidats au permis de 2018 à 2026. Quand un outil manque, je le crée (comme une application pour gérer les inscriptions aux formations) ; quand il me dépasse, je le pilote du cahier des charges au déploiement : à son lancement en 2019, l'application Premiers Secours a passé les 25 000 utilisateurs. En 2020, je deviens ingénieur pédagogique indépendant, et j'obtiens un certificat interuniversitaire en ingénierie de formation."
+					"story": "En 2013, chez Van In/De Boeck, les manuels passent du papier au numérique, et le développement entre dans mes fonctions. En 2017, à la Croix-Rouge, je conçois des formations numériques pour des publics variés (salariés, volontaires, grand public)\u00a0: l'e-learning de Premiers secours en route, conçu avec les référents métier puis implémenté, a formé environ 90\u202f000 candidats au permis de 2018 à 2026. Quand un outil manque, je le crée (comme une application pour gérer les inscriptions aux formations)\u202f; quand il me dépasse, je le pilote du cahier des charges au déploiement\u00a0: à son lancement en 2019, l'application Premiers Secours a passé les 25\u202f000 utilisateurs. En 2020, je deviens ingénieur pédagogique indépendant, et j'obtiens un certificat interuniversitaire en ingénierie de formation."
 				},
 				"both": {
 					"title": "Deux voies en parallèle",
-					"story": "Conseiller techno-pédagogique au CPFB dès 2020, puis à l'ULB en 2021, je conçois l'officine pédagogique virtuelle de la faculté de pharmacie, j'administre Moodle et Azure, et j'accompagne formateurs et professeurs dans leur passage au numérique. En 2021 aussi, en freelance, je livre mes premiers développements sur mesure. Dans les deux cas, je pars des utilisateurs : des étudiants en pharmacie, un menuisier, un organisme de formation."
+					"story": "Conseiller techno-pédagogique au CPFB dès 2020, puis à l'ULB en 2021, je conçois l'officine pédagogique virtuelle de la faculté de pharmacie, j'administre Moodle et Azure, et j'accompagne formateurs et professeurs dans leur passage au numérique. En 2021 aussi, en freelance, je livre mes premiers développements sur mesure. Dans les deux cas, je pars des utilisateurs\u00a0: des étudiants en pharmacie, un menuisier, un organisme de formation."
 				},
 				"fulltime": {
 					"title": "La programmation à temps plein",
-					"story": "En 2023, je fais du code mon métier : las d'externaliser des développements complexes, coûteux et toujours un peu à côté du besoin, je me forme à 42 Belgium pour les fondations, je passe à la production chez Elausys en 2025, puis à Odoo chez Technobel en 2026. L'IA écrit désormais une part du code ; il reste à décider quoi construire, et à en répondre une fois en ligne. C'est à cela que la pédagogie m'a préparé : comprendre l'usage avant de concevoir."
+					"story": "En 2023, je fais du code mon métier\u00a0: las d'externaliser des développements complexes, coûteux et toujours un peu à côté du besoin, je me forme à 42 Belgium pour les fondations, je passe à la production chez Elausys en 2025, puis à Odoo chez Technobel en 2026. L'IA écrit désormais une part du code\u202f; il reste à décider quoi construire, et à en répondre une fois en ligne. C'est à cela que la pédagogie m'a préparé\u00a0: comprendre l'usage avant de concevoir."
 				}
 			},
 			"hints": {
@@ -337,7 +337,7 @@
 		}
 	},
 	"Cta": {
-		"ask": "Un projet à démarrer, ou un poste à pourvoir ? Parlons-en.",
+		"ask": "Un projet à démarrer, ou un poste à pourvoir\u202f? Parlons-en.",
 		"contact": "Me contacter"
 	},
 	"NotFound": {
