@@ -147,7 +147,7 @@ export const ProjectMedia = ({
                 {total > 1 && (
                     <span className="absolute right-3 bottom-3 inline-flex items-center gap-2 rounded-md border border-(--line) bg-bg/80 px-3 py-1.5 text-sm font-medium text-ink backdrop-blur-sm transition-colors duration-(--dur-micro) group-hover:border-(--brand-border) group-hover:text-brand">
                         <IconGallery className="size-icon-sm" />
-                        {t("gallery")}
+                        {t("gallery")}{" "}
                         <span className="font-mono text-xs text-dim">
                             {total}
                         </span>
@@ -173,9 +173,16 @@ export const ProjectMedia = ({
                                 <button
                                     type="button"
                                     onClick={() => openAt(at)}
-                                    aria-label={t("openItem", {
-                                        caption: item.caption,
-                                    })}
+                                    aria-label={
+                                        moreWide || moreNarrow
+                                            ? t("more", {
+                                                  caption: item.caption,
+                                                  count: rest - 1,
+                                              })
+                                            : t("openItem", {
+                                                  caption: item.caption,
+                                              })
+                                    }
                                     className={cn(
                                         FRAME,
                                         "group rounded-md border-(--line-soft)",

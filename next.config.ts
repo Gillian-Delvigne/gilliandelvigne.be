@@ -18,6 +18,7 @@ const AsyncConfigWithVelite = async (phase: string): Promise<NextConfig> => {
     const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
     const nextConfig: NextConfig = {
+        experimental: { globalNotFound: true },
         images: {
             qualities: [75, 90],
         },

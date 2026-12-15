@@ -48,7 +48,7 @@ const ProjectFilterView = ({
                     </label>
                 ))}
             </fieldset>
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(var(--width-card),1fr))] gap-6">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(min(var(--width-card),100%),1fr))] gap-6">
                 {cardsOf(choice).map((card) => (
                     <Fragment key={card.key}>{card.card}</Fragment>
                 ))}

@@ -1,7 +1,6 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { argv } from "node:process";
 import { join, basename, extname } from "node:path";
-import { pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import type { Browser } from "puppeteer";
 import type { ParseMDDOptions } from "@mermaid-js/mermaid-cli";
@@ -12,6 +11,7 @@ const SOURCE_DIR = join(ROOT, "diagrams");
 const CONFIG_DIR = "config";
 const TARGET = join(ROOT, "src", "diagrams", "generated.ts");
 const MMD_EXT = ".mmd";
+const EXPORT = "export const diagrams = ";
 const THEME_FILE = "theme.json";
 const TOKENS_FILE = "tokens.json";
 
@@ -79,13 +79,13 @@ const hashSource = (source: string, commonsHash: string): string => {
 
 const readPrevious = async (): Promise<Record<string, Diagram>> => {
     try {
-        const previous = await import(pathToFileURL(TARGET).href);
-        return previous.diagrams;
+        const previous = await readFile(TARGET, "utf8");
+        return JSON.parse(previous.slice(EXPORT.length).trimEnd().slice(0, -1));
     } catch (error: unknown) {
         if (
             error instanceof Error &&
             "code" in error &&
-            error.code === "ERR_MODULE_NOT_FOUND"
+            error.code === "ENOENT"
         )
             return {};
         throw error;
@@ -230,7 +230,7 @@ try {
             );
         else console.info("No changes since the last time");
     } else {
-        const generated = `export const diagrams = ${JSON.stringify(newDiagrams)};\n`;
+        const generated = `${EXPORT}${JSON.stringify(newDiagrams)};\n`;
         await writeFile(TARGET, generated);
         console.info("All SVG generated!");
     }

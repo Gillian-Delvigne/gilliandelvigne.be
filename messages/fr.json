@@ -11,7 +11,7 @@
 		"about": {
 			"label": "À propos",
 			"dek": "De la pédagogie au développement : comprendre les usages, puis concevoir les outils.",
-			"meta": "Des lettres au code : la Croix-Rouge, l'ULB, puis 42 Belgium et Elausys. Le parcours d'un ingénieur pédagogique devenu développeur full-stack, et son CV."
+			"meta": "Des lettres au code : la Croix-Rouge, l'ULB, puis 42 Belgium et Elausys. Le parcours d'un ingénieur pédagogique et développeur full-stack, et son CV."
 		},
 		"portfolio": {
 			"label": "Projets",
@@ -154,9 +154,9 @@
 		"counterLabel": "Média {current} sur {total}",
 		"expand": "Agrandir l'image",
 		"expandedClose": "Fermer la vue agrandie",
-		"open": "Ouvrir la galerie ({total} médias)",
+		"open": "Galerie {total, plural, one {# média} other {# médias}}",
 		"openItem": "Ouvrir : {caption}",
-		"more": "et {count} médias de plus",
+		"more": "Ouvrir : {caption}, et {count} médias de plus",
 		"video": "Vidéo"
 	},
 	"Difficulty": {
@@ -339,5 +339,13 @@
 	"Cta": {
 		"ask": "Un projet à démarrer, ou un poste à pourvoir ? Parlons-en.",
 		"contact": "Me contacter"
+	},
+	"NotFound": {
+		"meta": "Page introuvable",
+		"code": "Erreur",
+		"title": "Page introuvable",
+		"dek": "Vérifiez l'adresse ci-dessus : elle est peut-être mal saisie, ou la page a changé de place.",
+		"home": "Retour à l'accueil",
+		"projects": "Voir les projets"
 	}
 }

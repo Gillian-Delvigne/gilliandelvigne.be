@@ -1,11 +1,10 @@
 import { getRequestConfig } from "next-intl/server";
-import { isLocale, DEFAULT_LOCALE } from "@/content";
-import { lang } from "next/root-params";
+import { isLocale } from "@/content";
+import { getPageLocale } from "@/lib/getPageLocale";
 
 export default getRequestConfig(async ({ locale: explicit }) => {
-    const requested = explicit ?? await lang();
-    const locale = isLocale(requested) ? requested : DEFAULT_LOCALE;
-
+    const locale =
+        explicit && isLocale(explicit) ? explicit : await getPageLocale();
     return {
         locale,
         messages: (await import(`../../messages/${locale}.json`)).default,

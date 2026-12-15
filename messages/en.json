@@ -11,7 +11,7 @@
 		"about": {
 			"label": "About",
 			"dek": "From teaching to development: understanding how tools are used, then designing them.",
-			"meta": "From literature to code: the Red Cross, the ULB, then 42 Belgium and Elausys. The path of a learning engineer turned full-stack developer, and his CV."
+			"meta": "From literature to code: the Red Cross, the ULB, then 42 Belgium and Elausys. The path of a learning engineer and full-stack developer, and his CV."
 		},
 		"portfolio": {
 			"label": "Projects",
@@ -154,9 +154,9 @@
 		"counterLabel": "Media {current} of {total}",
 		"expand": "Expand the image",
 		"expandedClose": "Close the expanded view",
-		"open": "Open the gallery ({total} media)",
+		"open": "Gallery {total, plural, one {# media item} other {# media}}",
 		"openItem": "Open: {caption}",
-		"more": "and {count} more media",
+		"more": "Open: {caption}, and {count} more media",
 		"video": "Video"
 	},
 	"Difficulty": {
@@ -339,5 +339,13 @@
 	"Cta": {
 		"ask": "A project to start, or a position to fill? Let's talk.",
 		"contact": "Get in touch"
+	},
+	"NotFound": {
+		"meta": "Page not found",
+		"code": "Error",
+		"title": "Page not found",
+		"dek": "Check the address above: it may be mistyped, or the page has moved.",
+		"home": "Back to the home page",
+		"projects": "See the projects"
 	}
 }
