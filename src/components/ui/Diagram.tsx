@@ -60,10 +60,16 @@ export const DiagramArt = ({
     const { title, desc, svg, width } = useDiagram(name);
     const { suffix, className, zoomed } = PLACES[place];
     const descId = `${name}-${suffix}`;
+    /* Mermaid prefixes every id of a diagram with its name: the root, the
+       arrowheads, their url(#…) and the selectors of its <style>. Two copies
+       on a page (a thumbnail and the figure in the text) would share them,
+       and an arrow points to the first copy's arrowhead, which a hidden
+       thumbnail does not draw. Each place renames them its own way. */
+    const html = svg.replaceAll(name, `${name}--${place}`);
     return (
         <>
             <div
-                dangerouslySetInnerHTML={{ __html: svg }}
+                dangerouslySetInnerHTML={{ __html: html }}
                 lang="en"
                 role="img"
                 aria-label={title}
