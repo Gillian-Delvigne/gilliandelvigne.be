@@ -1,7 +1,7 @@
 ---
 type: post
-title: Les pointeurs en C, sans mystère
-dek: "Une adresse n'est pas une valeur : tout part de là."
+title: Apprivoiser les pointeurs en C
+dek: "La notion de C qui m'a le plus résisté, reprise depuis l'octet jusqu'aux pointeurs de fonctions, avec Kernighan et Ritchie pour guides."
 translationKey: pointers-in-c
 date: 2025-03-06
 tags: [pointeurs, mémoire]
@@ -9,7 +9,7 @@ snippet:
   file: pointers.c
   lang: c
   code: |
-    // une adresse n'est pas une valeur : tout part de là
+    // ptr contient l'adresse de c
     char  c   = 'a';
     char *ptr = &c;
     *ptr = 'b';
@@ -31,12 +31,12 @@ Cette définition paraît simple, mais est-elle vraiment intelligible pour quelq
 
 ## L'architecture de von Neumann
 
-En 1945, John von Neumann a jeté les bases de l'informatique moderne en décrivant une architecture inspirée des travaux d'Alan Turing. Ce modèle, toujours d'actualité, divise un ordinateur en quatre composants essentiels :
+En 1945, dans son *First Draft of a Report on the EDVAC*, John von Neumann décrit une machine qui range dans la même mémoire ses instructions et ses données. Ce modèle, toujours d'actualité, divise un ordinateur en quatre composants :
 
-1. Unité arithmétique et logique (_Arithmetic Logic Unit_, ALU) – Responsable des calculs et des opérations logiques. Elle fonctionne avec des registres et fait partie du processeur (CPU), qui inclut aussi l'unité de contrôle.
-2. Unité de contrôle (_Control Unit_, CU) – Elle orchestre l'exécution des instructions : elle récupère les données en mémoire, envoie celles destinées aux calculs à l'ALU et gère le flux d'instructions.
-3. Mémoire principale (RAM) – Stocke temporairement les instructions du programme et les données manipulées par le processeur. Chaque emplacement possède **une adresse unique**.
-4. Entrée/Sortie (_Input/Output_, I/O) – Interface avec le monde extérieur, comprenant clavier, souris, écran, disque dur, réseau, etc. Ces échanges passent souvent par des contrôleurs d'E/S.
+1. Unité arithmétique et logique (_Arithmetic Logic Unit_, ALU) : responsable des calculs et des opérations logiques. Elle fonctionne avec des registres et fait partie du processeur (CPU), qui inclut aussi l'unité de contrôle.
+2. Unité de contrôle (_Control Unit_, CU) : elle orchestre l'exécution des instructions ; elle récupère les données en mémoire, envoie celles destinées aux calculs à l'ALU et gère le flux d'instructions.
+3. Mémoire principale (RAM) : elle stocke temporairement les instructions du programme et les données manipulées par le processeur. Chaque emplacement possède **une adresse unique**.
+4. Entrée/Sortie (_Input/Output_, I/O) : l'interface avec le monde extérieur (clavier, souris, écran, disque dur, réseau, etc.). Ces échanges passent souvent par des contrôleurs d'E/S.
 
 ## La structure de la mémoire (RAM)
 
@@ -44,7 +44,7 @@ Bien sûr, la partie qui nous intéresse ici est la mémoire (RAM). Comme évoqu
 
 ### Mais pourquoi un octet comporte-t-il huit bits ?
 
-Un octet est composé de **8 bits**, car 8 est un multiple pratique pour représenter des valeurs en **binaire** (une puissance de 2 : 2^3 = 8). Avec huit emplacements, on peut produire 256 combinaisons différentes de 0 et de 1. Cela suffisait, aux prémices de l'informatique, pour stocker **256 valeurs différentes (de 0 à 255)**, soit l'ensemble **des caractères ASCII** : les lettres de l'alphabet latin, les chiffres, les signes de ponctuation et quelques autres caractères. La table complète est [ici](https://www.ascii-code.com/).
+Le choix des **8 bits** n'avait rien d'obligatoire : bien des machines des années 1950 et 1960 codaient leurs caractères sur 6 bits, et le mot anglais _byte_ a d'abord désigné des groupes de taille variable ; c'est l'IBM System/360, en 1964, qui a généralisé les 8 bits. Le chiffre a l'avantage d'être une puissance de 2 (2^3 = 8), et huit emplacements binaires produisent 256 combinaisons, soit **256 valeurs différentes (de 0 à 255)**. C'est plus qu'il n'en faut pour l'**ASCII**, qui n'utilise que 7 bits (128 caractères : les lettres de l'alphabet latin, les chiffres, les signes de ponctuation et quelques caractères de contrôle) ; le huitième bit a longtemps servi au contrôle de parité, puis aux tables étendues des accents. La table complète est [ici](https://www.ascii-code.com/). Notons d'ailleurs que la norme du C ne promet pas 8 bits : elle garantit seulement qu'un `char` en compte au moins 8 (la constante `CHAR_BIT`, dans `limits.h`). Toutes les machines que vous croiserez en ont 8, mais la nuance explique certaines précautions des bibliothèques.
 
 Un **octet** est donc historiquement la plus petite unité adressable de mémoire. Cela signifie que chaque **adresse mémoire** dans un ordinateur fait référence à **un octet entier** et non à un bit individuel.
 
@@ -61,7 +61,7 @@ Nous avons vu que les cases mémoire étaient numérotées de manière séquenti
 | … | … |
 | 0110110101100101101001110011 | 0x6D65A73 |
 
-Ci-dessous, trois emplacements mémoire (octets) contigus, chacun contenant une valeur ASCII ('0', '1', '2'), ce qui correspondrait à trois valeurs assignées à trois variables déclarées dans le code. Pour nous, humains, ces emplacements en mémoire seront accessibles par les noms donnés à ces variables lors de leur déclaration : ici x, y et z.
+Ci-dessous, trois emplacements mémoire (octets) contigus, chacun contenant une valeur ASCII (`'0'`, `'1'`, `'2'`), ce qui correspondrait à trois valeurs assignées à trois variables déclarées dans le code. Pour nous, humains, ces emplacements en mémoire seront accessibles par les noms donnés à ces variables lors de leur déclaration : ici `x`, `y` et `z`.
 
 ```c showLineNumbers title="example.c"
 char x = '0';
@@ -69,9 +69,9 @@ char y = '1';
 char z = '2';
 ```
 
-Par métaphore, on peut concevoir chaque octet comme un jeu de 8 lumières, qui s'allument et s'éteignent pour représenter une valeur. Dans la table ASCII, le _caractère_ '0' occupe la position 48 (en décimal), soit 00110000 en binaire. En C, _char_ est un type entier (_integer_) d'un octet, capable de contenir ce code ASCII.
+Par métaphore, on peut concevoir chaque octet comme un jeu de 8 lumières, qui s'allument et s'éteignent pour représenter une valeur. Dans la table ASCII, le caractère `'0'` occupe la position 48 (en décimal), soit 00110000 en binaire. En C, `char` est un type entier (_integer_) d'un octet, capable de contenir ce code ASCII.
 
-Si les caractères sont stockés dans un seul octet, d'autres types de données nécessitent davantage d'espace. En effet, dans un octet, on ne pourrait stocker que les nombres de 0 à 255, par exemple. Les nombres entiers, de type _int_, sont donc stockés dans 4 octets (32 bits) sur la plupart des systèmes actuels. La liste des autres types du C et de leur taille se trouve dans la [documentation](https://www.gnu.org/software/gnu-c-manual/gnu-c-manual.html#Data-Types).
+Si les caractères sont stockés dans un seul octet, d'autres types de données nécessitent davantage d'espace. En effet, dans un octet, on ne pourrait stocker que les nombres de 0 à 255, par exemple. Les nombres entiers, de type `int`, sont donc stockés dans 4 octets (32 bits) sur la plupart des systèmes actuels. La liste des autres types du C et de leur taille se trouve dans la [documentation](https://www.gnu.org/software/gnu-c-manual/gnu-c-manual.html#Data-Types).
 
 ## Le fonctionnement du pointeur
 
@@ -83,7 +83,9 @@ Tout cela posé, revenons à notre sujet. Techniquement parlant, **le pointeur e
 
 La place occupée par un pointeur en mémoire dépend du système et de son architecture, mais elle s'étend sur plusieurs octets (plusieurs cellules) : 4 octets sur un système 32 bits et 8 octets sur un système 64 bits.
 
-Ci-dessous, le schéma montre le fonctionnement d'un pointeur sur un système 32 bits, petit-boutiste (_little-endian_). L'adresse du caractère 'a' (0x1000) est stockée dans le pointeur _ptr_ sur 4 octets.
+Ci-dessous, le schéma montre le fonctionnement d'un pointeur sur un système 32 bits, petit-boutiste (_little-endian_). L'adresse du caractère `'a'` (0x1000) est stockée dans le pointeur `ptr` sur 4 octets. Petit-boutiste signifie que l'octet de poids faible est rangé en premier, à l'adresse la plus basse : les quatre cases de `ptr` contiennent donc 00, 10, 00, 00, qu'il faut relire de la dernière à la première pour retrouver 0x00001000.
+
+<Diagram name="pointer-in-memory" caption="Le pointeur ptr occupe quatre octets, de 0x2000 à 0x2003 ; il contient l'adresse de c, 0x1000, rangée à l'envers parce que le système est petit-boutiste." />
 
 ## Comment déclarer un pointeur et accéder à la valeur pointée ?
 
@@ -91,13 +93,13 @@ Pour utiliser des pointeurs en C, retenez trois idées clés :
 
 1. Déclarer (et, si possible, initialiser)
 
-    On déclare un pointeur avec le type suivi d'un astérisque (\*) placé devant le nom de la variable. Bon réflexe : toujours initialiser un pointeur. À défaut d'une adresse valide, utilisez NULL.
+    On déclare un pointeur avec le type suivi d'un astérisque (`*`) placé devant le nom de la variable. Bon réflexe : toujours initialiser un pointeur. À défaut d'une adresse valide, utilisez `NULL`.
 
-2. Obtenir une adresse : l'opérateur & (adresse de)
+2. Obtenir une adresse : l'opérateur `&` (adresse de)
 
-    Placez & devant le nom d'une variable pour obtenir son adresse mémoire.
+    Placez `&` devant le nom d'une variable pour obtenir son adresse mémoire.
 
-3. Accéder à l'objet pointé : l'opérateur \* (déréférencement)
+3. Accéder à l'objet pointé : l'opérateur `*` (déréférencement)
 
     Cet astérisque, utilisé pour la déclaration, **est aussi un opérateur unaire d'indirection, ou de déréférencement**. Si on applique cet opérateur au pointeur par la suite, on peut accéder à l'objet vers lequel il pointe, c'est-à-dire à la valeur de la variable pointée, et la modifier.
 
@@ -135,7 +137,7 @@ int main(void)
 
 ### Déréférencement et modification de valeur
 
-Puisqu'un pointeur peut accéder à la valeur de la variable vers laquelle il pointe, il peut, comme on l'a déjà esquissé ci-dessus, la modifier. Les opérateurs unaires d'adresse (&) et de déréférencement (\*) ont en effet une priorité plus élevée que les opérateurs arithmétiques.
+Puisqu'un pointeur peut accéder à la valeur de la variable vers laquelle il pointe, il peut, comme on l'a déjà esquissé ci-dessus, la modifier. Les opérateurs unaires d'adresse (`&`) et de déréférencement (`*`) ont en effet une priorité plus élevée que les opérateurs arithmétiques.
 
 ```c showLineNumbers title="example.c"
 int nb = 42;
@@ -148,10 +150,10 @@ int *ptr = &nb;
 
 ### Remarques
 
-- NULL désigne un pointeur nul (pensez à inclure stddef.h ou stdio.h, etc., selon le contexte).
+- `NULL` désigne un pointeur nul (pensez à inclure `stddef.h` ou `stdio.h`, etc., selon le contexte).
 - La compatibilité des types compte : le type du pointeur doit correspondre au type de l'objet pointé. C'est ainsi que l'on indique au compilateur comment interpréter la valeur stockée à cette adresse.
-- Ne déréférencez jamais un pointeur non initialisé ou NULL : cela entraîne un comportement indéfini.
-- Quand on manipule des pointeurs, il est parfois nécessaire d'ajouter des parenthèses afin d'éviter de modifier le pointeur lui-même, en raison de la priorité des opérateurs et de leur associativité. Exemple : (\*ptr)++ déréférence d'abord, puis incrémente la valeur pointée ; sans parenthèses, \*ptr++ incrémenterait le pointeur.
+- Ne déréférencez jamais un pointeur non initialisé ou `NULL` : cela entraîne un comportement indéfini.
+- Quand on manipule des pointeurs, il est parfois nécessaire d'ajouter des parenthèses afin d'éviter de modifier le pointeur lui-même, en raison de la priorité des opérateurs et de leur associativité. Exemple : `(*ptr)++` déréférence d'abord, puis incrémente la valeur pointée ; sans parenthèses, `*ptr++` incrémenterait le pointeur.
 
 ## Quelle est l'utilité des pointeurs ?
 
@@ -211,7 +213,7 @@ Quand une fonction doit à la fois produire un « résultat principal » et si
 // Renvoie true ou false pour le statut ; écrit le résultat via un pointeur.
 bool compute_sum(int a, int b, int *out_sum) {
     if (!out_sum) return false;      // erreur d'usage
-    long tmp = (long)a + (long)b;    // par exemple, vérification du dépassement
+    long long tmp = (long long)a + b; // long long : au moins 64 bits partout
     if (tmp < INT_MIN || tmp > INT_MAX) return false;
     *out_sum = (int)tmp;             // résultat « stocké » via le pointeur
     return true;                     // statut de réussite
@@ -220,7 +222,7 @@ bool compute_sum(int a, int b, int *out_sum) {
 
 Dans cette fonction, la valeur de retour sert au statut ; le résultat attendu est écrit à l'adresse fournie en paramètre.
 
-Un certain nombre de fonctions de la bibliothèque standard du C exploitent ce schéma, comme scanf, read, etc.
+Un certain nombre de fonctions de la bibliothèque standard du C exploitent ce schéma, comme `scanf`, `read`, etc.
 
 ### L'arithmétique des pointeurs
 
@@ -246,8 +248,257 @@ int main(void)
 }
 ```
 
-Ces deux écritures sont strictement équivalentes : en C, a[i] est défini comme \*(a + i), et le compilateur produit le même code pour l'une et l'autre.
+Ces deux écritures sont strictement équivalentes : en C, `a[i]` est défini comme `*(a + i)`, et le compilateur produit le même code pour l'une et l'autre.
 
 Cette arithmétique explique pourquoi il est primordial de respecter la concordance de type entre le pointeur et la valeur qu'il pointe. Le type du pointeur détermine la taille du « pas » lors de l'arithmétique, et la façon dont les octets sont interprétés. Une discordance de type peut conduire à des lectures incorrectes et à un comportement indéfini.
 
 Il est également capital de respecter les limites des structures de données manipulées lors de ce type d'opérations, afin d'éviter les débordements et les erreurs de segmentation.
+
+## Un tableau n'est pas un pointeur
+
+L'équivalence entre `a[i]` et `*(a + i)` pousse bon nombre de débutants (et quelques tutoriels) à conclure qu'un tableau n'est qu'un pointeur constant. Le cours de freeCodeCamp que je cite en fin d'article prend le temps de démonter cette idée reçue ; Kernighan et Ritchie, eux, la règlent en deux phrases : un pointeur est une variable, si bien que `pa = a` et `pa++` sont permis ; le nom d'un tableau n'en est pas une, et `a = pa` ou `a++` ne compilent pas (§5.3).
+
+La différence se mesure, au sens propre, avec l'opérateur `sizeof` :
+
+```c showLineNumbers title="main.c"
+#include <stdio.h>
+
+int main(void)
+{
+    int  a[10];
+    int *pa = a;
+
+    printf("%zu\n", sizeof a);   // affiche 40 : dix int de 4 octets
+    printf("%zu\n", sizeof pa);  // affiche 8 : la taille d'une adresse sur un système 64 bits
+    return 0;
+}
+```
+
+Le tableau, ce sont 40 octets réservés d'un seul tenant ; le pointeur, 8 octets qui contiennent une adresse. Dans la plupart des expressions, cependant, le nom du tableau est converti en l'adresse de son premier élément : c'est ce qui rend `a + i` possible, et c'est aussi ce qui se passe quand on le transmet à une fonction.
+
+### Ce que reçoit une fonction
+
+```c showLineNumbers title="example.c"
+#include <stdio.h>
+
+void print_size(int t[10])
+{
+    printf("%zu\n", sizeof t);   // affiche 8, et non 40
+}
+```
+
+Malgré le `[10]` de la déclaration, `t` est un pointeur : la fonction reçoit une copie de l'adresse du premier élément (le passage par valeur, encore lui) et perd au passage toute information sur la taille. Le compilateur le signale d'ailleurs, pour peu qu'on lui demande ses avertissements (`-Wsizeof-array-argument`). D'où une convention que l'on retrouve partout en C : transmettre la taille avec le tableau.
+
+```c showLineNumbers title="example.c"
+#include <stdio.h>
+
+void print_all(const int *t, size_t n)
+{
+    for (size_t i = 0; i < n; ++i)
+        printf("%d ", t[i]);
+}
+```
+
+L'autre solution consiste à réserver une valeur, dite sentinelle, pour marquer la fin des données. C'est celle qu'ont retenue les chaînes de caractères.
+
+## Les chaînes de caractères
+
+En C, une chaîne n'est rien d'autre qu'un tableau de `char` terminé par le caractère nul `'\0'`, l'octet qui vaut 0. La chaîne `"abc"` occupe donc quatre octets, et non trois. Toutes les fonctions de `string.h` reposent sur cette sentinelle : `strlen` compte les caractères jusqu'à elle, `strcpy` copie jusqu'à elle incluse.
+
+Deux déclarations se ressemblent beaucoup et ne font pas du tout la même chose :
+
+```c showLineNumbers title="example.c"
+char  tab[] = "abc";  // un tableau de 4 octets, initialisé avec une copie de "abc"
+char *ptr   = "abc";  // un pointeur vers une chaîne littérale, en lecture seule
+
+tab[0] = 'A';         // permis : le tableau nous appartient
+ptr[0] = 'A';         // comportement indéfini : le plus souvent, une erreur de segmentation
+```
+
+La chaîne littérale vit dans une zone que le système protège en écriture ; le tableau, lui, est une copie qui nous appartient.
+
+### Le cas de `strcpy`
+
+Kernighan et Ritchie consacrent quelques pages à `strcpy` (§5.5), et c'est à mon sens le meilleur exercice qui soit pour apprivoiser la syntaxe des pointeurs. Ils partent d'une version avec des indices, puis la réécrivent, étape par étape, jusqu'à celle-ci (le préfixe `ft_` est la convention de 42 pour les fonctions de la bibliothèque standard que l'on réécrit soi-même) :
+
+```c showLineNumbers title="ft_strcpy.c"
+char *ft_strcpy(char *s, const char *t)
+{
+    char *start = s;
+
+    while ((*s++ = *t++))
+        ;
+    return start;
+}
+```
+
+Tout se joue dans la condition de la boucle. `*t++` lit le caractère pointé par `t`, puis avance `t` d'une case : le `++` postfixé n'agit qu'après la lecture. Le caractère est écrit à l'adresse que contenait `s` avant que `s` n'avance à son tour. La valeur de l'affectation, enfin, est le caractère copié : la boucle s'arrête quand il vaut `'\0'`, après l'avoir copié. Trois opérations par tour, en une ligne. Les auteurs reconnaissent que la forme « peut sembler cryptique à première vue », mais jugent que l'idiome doit être maîtrisé, parce qu'on le croise sans cesse dans les programmes C. (La double parenthèse n'est pas dans le livre ; les compilateurs actuels la demandent pour s'assurer que l'on voulait bien une affectation, et non une comparaison.)
+
+Leur version renvoie `void` ; celle de la bibliothèque standard renvoie l'adresse de la destination, d'où le pointeur `start` mis de côté. Reste un défaut que la boucle ne peut pas corriger : `strcpy` ignore la taille de la destination. Si la source est plus longue, la copie déborde sur la mémoire voisine, ce qui en fait une source classique de failles de sécurité. C'est la raison d'être de `strlcpy`, qui reçoit cette taille, et que la libft de 42 demande justement de réécrire.
+
+## `void *` : le pointeur générique
+
+Jusqu'ici, chaque pointeur avait un type : `char *`, `int *`. Ce type sert à deux choses : savoir combien d'octets lire au déréférencement, et de combien avancer lors de l'arithmétique. Certaines fonctions, pourtant, n'ont aucune raison de savoir ce qu'elles manipulent : copier _n_ octets d'un endroit à un autre ne dépend pas de ce que ces octets représentent. C'est le rôle de `void *`, le pointeur vers `void`, que la norme ANSI a introduit pour remplacer `char *` dans ce rôle de pointeur générique (K&R, introduction du chapitre 5). Le cours de freeCodeCamp propose d'ailleurs de lire _void_ comme _générique_ : un rôle qui n'a pas encore été attribué.
+
+Un `void *` accepte l'adresse de n'importe quel objet, et se convertit implicitement vers n'importe quel autre type de pointeur. En revanche, on ne peut ni le déréférencer ni faire d'arithmétique dessus : faute de type, le compilateur ne sait ni combien d'octets lire, ni de combien avancer. (GCC accepte l'arithmétique sur `void *` en extension, en comptant un octet ; la norme, non.)
+
+Mon `ft_memcpy`, écrit pour la libft en octobre 2023 (le premier projet du tronc commun de 42), en est l'illustration :
+
+```c showLineNumbers title="ft_memcpy.c"
+void	*ft_memcpy(void *dst, const void *src, size_t n)
+{
+	size_t		i;
+
+	if (!dst && !src)
+		return (NULL);
+	i = 0;
+	while (i < n)
+	{
+		((unsigned char *)dst)[i] = ((unsigned char *)src)[i];
+		i++;
+	}
+	return (dst);
+}
+```
+
+La signature reprend celle de la bibliothèque standard : deux `void *`, puisque la fonction copie des octets sans se soucier de leur sens. Pour les lire un par un, il faut bien leur redonner un type ; d'où la conversion en `unsigned char *`, le type par lequel la norme autorise à lire chaque octet de n'importe quel objet.
+
+## `const` : une promesse au compilateur
+
+Dans la signature de `ft_memcpy`, `const void *src` signifie que la fonction ne modifiera pas ce qui se trouve à cette adresse. Si elle essaie, la compilation échoue. Selon sa position, cependant, `const` ne protège pas la même chose :
+
+```c showLineNumbers title="example.c"
+char buf[] = "abc";
+
+const char *p = buf;        // les caractères sont protégés ; p peut changer
+char *const q = buf;        // q est figé ; les caractères peuvent changer
+const char *const r = buf;  // ni l'un ni l'autre
+```
+
+La déclaration se lit de droite à gauche : `q` est un pointeur constant vers `char`, `p` est un pointeur vers des `char` constants. Au demeurant, `const` coûte peu et documente beaucoup : celui qui lit `print_all(const int *t, size_t n)` sait, sans ouvrir la fonction, que son tableau en ressortira intact.
+
+## L'allocation dynamique
+
+Toutes nos variables, jusqu'ici, avaient une taille connue à la compilation et une durée de vie liée au bloc qui les déclare : à la sortie de la fonction, elles disparaissent (on dit qu'elles vivent sur la pile). Deux besoins échappent à ce cadre : une taille que l'on ne connaît qu'à l'exécution (une ligne lue au clavier, le contenu d'un fichier), et une donnée qui doit survivre à la fonction qui l'a créée. Pour l'un comme pour l'autre, on demande de la mémoire au système, dans une zone appelée le tas, avec `malloc`.
+
+`malloc(n)` renvoie un `void *` vers _n_ octets non initialisés, ou `NULL` si la demande ne peut être satisfaite (§7.8.5). Ce pointeur est le seul accès à cette mémoire : si on le perd, on perd la mémoire avec lui.
+
+```c showLineNumbers title="ft_strdup.c"
+#include <stdlib.h>
+#include <string.h>
+
+char *ft_strdup(const char *s)
+{
+    size_t  len = strlen(s) + 1;    // + 1 pour le '\0'
+    char   *copy = malloc(len);
+
+    if (copy == NULL)
+        return NULL;                // toujours vérifier
+    memcpy(copy, s, len);
+    return copy;                    // la copie survit à la fonction
+}
+```
+
+Ce que la fonction renvoie, l'appelant devra le libérer avec `free` quand il n'en aura plus besoin. Ce contrat n'est écrit nulle part dans le code : c'est au développeur de le tenir, et le compilateur ne l'y aidera pas.
+
+Une remarque sur la conversion. Le livre écrit `ip = (int *) calloc(n, sizeof(int));` et affirme que le pointeur renvoyé « doit » être converti. L'errata publié par les auteurs revient sur ce conseil : en C ANSI, la conversion depuis `void *` est automatique, et le cast peut même masquer l'oubli d'inclure `stdlib.h`. On le croise pourtant encore souvent, parce qu'il est obligatoire en C++, et parce que la norme de sécurité CERT C le recommande toujours, au motif qu'il aide le compilateur à repérer une conversion involontaire. Les deux camps ont leurs arguments, et mon propre code ne tranche pas : dans mes projets de 42 réalisés seul (libft, get_next_line, pipex, push_swap, fdf), 54 appels à `malloc` sur 102 portent le cast.
+
+### Les trois erreurs classiques
+
+La première est la fuite : perdre le dernier pointeur vers un bloc sans l'avoir libéré. Le programme ne plante pas ; il consomme simplement de plus en plus de mémoire, ce qui ne se remarque guère dans un exercice de dix lignes, mais finit par se voir dans un programme qui tourne longtemps, comme un shell.
+
+La deuxième est l'utilisation après libération (le pointeur dit « pendant », _dangling pointer_) : le pointeur contient toujours l'adresse, mais la mémoire ne nous appartient plus. Kernighan et Ritchie en donnent un exemple, une boucle qui libère les éléments d'une liste chaînée :
+
+```c showLineNumbers title="example.c"
+for (p = head; p != NULL; p = p->next)  /* FAUX */
+    free(p);
+```
+
+Le `p->next` de la troisième partie de la boucle est lu dans un bloc que `free` vient de rendre. La bonne version met de côté ce dont elle a besoin avant de libérer :
+
+```c showLineNumbers title="example.c"
+for (p = head; p != NULL; p = q) {
+    q = p->next;
+    free(p);
+}
+```
+
+La troisième est la double libération, ou la libération de ce qui n'a pas été obtenu par `malloc` : une « erreur effroyable » (_a ghastly error_), selon les auteurs. Un réflexe limite les dégâts : remettre le pointeur à `NULL` juste après `free`, puisque `free(NULL)` ne fait rien.
+
+## Les pointeurs de pointeurs
+
+Un pointeur est une variable ; il a donc une adresse, que l'on peut stocker dans un autre pointeur. Ce n'est pas une curiosité de syntaxe : c'est le passage « par référence » de tout à l'heure, appliqué à un pointeur. Pour qu'une fonction modifie un `int`, on lui passe un `int *` ; pour qu'elle modifie un `char *`, on lui passe un `char **`.
+
+Le cas d'école, c'est l'ajout d'un élément en tête de liste : la fonction doit changer la tête de liste elle-même, et pas seulement l'élément vers lequel elle pointe. Ma version de la libft :
+
+```c showLineNumbers title="ft_lstadd_front_bonus.c"
+void	ft_lstadd_front(t_list **lst, t_list *new)
+{
+	if (!*lst)
+		new->next = NULL;
+	else
+		new->next = *lst;
+	*lst = new;
+}
+```
+
+`*lst = new` modifie le pointeur de l'appelant ; avec un simple `t_list *lst`, la fonction n'aurait modifié que sa copie locale, et la liste de l'appelant n'aurait pas bougé.
+
+Le second usage, vous l'avez déjà sous les yeux depuis votre premier programme : `argv`, le tableau des arguments de la ligne de commande, est un `char **`.
+
+```c showLineNumbers title="main.c"
+#include <stdio.h>
+
+int main(int argc, char **argv)
+{
+    for (int i = 0; i < argc; ++i)
+        printf("argv[%d] = %s\n", i, argv[i]);
+    return 0;
+}
+```
+
+`./prog un deux` affiche trois lignes, puisque `argv[0]` contient le nom du programme ; et `argv[argc]` vaut `NULL` : encore une sentinelle.
+
+## Les pointeurs de fonctions
+
+« En C, une fonction n'est pas une variable, mais on peut définir des pointeurs vers des fonctions, qui peuvent être affectés, rangés dans des tableaux, passés à des fonctions, renvoyés par des fonctions » (§5.11 ; je traduis). Le cours de freeCodeCamp estime qu'un débutant s'en servira peu, et il a sans doute raison ; il en croisera pourtant un très tôt, dès qu'il voudra trier un tableau avec la fonction `qsort` de la bibliothèque standard.
+
+```c showLineNumbers title="main.c"
+#include <stdio.h>
+#include <stdlib.h>
+
+static int compare_ints(const void *a, const void *b)
+{
+    int x = *(const int *)a;
+    int y = *(const int *)b;
+
+    return (x > y) - (x < y);  // -1, 0 ou 1
+}
+
+int main(void)
+{
+    int    t[] = { 42, 7, 19, 3 };
+    size_t n = sizeof t / sizeof t[0];
+
+    qsort(t, n, sizeof t[0], compare_ints);
+    for (size_t i = 0; i < n; ++i)
+        printf("%d ", t[i]);   // affiche 3 7 19 42
+    printf("\n");
+    return 0;
+}
+```
+
+`qsort` ne sait pas trier des `int` : elle sait trier _n_ éléments de _taille_ octets, à condition qu'on lui dise comment en comparer deux. Le nom `compare_ints`, sans parenthèses, désigne l'adresse de la fonction, que `qsort` appellera autant de fois que nécessaire. Presque tout ce qui précède se retrouve dans cet appel : le tableau transmis avec sa taille, le `void *` générique, le `const` qui promet de ne rien modifier, le déréférencement après conversion. (La soustraction `x - y` serait plus courte, mais elle déborde quand les deux valeurs sont éloignées ; d'où les deux comparaisons.)
+
+## La discipline
+
+J'ai laissé de côté les tableaux à plusieurs dimensions, `restrict`, et les déclarations compliquées auxquelles Kernighan et Ritchie consacrent une section entière (§5.12) ; elles méritent un article à elles seules, et celui-ci est déjà long. Mais le socle est posé : une adresse, une variable qui la contient, et la responsabilité de savoir, à chaque instant, vers quoi elle pointe.
+
+Le chapitre 5 du livre s'ouvre sur un aveu que je trouve rassurant : « Les pointeurs ont été rangés, avec l'instruction `goto`, parmi les moyens merveilleux d'écrire des programmes impossibles à comprendre. C'est certainement vrai quand on les emploie sans soin [...]. Avec de la discipline, cependant, les pointeurs permettent aussi d'atteindre la clarté et la simplicité. » Les auteurs eux-mêmes ont donc commencé par donner raison aux sceptiques.
+
+## Sources
+
+- Brian W. Kernighan et Dennis M. Ritchie, _The C Programming Language_, 2e édition, Prentice Hall, 1988 : le chapitre 5 (« Pointers and Arrays ») et la section 7.8.5 (« Storage Management »).
+- Les corrections de la 2e édition, publiées par les auteurs : [_Errata for The C Programming Language, Second Edition_](https://www.bell-labs.com/usr/dmr/www/cbook/2ediffs.html).
+- freeCodeCamp, [_Pointers in C for Absolute Beginners_](https://www.youtube.com/watch?v=MIL2BK02X8A), cours vidéo complet.
+- SEI CERT C Coding Standard, [MEM02-C](https://wiki.sei.cmu.edu/confluence/spaces/c/pages/87152375/MEM02-C.+Immediately+cast+the+result+of+a+memory+allocation+function+call+into+a+pointer+to+the+allocated+type).

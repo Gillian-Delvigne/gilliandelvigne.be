@@ -1,0 +1,19 @@
+flowchart LR
+    accTitle: A pointer in memory
+    accDescr: The variable c holds the character 'a' in the byte at address 0x1000. The pointer ptr is a variable too, stored in four bytes from 0x2000 to 0x2003. On a 32-bit little-endian system the least significant byte comes first, so the four bytes read 00, 10, 00, 00; read back from the last to the first, they give the address 0x00001000, the address of c. An arrow goes from ptr to c.
+
+    subgraph PTR["ptr · char * · 4 bytes"]
+        direction LR
+        P0["0x2000<br/>00"]
+        P1["0x2001<br/>10"]
+        P2["0x2002<br/>00"]
+        P3["0x2003<br/>00"]
+    end
+
+    subgraph CHR["c · char · 1 byte"]
+        C["0x1000<br/>#39;a#39;"]
+    end
+
+    PTR -->|"holds 0x1000"| CHR
+
+    class C accent
