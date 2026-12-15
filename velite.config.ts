@@ -84,9 +84,11 @@ const withLocaleCategorySlug = <T extends { path: string }>(
 
 type GalleryItem = { kind: "diagram"; src: string } | { kind: "capture" | "video" };
 
-/* Every diagram a project shows, from its gallery and its body, so that its
-   page sends each of them once. */
-const withDiagrams = <T extends { media?: { gallery?: GalleryItem[] } }>(
+/* Every diagram a project or a post shows, from its gallery and its body, so
+   that its page sends each of them once. */
+const withDiagrams = <
+    T extends { path: string; media?: { gallery?: GalleryItem[] } },
+>(
     data: T,
     ctx: z.RefinementCtx,
 ) => {
@@ -251,7 +253,7 @@ export default defineConfig({
                 })
                 .transform((data, ctx) =>
                     withLocaleCategorySlug(
-                        checkFrenchSpacing(data, ctx),
+                        withDiagrams(checkFrenchSpacing(data, ctx), ctx),
                         ctx,
                         BLOG_SEGMENTS,
                     ),
