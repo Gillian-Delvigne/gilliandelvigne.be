@@ -76,7 +76,7 @@
 	},
 	"Footer": {
 		"process": "The specifications and mockups of this site were produced by Claude, from my brief. I wrote most of the code by hand: for the pleasure of coding, to keep my skills sharp and to keep learning. <link>The code is public</link>.",
-		"stack": "Stack",
+		"stack": "This site's stack",
 		"country": "Belgium",
 		"cv": "CV (PDF, <weight>{size}</weight>)",
 		"links": "Profiles and CV"

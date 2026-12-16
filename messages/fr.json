@@ -76,7 +76,7 @@
 	},
 	"Footer": {
 		"process": "Les spécifications et les maquettes de ce site ont été produites par Claude, à partir de mon besoin. J'ai écrit l'essentiel du code à la main\u00a0: pour le plaisir de coder, pour conserver mes acquis et pour continuer d'apprendre. <link>Le code est public</link>.",
-		"stack": "Stack",
+		"stack": "La stack du site",
 		"country": "Belgique",
 		"cv": "CV (PDF, <weight>{size}</weight>)",
 		"links": "Profils et CV"
