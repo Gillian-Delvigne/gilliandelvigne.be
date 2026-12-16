@@ -5,6 +5,7 @@ import { getPageLocale } from "@/lib/getPageLocale";
 import { LOCALES, ogLocales } from "@/content";
 import { SITE } from "@/data/site";
 import { SiteDocument } from "@/components/layout/SiteDocument";
+import { Analytics } from "@vercel/analytics/next";
 
 export const viewport: Viewport = { viewportFit: "cover" };
 
@@ -46,5 +47,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export const dynamicParams = false;
 
 export default function RootLayout({ children }: LayoutProps<"/[lang]">) {
-    return <SiteDocument>{children}</SiteDocument>;
+    return (
+        <>
+            <Analytics />
+            <SiteDocument>{children}</SiteDocument>
+        </>
+    );
 }
