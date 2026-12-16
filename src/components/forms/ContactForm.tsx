@@ -37,7 +37,7 @@ export default function ContactForm({
     }, [state]);
 
     return (
-        <div className="rounded-(--radius-card) border border-(--line) bg-surface p-5 shadow-(--shadow-card) sm:p-7">
+        <div className="rounded-card border border-(--line) bg-surface p-5 shadow-(--shadow-card) sm:p-7">
             <form
                 noValidate
                 className="flex flex-col gap-5"
