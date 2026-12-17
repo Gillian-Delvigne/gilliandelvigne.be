@@ -28,6 +28,28 @@ const AsyncConfigWithVelite = async (phase: string): Promise<NextConfig> => {
                 destination: "/en/blog/c-series/pointers-in-c",
                 permanent: true,
             },
+            /* The old site's pages, still indexed by Google: a 308 tells it
+               the new page replaces them, where next-intl's 307 does not. */
+            {
+                source: "/portfolio",
+                destination: "/fr/projets",
+                permanent: true,
+            },
+            {
+                source: "/blog",
+                destination: "/fr/blog",
+                permanent: true,
+            },
+            {
+                source: "/about",
+                destination: "/fr/a-propos",
+                permanent: true,
+            },
+            {
+                source: "/contact",
+                destination: "/fr/contact",
+                permanent: true,
+            },
         ],
     };
     return withNextIntl(nextConfig);
