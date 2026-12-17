@@ -27,6 +27,7 @@ export default async function sendEmail(data: ContactInfo) {
     const info = await transporter.sendMail({
         from: `"${SITE.name}" <${process.env.FROM_EMAIL}>`,
         to: process.env.TO_EMAIL,
+        replyTo: data.email,
         subject: `Nouveau message de <${data.email}>`,
         text: `
 		Nom: ${data.name}
