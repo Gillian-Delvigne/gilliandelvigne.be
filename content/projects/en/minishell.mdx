@@ -59,7 +59,8 @@ I designed the project's architecture and took charge of parsing the line (split
 The heart of the expansion fits in a small state machine. Two switches, one for single quotes, the other for double quotes, and one rule: a quote only flips its switch if the other one is off. The quote itself disappears from the output; everything else is copied.
 
 ```c showLineNumbers
-void	ft_process_character(char **old, char **cursor, bool state[2])
+void	ft_process_character(char **old, char **cursor,
+		bool state[2])
 {
 	if (**old == SGL_Q && !state[IN_DBL_Q])
 	{
