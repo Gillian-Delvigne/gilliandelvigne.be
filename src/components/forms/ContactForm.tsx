@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef, useEffect, useActionState } from "react";
+import { useRef, useEffect, useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { ContactFormState } from "@/types/contact";
 import HoneyPot from "../ui/HoneyPot";
 import Field from "../ui/Field";
 import Button from "../ui/Button";
+import { Turnstile } from "./Turnstile";
 
 export default function ContactForm({
     submitAction,
@@ -15,17 +16,29 @@ export default function ContactForm({
         formData: FormData,
     ) => Promise<ContactFormState>;
 }) {
+    const [resetKey, setResetKey] = useState<number>(0);
     const [state, action, isPending] = useActionState<
         ContactFormState,
         FormData
-    >(submitAction, {
-        status: "initial",
-    });
+    >(
+        async (previous, formData) => {
+            const next = await submitAction(previous, formData);
+            if (
+                next.status === "sendingError" ||
+                next.status === "turnstileError"
+            )
+                setResetKey((k) => k + 1);
+            return next;
+        },
+        {
+            status: "initial",
+        },
+    );
     const formRef = useRef<HTMLFormElement>(null);
     const t = useTranslations("Contact.form");
     const errors =
         state.status === "formatError" ? state.formatErrors : undefined;
-    const inputs = state.status === "formatError" ? state.inputs : undefined;
+    const inputs = "inputs" in state ? state.inputs : undefined;
 
     useEffect(() => {
         const ref = formRef.current;
@@ -94,8 +107,14 @@ export default function ContactForm({
                         {state.status === "sendingError" && (
                             <span data-kind="failed">{state.sendingError}</span>
                         )}
+                        {state.status === "turnstileError" && (
+                            <span data-kind="failed">
+                                {state.turnstileError}
+                            </span>
+                        )}
                     </p>
                 </div>
+                <Turnstile key={resetKey} />
             </form>
         </div>
     );

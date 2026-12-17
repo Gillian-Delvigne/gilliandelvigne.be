@@ -104,7 +104,8 @@
 			},
 			"pending": "Sending…",
 			"success-msg": "Message sent, thank you. I'll reply to you personally.",
-			"error-msg": "Sending failed, and it's not your fault. Try again in a moment, or write to me directly at {email}."
+			"error-msg": "Sending failed, and it's not your fault. Try again in a moment, or write to me directly at {email}.",
+			"turnstile-msg": "I couldn't confirm you're not a robot, so your message wasn't sent. Let the check run again, then send it once more."
 		}
 	},
 	"Empty": {

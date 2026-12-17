@@ -14,4 +14,16 @@ export type ContactFormState =
           inputs: ContactInfo;
           formatErrors: Partial<Record<keyof ContactInfo, string>>;
       }
-    | { status: "sendingError"; sendingError: string };
+    | { status: "sendingError"; inputs: ContactInfo; sendingError: string }
+    | { status: "turnstileError"; inputs: ContactInfo; turnstileError: string };
+
+export type TurnstileVerdict =
+    | { outcome: "verified" }
+    | { outcome: "failed"; codes: string[] }
+    | {
+          outcome: "fail-open";
+          reason:
+              | { source: "network"; error: unknown }
+              | { source: "http"; code: number }
+              | { source: "config"; codes: string[] };
+      };
