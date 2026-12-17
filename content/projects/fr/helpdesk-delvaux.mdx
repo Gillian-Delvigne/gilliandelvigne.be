@@ -62,7 +62,7 @@ Dans l'équipe, j'ai porté le domaine des comptes, des rôles et des équipes, 
 
 Le morceau que je montrerais en premier est un décorateur. Une ligne au-dessus d'une route suffit à la protéger : l'administrateur passe toujours, un rôle peut être exigé, ou bien seul le propriétaire de la ressource est admis.
 
-```python
+```python showLineNumbers
 def auth_required(role_name=None, is_current_user=False):
     def decorator(func):
         @wraps(func)
