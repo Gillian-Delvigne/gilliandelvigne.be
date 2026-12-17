@@ -838,6 +838,15 @@ textarea.field-control {
     scrollbar-color: var(--line) transparent;
 }
 
+/* Narrow screens: a tab is 2 columns instead of 4. WCAG 1.4.10 Understanding
+   suggests "reducing the size of the indentation at zoomed in levels".
+   Space-indented code (Python) is not affected. */
+@media (width < 48rem) {
+    :where(.prose) figure[data-rehype-pretty-code-figure] pre {
+        tab-size: 2;
+    }
+}
+
 /* shiki lays each line out as a grid row; padding goes on the line so the
    highlight band can span the full width later (T-047). */
 :where(.prose) figure[data-rehype-pretty-code-figure] [data-line] {

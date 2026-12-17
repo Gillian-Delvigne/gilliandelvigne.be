@@ -58,8 +58,9 @@ J'ai conçu l'architecture du projet et pris en charge l'analyse de la ligne (le
 
 Le cœur de l'expansion tient dans un petit automate. Deux interrupteurs, l'un pour les guillemets simples, l'autre pour les doubles, et une règle : un guillemet ne bascule son interrupteur que si l'autre est éteint. Le guillemet lui-même disparaît de la sortie ; tout le reste est recopié.
 
-```c
-void	ft_process_character(char **old, char **cursor, bool state[2])
+```c showLineNumbers
+void	ft_process_character(char **old, char **cursor,
+		bool state[2])
 {
 	if (**old == SGL_Q && !state[IN_DBL_Q])
 	{

@@ -62,7 +62,7 @@ Within the team, I owned the accounts, roles and teams domain, and the security 
 
 The piece I would show first is a decorator. One line above a route is enough to protect it: the administrator always gets through, a role can be required, or else only the owner of the resource is let in.
 
-```python
+```python showLineNumbers
 def auth_required(role_name=None, is_current_user=False):
     def decorator(func):
         @wraps(func)
@@ -71,13 +71,23 @@ def auth_required(role_name=None, is_current_user=False):
             current_user = auth_service.get_current_user()
 
             if current_user is None:
-                flash("Vous devez être connecté pour accéder à cette page.", "warning")
-                return redirect(url_for("login", next=request.path))
+                flash(
+                    "Vous devez être connecté "
+                    "pour accéder à cette page.",
+                    "warning",
+                )
+                return redirect(
+                    url_for("login", next=request.path)
+                )
             if current_user.is_admin():
                 return func(*args, **kwargs)
-            if role_name is not None and current_user.has_role(role_name):
+            if role_name is not None and (
+                current_user.has_role(role_name)
+            ):
                 return func(*args, **kwargs)
-            if is_current_user and current_user.user_id == kwargs.get("user_id"):
+            if is_current_user and (
+                current_user.user_id == kwargs.get("user_id")
+            ):
                 return func(*args, **kwargs)
             if not role_name and not is_current_user:
                 return func(*args, **kwargs)
