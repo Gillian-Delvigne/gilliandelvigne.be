@@ -9,6 +9,7 @@ export function logger(mode: Mode, log: string, data?: unknown): void {
         switch (mode) {
             case "DEBUG":
                 console.debug(log, data);
+                break;
             case "INFO":
                 console.log(log, data);
                 break;
