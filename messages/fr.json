@@ -104,7 +104,8 @@
 			},
 			"pending": "Envoi en cours…",
 			"success-msg": "Message envoyé, merci. Je vous réponds personnellement.",
-			"error-msg": "L'envoi a échoué, et ce n'est pas votre faute. Réessayez dans un instant, ou écrivez-moi directement à {email}."
+			"error-msg": "L'envoi a échoué, et ce n'est pas votre faute. Réessayez dans un instant, ou écrivez-moi directement à {email}.",
+			"turnstile-msg": "Je n'ai pas pu vérifier que vous n'êtes pas un robot, et votre message n'est pas parti. Laissez la vérification se relancer, puis renvoyez-le."
 		}
 	},
 	"Empty": {
